@@ -5361,7 +5361,7 @@ public final class BLEManager: NSObject, ObservableObject {
         guard DeviceFamily.forRegistryDevice(model: attesting.model, brand: attesting.brand) == .whoop4
         else { return }
         try? rs.setModel(attesting.id, model: "WHOOP 5.0 / MG")
-        log("Corrected device model \"\(attesting.model ?? "nil")\" → \"WHOOP 5.0 / MG\" from DIS attestation (variant=\(variant.label))")
+        log("Corrected device model \"\(attesting.model)\" → \"WHOOP 5.0 / MG\" from DIS attestation (variant=\(variant.label))")
     }
 
     private func requestNotify(_ c: CBCharacteristic, on p: CBPeripheral, reason: String) {
