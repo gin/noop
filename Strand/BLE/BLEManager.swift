@@ -925,6 +925,9 @@ public final class BLEManager: NSObject, ObservableObject {
     private var unexpectedImuStopAt = Date.distantPast
     /// Ordered queue of frames awaiting drain through the serial Backfiller task.
     private var backfillFrameQueue: [[UInt8]] = []
+    /// Index of the first unprocessed frame. Avoids Array.removeFirst shifting every queued frame
+    /// after each small batch during a large historical offload.
+    private var backfillFrameQueueHead = 0
     /// True while the drain task is running (prevents a second drain task from launching).
     private var backfillDraining = false
     /// Keep each main-actor drain slice small enough that SwiftUI can process input/paint between slices.
@@ -2585,25 +2588,41 @@ public final class BLEManager: NSObject, ObservableObject {
     }
 
     private func drainBackfillFrames() async {
-        while !backfillFrameQueue.isEmpty {
-            let count = min(Self.backfillDrainBatchSize, backfillFrameQueue.count)
-            let batch = Array(backfillFrameQueue.prefix(count))
-            backfillFrameQueue.removeFirst(count)
+        while backfillFrameQueueHead < backfillFrameQueue.count {
+            let end = min(backfillFrameQueueHead + Self.backfillDrainBatchSize,
+                          backfillFrameQueue.count)
+            let batch = Array(backfillFrameQueue[backfillFrameQueueHead..<end])
+            backfillFrameQueueHead = end
 
             for f in batch {
                 await backfiller?.ingest(f)
                 afterBackfillIngest()
                 if !backfilling {
-                    backfillFrameQueue.removeAll(keepingCapacity: true)
+                    clearBackfillFrameQueue()
                     break
                 }
             }
 
-            if !backfillFrameQueue.isEmpty {
+            // Compact geometrically so consumed frames do not stay resident for a long transfer,
+            // while the common batch step remains O(batchSize) instead of shifting the whole backlog.
+            if backfillFrameQueueHead == backfillFrameQueue.count {
+                clearBackfillFrameQueue()
+            } else if backfillFrameQueueHead >= 1_024,
+                      backfillFrameQueueHead >= backfillFrameQueue.count / 2 {
+                backfillFrameQueue.removeFirst(backfillFrameQueueHead)
+                backfillFrameQueueHead = 0
+            }
+
+            if backfillFrameQueueHead < backfillFrameQueue.count {
                 await Task.yield()
             }
         }
         backfillDraining = false
+    }
+
+    private func clearBackfillFrameQueue() {
+        backfillFrameQueue.removeAll(keepingCapacity: true)
+        backfillFrameQueueHead = 0
     }
 
     /// Called after every Backfiller.ingest completes. If the Backfiller has consumed all
@@ -2705,7 +2724,7 @@ public final class BLEManager: NSObject, ObservableObject {
         lastOffloadFrameAt = Date()
         backfillTimeout?.cancel()
         backfillTimeout = nil
-        backfillFrameQueue.removeAll()
+        clearBackfillFrameQueue()
         log("Backfill: session ended — reason=\(reason)"
             + BLEManager.sessionEndedOutcome(reason: reason,
                                              bankedRows: (backfiller?.sessionRowsPersisted ?? 0) > 0))
@@ -6287,7 +6306,7 @@ extension BLEManager: @preconcurrency CBCentralManagerDelegate {
         state.sustainedEmptyOffload = false
         backfillTimeout?.cancel()
         backfillTimeout = nil
-        backfillFrameQueue.removeAll()
+        clearBackfillFrameQueue()
         backfillDraining = false
         backfillTimer?.cancel()
         backfillTimer = nil
