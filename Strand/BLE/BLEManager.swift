@@ -1864,7 +1864,7 @@ public final class BLEManager: NSObject, ObservableObject {
     /// Minimum time since the pause tripped (or since the last probe) before another salvage probe may
     /// fire. 10 minutes: long enough that a still-held strap sees a handful of bounded attempts per day,
     /// short enough that a strap the user freed reconnects on the next natural app open.
-    static let bondLoopSalvageFloorSeconds: TimeInterval = 10 * 60
+    nonisolated static let bondLoopSalvageFloorSeconds: TimeInterval = 10 * 60
 
     /// Pure gate for the one-shot bond-loop salvage probe: probe ONLY while the pause is latched, with no
     /// live link, no user teardown in force, and at least `bondLoopSalvageFloorSeconds` since the pause
@@ -4960,7 +4960,7 @@ public final class BLEManager: NSObject, ObservableObject {
         }
     }
     static let pendingManualSyncKey = "sync.pendingManualRequestedAt"
-    static let pendingManualSyncTTL: TimeInterval = 600   // 10 min
+    nonisolated static let pendingManualSyncTTL: TimeInterval = 600   // 10 min
 
     /// Record that a manual sync was asked for before the link was ready.
     public func armPendingManualSync() {
