@@ -364,7 +364,8 @@ public struct TrendChart: View {
                             y: .value("Value", p.value),
                             series: .value("Segment", p.segment)
                         )
-                        .interpolationMethod(.catmullRom)
+//                        .interpolationMethod(.catmullRom)
+                        .interpolationMethod(.stepCenter)
                         .foregroundStyle(areaFill)
                     }
                 }
@@ -374,7 +375,8 @@ public struct TrendChart: View {
                         y: .value("Value", p.value),
                         series: .value("Segment", p.segment)
                     )
-                    .interpolationMethod(.catmullRom)
+//                    .interpolationMethod(.catmullRom)
+                    .interpolationMethod(.stepCenter)
                     .lineStyle(StrokeStyle(lineWidth: 2.5, lineCap: .round, lineJoin: .round))
                     .foregroundStyle(lineStroke)
                 }
