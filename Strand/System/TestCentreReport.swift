@@ -124,10 +124,10 @@ final class TestCentreReport: ObservableObject {
                 version: version, platform: platform, osVersion: osVersion,
                 gate: p.gate,
                 entries: p.gate.entries,
-                showToast: { [weak self] msg in self?.lastStatus = msg },
+                showToast: { msg in self.lastStatus = msg },
                 // M3: prime the clipboard AND surface the report for a visible "Copy report.txt" button so
                 // the documented mobile fallback is reachable, not just silently on the pasteboard.
-                copyToPasteboard: { [weak self] text in PlatformPasteboard.copy(text); self?.copyableReport = text })
+                copyToPasteboard: { text in PlatformPasteboard.copy(text); self.copyableReport = text })
         }
         pending = nil
     }

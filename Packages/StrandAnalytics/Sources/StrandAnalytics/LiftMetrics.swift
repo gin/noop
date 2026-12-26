@@ -26,7 +26,7 @@ import WhoopStore
 //    validity is actively disputed, and a health warning from a non-medical app is either ignored
 //    or believed — both bad.
 
-public enum LiftMetrics {
+public enum LiftMetrics: Sendable {
 
     // MARK: - Performed or not
 
@@ -101,7 +101,7 @@ public enum LiftMetrics {
 
     // MARK: - Per-exercise summary
 
-    public struct ExerciseSummary: Equatable {
+    public struct ExerciseSummary: Equatable, Sendable {
         public let exercise: String
         /// Working sets only — the tally the dose-response literature is built on.
         public let workingSets: Int
@@ -166,7 +166,7 @@ public enum LiftMetrics {
 
     // MARK: - RPE profile
 
-    public struct RpeProfile: Equatable {
+    public struct RpeProfile: Equatable, Sendable {
         public let mean: Double?
         public let ratedSets: Int
         public let unratedSets: Int
@@ -209,7 +209,7 @@ public enum LiftMetrics {
 
     // MARK: - Sets per muscle
 
-    public struct MuscleCounts: Equatable {
+    public struct MuscleCounts: Equatable, Sendable {
         /// direct × 1.0 + indirect × 0.5 — the published fractional method.
         public let fractional: [LiftMuscle: Double]
         public let direct: [LiftMuscle: Int]
@@ -262,7 +262,7 @@ public enum LiftMetrics {
     /// PRESENTED AS A BAND WITH ITS SOURCE NAMED, NEVER AS A PERSONAL PRESCRIPTION. NOOP is not a
     /// medical device and does not tell anyone what their body needs; it says what the research
     /// associates with growth and leaves the conclusion to the reader.
-    public enum ReferenceDose {
+    public enum ReferenceDose: Sendable {
         /// Below roughly this, hypertrophy is not reliably detectable.
         public static let hypertrophyMinimumSetsPerWeek = 4.0
         /// Strength keeps improving from a single weekly set.

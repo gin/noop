@@ -1,7 +1,7 @@
 import Foundation
 import WhoopProtocol
 
-public enum PhysiologicalSteps {
+public enum PhysiologicalSteps: Sendable {
     public enum SleepKind: Sendable { case mainSleep, nap, unclassified }
     public struct SleepBlock: Sendable {
         public let onset: Int

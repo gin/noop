@@ -1,4 +1,5 @@
 import SwiftUI
+import os
 
 // MARK: - Hex Color Helper
 
@@ -127,9 +128,17 @@ public enum StrandPalette {
     // user-themed — the recovery/strain/sleep DATA worlds follow `chartStyle`, never this.
     /// The user's chrome-accent choice. Set from `@AppStorage(AccentColor.storageKey)` at the app root
     /// via `.noopAccent(...)`; the four accessors below branch on it. Default mint.
-    public static var accentChoice: AccentColor = .mint
+    public static var accentChoice: AccentColor {
+        get { accentChoiceStorage.withLock { $0 } }
+        set { accentChoiceStorage.withLock { $0 = newValue } }
+    }
+    private static let accentChoiceStorage = OSAllocatedUnfairLock(initialState: AccentColor.mint)
     /// The custom accent's hex, used only when `accentChoice == .custom`. Set alongside `accentChoice`.
-    public static var customAccentHex: String = AccentColor.defaultCustomHex
+    public static var customAccentHex: String {
+        get { customAccentHexStorage.withLock { $0 } }
+        set { customAccentHexStorage.withLock { $0 = newValue } }
+    }
+    private static let customAccentHexStorage = OSAllocatedUnfairLock(initialState: AccentColor.defaultCustomHex)
     public static var accent: Color { accentChoice.accent }
     public static var accentHover: Color { accentChoice.accentHover }
     public static var accentMuted: Color { accentChoice.accentMuted }
@@ -147,7 +156,11 @@ public enum StrandPalette {
     // DomainTheme worlds) branch on this — so flipping it re-colours every gauge/chart/scale to the
     // classic red→green readiness scale, in BOTH light and dark, with NO call-site changes. Chrome
     // (surfaces, text, accent) is never touched.
-    public static var chartStyle: ChartStyle = .titanium
+    public static var chartStyle: ChartStyle {
+        get { chartStyleStorage.withLock { $0 } }
+        set { chartStyleStorage.withLock { $0 = newValue } }
+    }
+    private static let chartStyleStorage = OSAllocatedUnfairLock(initialState: ChartStyle.titanium)
     @inline(__always) static var isClassic: Bool { chartStyle == .classic }
 
     // MARK: Classic (throwback) data ramps — the recognizable health-app scale. Light/dark tuned.
@@ -532,7 +545,8 @@ public enum StrandPalette {
 // the cache miss (and re-resolve) exactly when the scheme changes, so the output stays byte-identical to
 // calling `rgbaComponents` directly. Bounded so a pathological caller can't grow it without limit.
 enum ColorComponentCache {
-    private static var store: [Key: (r: Double, g: Double, b: Double, a: Double)] = [:]
+    // Every access goes through `lock`, which the compiler cannot see; hence `nonisolated(unsafe)`.
+    nonisolated(unsafe) private static var store: [Key: (r: Double, g: Double, b: Double, a: Double)] = [:]
     private static let lock = NSLock()
 
     private struct Key: Hashable {

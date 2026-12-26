@@ -78,7 +78,7 @@ public struct RankedEffect: Equatable, Sendable {
 
 // MARK: - Engine
 
-public enum EffectRanker {
+public enum EffectRanker: Sendable {
 
     /// The fixed, bounded lag set searched per (behaviour, outcome). Kept small and explicit
     /// — not a fitted VAR — so the multiple-comparison count stays bounded and honest at small n.

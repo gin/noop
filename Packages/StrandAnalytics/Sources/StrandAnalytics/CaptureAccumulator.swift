@@ -21,7 +21,7 @@ import Foundation
 // stamps that are already in the log). The Kotlin twin is CaptureAccumulator.kt, kept aligned by a parity
 // test (same day-token map, same fold). No em-dashes.
 
-public enum CaptureAccumulator {
+public enum CaptureAccumulator: Sendable {
 
     /// Per-domain "how a captured day shows up in the log". `.dayKey` domains write an explicit
     /// `day=YYYY-MM-DD` on their trace line (the day the night/score is attributed to); `.epoch` domains

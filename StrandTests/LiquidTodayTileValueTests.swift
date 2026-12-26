@@ -6,6 +6,7 @@ import XCTest
 /// The reported symptom was an empty Strain tile reading `–%`: the placeholder kept its unit, so "no data"
 /// rendered as something that parses like a negative percentage. Android has always suppressed the unit on
 /// its no-data sentinel; these pin the iOS twin so the two cannot drift apart again.
+@MainActor
 final class LiquidTodayTileValueTests: XCTestCase {
 
     /// The reported bug, exactly: a missing metric must not carry a unit.

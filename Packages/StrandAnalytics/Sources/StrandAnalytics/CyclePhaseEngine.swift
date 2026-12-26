@@ -14,7 +14,7 @@ import Foundation
 // emits a single confident period DATE (only a probabilistic WINDOW), and never diagnoses PCOS,
 // pregnancy, perimenopause or any condition — when the signal is flat/irregular it says "no clear
 // pattern," never a verdict. All of this is the load-bearing legal/ethical framing.
-public enum CyclePhaseEngine {
+public enum CyclePhaseEngine: Sendable {
 
     // MARK: - Tuning constants (pinned by test; mirror the Kotlin twin exactly)
 

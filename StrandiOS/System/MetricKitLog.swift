@@ -7,10 +7,10 @@ import MetricKit
 /// Costs nothing between reports: registering is one call at launch, iOS gathers the numbers itself, and it
 /// delivers a metric payload about once a day and a diagnostic payload after a crash, hang or exception. No timer,
 /// no file, no network: the lines stay in the strap log.
-final class MetricKitLog: NSObject, MXMetricManagerSubscriber {
+final class MetricKitLog: NSObject, MXMetricManagerSubscriber, Sendable {
     static let shared = MetricKitLog()
 
-    private weak var live: LiveState?
+    @MainActor private weak var live: LiveState?
 
     @MainActor
     func attach(to live: LiveState) {

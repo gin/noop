@@ -13,7 +13,7 @@ import Foundation
 //
 // Platform-pure value types. All facts cited tersely per OURA_PROTOCOL.md s6.
 
-public enum OuraDecoders {
+public enum OuraDecoders: Sendable {
 
     /// #1284: minimum length (in code bytes; 1 byte = 4 epochs = 16 min) of a TRAILING run of `0xFF` for
     /// `decodeSleepPhase` to treat it as unwritten flash pad rather than continuous `awake`. Conservative

@@ -1,4 +1,4 @@
-// swift-tools-version: 5.9
+// swift-tools-version: 6.0
 import PackageDescription
 
 // Clean-room Oura Ring BLE protocol package. Mirrors the layout of Packages/WhoopProtocol:

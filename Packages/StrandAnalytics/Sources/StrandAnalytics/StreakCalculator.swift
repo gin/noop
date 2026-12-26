@@ -11,7 +11,7 @@ import Foundation
 // Kotlin agree bit-for-bit - the twin is `com.noop.analytics.StreakCalculator`, held aligned by mirrored
 // fixtures. Pure and side-effect-free: no clock, no I/O, no PII. No em-dashes.
 
-public enum StreakCalculator {
+public enum StreakCalculator: Sendable {
 
     /// The current and longest consecutive-day runs.
     public struct Streaks: Equatable, Sendable {

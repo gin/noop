@@ -8,7 +8,7 @@ import Foundation
 // All facts cited tersely per docs/OURA_PROTOCOL.md s1 (GATT Layout). The RE repos were read for
 // protocol facts ONLY; no RE source was copied.
 
-public enum OuraGatt {
+public enum OuraGatt: Sendable {
     // Base service shared by all generations (gen3/4/5). Per OURA_PROTOCOL.md s1.1.
     public static let serviceUUID = "98ED0001-A541-11E4-B6A0-0002A5D5C51B"
 

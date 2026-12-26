@@ -24,7 +24,7 @@ import Foundation
 /// returned. `WhoopSerialIdentity.adoptedId` then applies its own validation on top. Refusing costs a
 /// strap the stable id it would have gained; returning something wrong migrates its whole history onto
 /// a junk key, which is the failure this exists to prevent.
-public enum Whoop4HelloSerial {
+public enum Whoop4HelloSerial: Sendable {
 
     /// Offset of the serial run inside the cmd-35 response payload.
     public static let serialOffset = 14
@@ -61,7 +61,7 @@ public enum Whoop4HelloSerial {
 ///
 /// Lives here, apart from the BLE classes that use it, because it is the part most likely to be wrong and
 /// the part neither platform can unit-test in place.
-public struct RepeatedSerialGate {
+public struct RepeatedSerialGate: Sendable {
     private var candidate: String?
     private var confirmed: String?
 

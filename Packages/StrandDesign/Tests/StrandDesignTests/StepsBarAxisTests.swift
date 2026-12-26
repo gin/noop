@@ -2,6 +2,7 @@
 import XCTest
 @testable import StrandDesign
 
+@MainActor
 final class StepsBarAxisTests: XCTestCase {
     func testStepAxisIncludesOccupiedBlockAndKeepsZero() {
         for (maximum, upper) in [(0.0, 5000.0), (4999, 5000), (5000, 5000),

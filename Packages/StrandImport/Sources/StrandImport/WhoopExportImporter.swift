@@ -10,7 +10,7 @@ import ZIPFoundation
 ///
 /// Input may be a folder (possibly nested or renamed) or a `.zip`. CSVs are
 /// located **by filename**, case-insensitively, anywhere in the tree.
-public struct WhoopExportImporter {
+public struct WhoopExportImporter: Sendable {
 
     /// Aggregate ceiling on the bytes held in RAM across ALL retained CSVs from one import. The per-entry
     /// cap (`maxEntryBytes`) bounds a single file, but NOT the sum of the retained set — this backstops a

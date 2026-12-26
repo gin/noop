@@ -61,7 +61,7 @@ struct StageDetailView: View {
         // `stageCard` carries its own `.task(id: night.session.startTs)` HR load; clearing the
         // highlight when the night identity changes mirrors SleepView's nightOffset onChange.
         stageCard(night, intervals: intervals)
-            .onChange(of: night.session.startTs) { _ in selectedStage = nil }
+            .onChangeCompat(of: night.session.startTs) { _ in selectedStage = nil }
     }
 
     @ViewBuilder
@@ -563,8 +563,7 @@ struct StageDetailView: View {
                 let phrase = minutes > t.hi ? String(localized: "above your usual")
                     : (minutes < t.lo ? String(localized: "below your usual")
                                       : String(localized: "about your usual"))
-                (Text(sel.label).fontWeight(.semibold).foregroundColor(StrandPalette.sleepStageColor(sel))
-                    + Text(" \(durationText(minutes)) · typically \(durationText(t.lo)) to \(durationText(t.hi)), \(phrase)."))
+                Text("\(Text(sel.label).fontWeight(.semibold).foregroundColor(StrandPalette.sleepStageColor(sel)))\(Text(" \(durationText(minutes)) · typically \(durationText(t.lo)) to \(durationText(t.hi)), \(phrase)."))")
                     .font(StrandFont.footnote)
                     .foregroundStyle(StrandPalette.textSecondary)
                     .lineLimit(2)

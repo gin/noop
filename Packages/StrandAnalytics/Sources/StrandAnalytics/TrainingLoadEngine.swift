@@ -19,7 +19,7 @@ import Foundation
 /// Missing calendar days are NEVER silently filled with zero. A real rest day must be a row whose load
 /// is 0; a missing row or a nil load breaks the contiguous suffix the model runs over. This is the same
 /// "don't invent zero, don't compress calendar time" discipline the rest of StrandAnalytics uses.
-public enum TrainingLoadEngine {
+public enum TrainingLoadEngine: Sendable {
     public struct Configuration: Sendable, Equatable {
         public let chronicTimeConstantDays: Double
         public let acuteTimeConstantDays: Double

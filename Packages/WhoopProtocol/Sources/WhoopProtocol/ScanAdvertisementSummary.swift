@@ -17,7 +17,7 @@ import Foundation
 /// modes apart, which is the whole question, and carrying nothing identifying.
 ///
 /// Kotlin twin: `ScanAdvertisementSummary`.
-public enum ScanAdvertisementSummary {
+public enum ScanAdvertisementSummary: Sendable {
 
     /// - Parameters:
     ///   - localNameLength: the local name's SIZE IN UTF-8 BYTES (see `localNameLength(_:)`), which can

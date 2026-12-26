@@ -7,6 +7,7 @@ import WhoopStore
 /// claimed. Both defects were invisible to the build and to every existing test, because the shared
 /// resolvers that answer these questions correctly (`SkinTempDisplay`, `Repository.lastRespDay`) were
 /// used by Liquid Today, the Health tab and the Sleep tab — and by this screen alone, not at all.
+@MainActor
 final class TodayVitalCardTests: XCTestCase {
 
     private func day(_ d: String, resp: Double? = nil) -> DailyMetric {

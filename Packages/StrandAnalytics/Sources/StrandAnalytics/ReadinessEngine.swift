@@ -20,7 +20,7 @@ import WhoopStore
 ///
 /// Not medical advice. These are approximations from a consumer strap; they describe trends in
 /// *your own* data, nothing more.
-public enum ReadinessEngine {
+public enum ReadinessEngine: Sendable {
 
     // MARK: Output types
 

@@ -16,7 +16,7 @@ import Foundation
 // `effort` is the day's Effort/strain score on NOOP's native 0…100 scale (the value stored as
 // `DailyMetric.strain`). The bump is intentionally modest (≤ 0.7 L) so a hard day nudges the target up
 // without ever turning the guide into a hard rule.
-public enum HydrationGoal {
+public enum HydrationGoal: Sendable {
 
     // MARK: - Constants (mirror these EXACTLY in the Android twin — they are Int there)
 

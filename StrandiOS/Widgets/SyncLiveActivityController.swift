@@ -1,5 +1,6 @@
 #if os(iOS)
-import ActivityKit
+// ActivityKit does not declare `Activity` Sendable, though its update/end calls are safe from any context.
+@preconcurrency import ActivityKit
 import Combine
 import Foundation
 import UIKit

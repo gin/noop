@@ -61,8 +61,8 @@ enum PendingIntents {
 
 /// Record a timestamped "moment" — the iOS analogue of the strap double-tap "mark a moment" action.
 struct MarkMomentIntent: AppIntent {
-    static var title: LocalizedStringResource = "Mark a Moment"
-    static var description = IntentDescription("Record a timestamped moment in NOOP.")
+    static let title: LocalizedStringResource = "Mark a Moment"
+    static let description = IntentDescription("Record a timestamped moment in NOOP.")
 
     func perform() async throws -> some IntentResult & ProvidesDialog {
         PendingIntents.append(.markMoment, at: Date())
@@ -72,9 +72,9 @@ struct MarkMomentIntent: AppIntent {
 
 /// Send a confirming haptic buzz to the strap. Opens the app so the live BLE link can deliver it.
 struct BuzzStrapIntent: AppIntent {
-    static var title: LocalizedStringResource = "Buzz Strap"
-    static var description = IntentDescription("Send a haptic buzz to your WHOOP strap.")
-    static var openAppWhenRun = true
+    static let title: LocalizedStringResource = "Buzz Strap"
+    static let description = IntentDescription("Send a haptic buzz to your WHOOP strap.")
+    static let openAppWhenRun = true
 
     func perform() async throws -> some IntentResult {
         PendingIntents.append(.buzz)
@@ -91,9 +91,9 @@ struct BuzzStrapIntent: AppIntent {
 /// (the Dynamic Island "Connecting… / Syncing… N chunks" readout) from the background. A plain intent
 /// running in a background-launched app is refused by ActivityKit.
 struct SyncStrapIntent: LiveActivityIntent {
-    static var title: LocalizedStringResource = "Sync Strap"
-    static var description = IntentDescription("Pull your WHOOP strap's stored history into NOOP now.")
-    static var openAppWhenRun = false
+    static let title: LocalizedStringResource = "Sync Strap"
+    static let description = IntentDescription("Pull your WHOOP strap's stored history into NOOP now.")
+    static let openAppWhenRun = false
 
     @MainActor
     func perform() async throws -> some IntentResult & ProvidesDialog {
@@ -111,9 +111,9 @@ struct SyncStrapIntent: LiveActivityIntent {
 /// to the configured provider and surfaces the response. The question is spoken or typed in Siri;
 /// the app handles the actual network call using the user's saved key.
 struct AskCoachIntent: AppIntent {
-    static var title: LocalizedStringResource = "Ask Coach"
-    static var description = IntentDescription("Ask your NOOP Coach a question about your recovery, sleep, or training.")
-    static var openAppWhenRun = true
+    static let title: LocalizedStringResource = "Ask Coach"
+    static let description = IntentDescription("Ask your NOOP Coach a question about your recovery, sleep, or training.")
+    static let openAppWhenRun = true
 
     /// The question to ask, populated by Siri from the user's spoken phrase.
     @Parameter(title: "Question")

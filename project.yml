@@ -1,5 +1,7 @@
 name: Strand
 options:
+  # Also stamps LastUpgradeCheck, so Xcode does not ask to "update to recommended settings".
+  xcodeVersion: "27.0"
   deploymentTarget:
     macOS: "13.0"
   createIntermediateGroups: true
@@ -22,11 +24,11 @@ settings:
     # SAME value — they must match or iOS warns "extension version must match parent app" (#416).
     # macOS sets its own CFBundleVersion on the Strand target and is unaffected by this.
     CURRENT_PROJECT_VERSION: "435"
-    SWIFT_VERSION: "5.0"
+    # Swift 6 language mode: data-race safety is checked at compile time. Requires Xcode 27.
+    SWIFT_VERSION: "6.0"
     # Emit localizable strings so Xcode auto-extracts every LocalizedStringKey into the
     # String Catalog on build (the English (US) base entries).
     SWIFT_EMIT_LOC_STRINGS: YES
-    SWIFT_STRICT_CONCURRENCY: minimal
     CODE_SIGN_STYLE: Automatic
     # Single source of truth for the App Group id shared by the iOS app + its widget / Live Activity
     # extension. Referenced as $(APP_GROUP_ID) by both targets' entitlements and Info.plist, and read
@@ -161,7 +163,7 @@ targets:
   StrandTests:
     type: bundle.unit-test
     platform: macOS
-    deploymentTarget: "13.0"
+    deploymentTarget: "14.0"
     sources:
       - StrandTests
       # Compile the exact cross-target snapshot source into the test bundle so the AltStore App Group

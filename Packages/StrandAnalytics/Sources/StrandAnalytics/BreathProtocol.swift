@@ -90,7 +90,7 @@ public struct BreathProtocol: Equatable, Sendable, Identifiable {
 }
 
 /// Haptic / phase cue list from a playable protocol for a fixed session window.
-public enum BreathProtocolPlayer {
+public enum BreathProtocolPlayer: Sendable {
 
     public static let holdLoops: Int = 0
     public static let textOnlyLoops: Int = 0

@@ -20,7 +20,7 @@ import Foundation
 //     curve — e.g. the US FRIEND equation — because the scale offset would bias everyone by ~15 yr.)
 //
 // All numbers below are literal published coefficients. Do not change without re-verifying the source.
-public enum FitnessAgeEngine {
+public enum FitnessAgeEngine: Sendable {
 
     // MARK: - Nes 2011 waist-circumference coefficients (JAHA PMC7428991, confirmed vs CERG)
     // VO₂max = intercept − ageC·age + paiC·PA − wcC·waist − rhrC·RHR

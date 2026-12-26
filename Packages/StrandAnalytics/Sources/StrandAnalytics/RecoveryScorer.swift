@@ -46,7 +46,7 @@ import WhoopProtocol
 // (< MIN_NIGHTS_SEED valid nights), recovery() returns nil. Callers may use
 // RECOVERY_POPULATION_MEAN (58.0) as a fallback but should flag it.
 
-public enum RecoveryScorer {
+public enum RecoveryScorer: Sendable {
 
     // MARK: - Constants (recovery.py)
 

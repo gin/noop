@@ -97,7 +97,7 @@ public struct WindowedPair: Equatable, Sendable {
     }
 }
 
-public enum LabBookProjection {
+public enum LabBookProjection: Sendable {
 
     /// The constant device-id every projected marker day is written under, so a
     /// future cross-device file sync would line up and the per-source resolver treats

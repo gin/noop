@@ -10,7 +10,7 @@ import Foundation
 /// INTERPOLATED evenly across the workout window `[startTs, endTs]` (total duration is exact; instantaneous
 /// pace is not), and workout-level metadata (sport, distance, calories, avg/max HR). That's the honest
 /// maximum from what's stored, and what Strava / Garmin Connect need to read the track as a timed activity.
-public enum RouteExporter {
+public enum RouteExporter: Sendable {
 
     public enum Format: String, Sendable, Equatable {
         case gpx, fit

@@ -53,7 +53,7 @@ public struct TestMode: Sendable, Identifiable {
 
 /// The single source the Test Centre IA iterates. Order is priority order on screen. The Kotlin twin is
 /// TestModeRegistry.kt, byte-aligned (same ids, titles, captures), verified by a parity test.
-public enum TestModeRegistry {
+public enum TestModeRegistry: Sendable {
 
     /// Phase 1 shipped sleep + battery; Phase 2 appends the 🔴 high-pain domains plus the scoring chain
     /// (connection, workouts, display, import, steps, recovery, hrv). Order is screen priority order.

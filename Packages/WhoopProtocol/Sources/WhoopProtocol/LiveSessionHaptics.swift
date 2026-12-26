@@ -13,7 +13,7 @@ import Foundation
 /// Kotlin twin: `android/app/src/main/java/com/noop/protocol/LiveSessionHaptics.kt`; the two pulse lists are
 /// pinned identical by matching unit tests on both platforms. Design contract:
 /// docs/superpowers/specs/2026-07-04-live-sessions-design.md.
-public enum LiveSessionHaptics {
+public enum LiveSessionHaptics: Sendable {
 
     /// The coach's entire signalling vocabulary. Silence (no signal) is the third, most common, state and
     /// carries no pulses at all — it is never sent, only felt as the absence of these two.

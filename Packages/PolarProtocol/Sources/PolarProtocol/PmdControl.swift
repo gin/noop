@@ -18,7 +18,7 @@ import Foundation
 // yet confirmed against a real device in this repo — no consumer should treat a parsed `Response` as
 // authoritative until an H10 / Verity Sense settles it, exactly as the roadmap flags the PPI flag polarity.
 
-public enum PolarPmdControl {
+public enum PolarPmdControl: Sendable {
 
     /// Control-point opcodes — the FIRST byte of a control-point WRITE (§PMD).
     public enum Opcode: UInt8, Sendable, Equatable {

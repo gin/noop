@@ -30,7 +30,7 @@ import WhoopProtocol
 //   6. Viterbi/HMM transition smoothing with a sticky transition matrix.
 // All coefficients are fixed a-priori from sleep physiology + population base rates (NOT fit to labels).
 
-public enum SleepStagerV2 {
+public enum SleepStagerV2: Sendable {
 
     /// Build a 30 s hypnogram for `[start, end]` with this recipe and return `StageSegment`s tiling the
     /// span. DROP-IN: same signature + return type as `SleepStager.stageSession`, so a caller can switch

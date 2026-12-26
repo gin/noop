@@ -100,7 +100,7 @@ public struct LabMarkerCsvResult: Sendable, Equatable {
     public var distinctMarkers: Int { Set(rows.map(\.markerKey)).count }
 }
 
-public enum LabMarkerCsvImport {
+public enum LabMarkerCsvImport: Sendable {
 
     /// Provenance/source id stored on every imported reading (`LabMarker.source`).
     public static let sourceId = "lab-csv"

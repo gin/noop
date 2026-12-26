@@ -13,7 +13,7 @@ import Foundation
 /// nightly ±°C deviation after baseline calibration; firmware layout dependent).
 ///
 /// Twin of `com.noop.data.WhoopLiveCapabilities`. Pure — covered by `swift test`.
-public enum WhoopLiveCapabilities {
+public enum WhoopLiveCapabilities: Sendable {
 
     /// Core metrics every WHOOP generation can feed in NOOP over BLE (no calibrated SpO₂ %).
     public static let base: Set<Metric> = [.hr, .hrv, .skinTemp, .sleep, .strainLoad]

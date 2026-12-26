@@ -7,7 +7,7 @@ import Foundation
 //   • sleep_phase_5_min / sleep_phase_30_sec — the hypnogram: '1'=deep, '2'=light, '3'=REM, '4'=awake.
 //   • movement_30_sec                         — motion:      '1'=no motion, '2'=restless, '3'=tossing, '4'=active.
 
-public enum OuraHypnogram {
+public enum OuraHypnogram: Sendable {
 
     /// `sleep_phase_*` digit → NOOP stage string ("deep"/"light"/"rem"/"wake", matching
     /// `WearableSleepStageInterval`). Unknown digits → nil (skipped, the epoch clock still advances).

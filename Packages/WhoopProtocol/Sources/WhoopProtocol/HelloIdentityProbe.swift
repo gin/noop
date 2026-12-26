@@ -24,7 +24,7 @@ import Foundation
 /// the default, shareable strap log.
 ///
 /// Pure and Foundation-only, so it unit-tests with no strap, no BLE and no app.
-public enum HelloIdentityProbe {
+public enum HelloIdentityProbe: Sendable {
 
     /// ASCII digits/letters. A serial is alphanumeric; this is what separates a candidate from the
     /// punctuation-and-symbols runs that binary payloads produce by chance.

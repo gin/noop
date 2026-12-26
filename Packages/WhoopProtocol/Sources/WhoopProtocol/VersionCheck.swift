@@ -3,7 +3,7 @@ import Foundation
 /// Version-string comparison for the in-app "Check for updates". Lives here because this package is
 /// the one with a unit-test target; the comparison is the only part with a real bug risk (a plain
 /// string compare gets `1.40` vs `1.39` and `1.9` vs `1.10` WRONG).
-public enum VersionCheck {
+public enum VersionCheck: Sendable {
 
     /// True iff `latest` is a strictly newer version than `current`. Compares dot-separated numeric
     /// segments left to right (so `1.40 > 1.39` and `1.9 < 1.10`). Tolerant of a leading "v" and any

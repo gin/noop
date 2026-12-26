@@ -5,6 +5,7 @@ import XCTest
 /// before any link can serve. The request is parked and the connect handshake's on-connect kick consumes it:
 /// a fresh request upgrades that kick to the un-floored `.manual` tier; a stale or absent one leaves the
 /// ordinary `.connect` kick alone. Pure value logic, no CoreBluetooth seam.
+@MainActor
 final class PendingManualSyncTests: XCTestCase {
     private let now = Date(timeIntervalSince1970: 1_700_000_000)
 

@@ -5,7 +5,8 @@ import WhoopStore
 
 @MainActor
 final class CollectorStandardHRContactTests: XCTestCase {
-    private final class CaptureStore: StoreWriting {
+    // Each test drives this double sequentially.
+    private final class CaptureStore: StoreWriting, @unchecked Sendable {
         enum Failure: Error { case requested }
 
         var inserted: [Streams] = []

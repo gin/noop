@@ -31,7 +31,7 @@ import Foundation
 /// Measuring width via a zero-impact background reader instead lets the row self-size in height, so it grows
 /// to fit the rings + labels + badges and never clips. Reduce keeps the max, ignoring any 0 default.
 private struct HeroRingRowWidthKey: PreferenceKey {
-    static var defaultValue: CGFloat = 0
+    static let defaultValue: CGFloat = 0
     static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value = max(value, nextValue()) }
 }
 
@@ -45,7 +45,7 @@ private struct HeroRingRowWidthKey: PreferenceKey {
 /// When the chart leaves the tree (the sparse-day empty card) no view emits, the value falls back to
 /// `.null`, and `.null.contains(_:)` is always false, so the mask disarms itself.
 private struct HRChartFrameKey: PreferenceKey {
-    static var defaultValue: CGRect = .null
+    static let defaultValue: CGRect = .null
     static func reduce(value: inout CGRect, nextValue: () -> CGRect) {
         let next = nextValue()
         if !next.isNull { value = next }
@@ -196,7 +196,7 @@ struct TodayView: View {
     private var dayCycleMode: DayCycleMode { DayCycleMode.persisted(dayCycleModeRaw) }
     /// Product mark, never natural-language copy. Keeping it out of localization also makes source
     /// classification and tint selection stable when the app language changes.
-    private static let whoopBrandName = "WHOOP"
+    nonisolated private static let whoopBrandName = "WHOOP"
     @EnvironmentObject var repo: Repository
     // PERF (scroll stutter): TodayView deliberately does NOT observe `LiveState` directly. A connected
     // strap publishes `LiveState` ~1 Hz (heart rate + each R-R packet), and an `@EnvironmentObject live`
@@ -753,13 +753,13 @@ struct TodayView: View {
     /// Carry-over recency cap (#779): the "Last night" framing only holds when the carried scored day is
     /// within this many days of today. A weeks-old import is still carried so the recovery side isn't a bare
     /// blank, but it is relabelled "Latest sleep · <date>" so a stale number is NEVER passed off as today's.
-    static let carryFreshnessDays = 2
+    nonisolated static let carryFreshnessDays = 2
 
     /// True when the carried scored day is OLDER than the freshness cap (#779), which drives the "Latest
     /// sleep" relabel. Pure + unit-testable. Both keys are "yyyy-MM-dd"; an unparseable key (or non-positive gap)
     /// reads as fresh so we never over-claim staleness. `todayKey` is today's logical-day key (carry-over is
     /// today-only). Mirror EXACTLY in Kotlin.
-    static func isCarryStale(priorDayKey: String, todayKey: String) -> Bool {
+    nonisolated static func isCarryStale(priorDayKey: String, todayKey: String) -> Bool {
         guard let prior = dayKeyParser.date(from: priorDayKey),
               let today = dayKeyParser.date(from: todayKey) else { return false }
         let days = Calendar.current.dateComponents([.day], from: prior, to: today).day ?? 0
@@ -809,7 +809,7 @@ struct TodayView: View {
     /// freshness cap it reads "Last night · <date>"; once the carried day is older than the cap (#779) it
     /// reads "Latest sleep · <date>" so a weeks-old import is never surfaced as "Last night". Shared by every
     /// carried recovery read-out so the prior-day provenance reads identically. Mirror EXACTLY in Kotlin.
-    static func carriedCaption(priorDayKey: String, todayKey: String) -> String {
+    nonisolated static func carriedCaption(priorDayKey: String, todayKey: String) -> String {
         let date = lastChargeDateFmt(priorDayKey)
         return isCarryStale(priorDayKey: priorDayKey, todayKey: todayKey)
             ? String(localized: "Latest sleep · \(date)")
@@ -928,7 +928,7 @@ struct TodayView: View {
     /// (`deviceId`, normally "my-whoop") reads "Whoop"; the Apple-Health source reads "Apple Health".
     /// Any other real source (Mi Band, Health Connect, nutrition) keeps its `FusionSource.displayName`
     ///, still the genuine merge winner, never a blanket claim. Mirror EXACTLY in Kotlin.
-    static func provenanceDisplayLabel(rawSource: String, deviceId: String) -> String {
+    nonisolated static func provenanceDisplayLabel(rawSource: String, deviceId: String) -> String {
         if rawSource.hasPrefix(vo2MaxAttributionPrefix) {
             let raw = String(rawSource.dropFirst(vo2MaxAttributionPrefix.count))
             let method = vo2MaxEstimatorDisplayName(Vo2MaxEstimator(rawValue: raw))
@@ -1080,7 +1080,7 @@ struct TodayView: View {
 
     /// Parses a stored `yyyy-MM-dd` day key in the device-local zone (matching how DailyMetric.day
     /// is written), local so a key never shifts a day under timezone conversion.
-    private static let dayKeyParser: DateFormatter = {
+    private nonisolated static let dayKeyParser: DateFormatter = {
         let f = DateFormatter()
         f.locale = Locale(identifier: "en_US_POSIX")
         f.dateFormat = "yyyy-MM-dd"
@@ -1088,7 +1088,7 @@ struct TodayView: View {
     }()
     /// "d MMM" for a stored `yyyy-MM-dd` day key, used by the carried-over Charge caption (#543). Falls
     /// back to the raw key if it can't be parsed so the caption is never empty.
-    private static func lastChargeDateFmt(_ dayKey: String) -> String {
+    private nonisolated static func lastChargeDateFmt(_ dayKey: String) -> String {
         guard let date = dayKeyParser.date(from: dayKey) else { return dayKey }
         let f = DateFormatter()
         f.locale = AppLanguage.activeLocale
@@ -2371,7 +2371,7 @@ struct TodayView: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("Synthesis. \(status)")
+            .accessibilityLabel(Text("Synthesis. \(Text(status))"))
             .accessibilityHint("Collapse")
         } else {
             // Collapsed: a one-liner with the category overline, the status headline and a down-chevron.
@@ -2398,7 +2398,7 @@ struct TodayView: View {
                 }
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("Synthesis. \(status)")
+            .accessibilityLabel(Text("Synthesis. \(Text(status))"))
             .accessibilityHint("Expand for the full read")
         }
     }
@@ -3068,7 +3068,7 @@ struct TodayView: View {
         }
         .padding(.vertical, 13)
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(label): \(value) \(unit)")
+        .accessibilityLabel(Text("\(Text(label)): \(value) \(unit)"))
     }
 
     // MARK: Synthesis card, today's read, or the carried last-scored read (#543)

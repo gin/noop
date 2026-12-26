@@ -61,7 +61,7 @@ import Foundation
 /// consistent with a device-flag block" having sent no data-generation command at all, and a second
 /// `SELECT_WRIST`-only run that came back `FAILURE` rendered "LIKELY blockedByDeviceFlags". Both
 /// manufactured evidence for hypothesis (e) of #891 out of runs that could not speak to it.
-public enum Whoop5EcgProbe {
+public enum Whoop5EcgProbe: Sendable {
 
     /// The 5/MG COMMAND_RESPONSE result code, at frame[12] — the same offset `BodyLocationProbe` reads.
     public static let resultCodeOffset = 12

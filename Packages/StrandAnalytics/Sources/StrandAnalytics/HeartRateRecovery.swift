@@ -10,7 +10,7 @@ import WhoopProtocol
 ///
 /// Missing post-workout coverage stays nil. The engine never interpolates across a gap or turns a missing
 /// reading into zero, which is important when a strap disconnects as the workout ends.
-public enum HeartRateRecovery {
+public enum HeartRateRecovery: Sendable {
     public struct Result: Equatable, Sendable {
         public let endHR: Int
         public let after1Minute: Int?

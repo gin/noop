@@ -349,7 +349,7 @@ public struct RawLabradorPacket: Equatable, Sendable {
 
 // MARK: - Decode + command construction
 
-public enum Whoop5Ecg {
+public enum Whoop5Ecg: Sendable {
 
     /// Bytes in the shared status header that both packets open with.
     public static let headerLength = 17

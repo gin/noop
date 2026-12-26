@@ -18,7 +18,7 @@ import Foundation
 //
 // We never claim it "lowers your heart rate" as a therapeutic outcome — it offers a rhythm to relax toward.
 
-public enum HRDownPacer {
+public enum HRDownPacer: Sendable {
 
     // MARK: - Config
 

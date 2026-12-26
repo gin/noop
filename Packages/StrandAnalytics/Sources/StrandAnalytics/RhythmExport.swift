@@ -17,7 +17,7 @@ import Foundation
 // byte-identical across platforms: the numbers come from the same pure RhythmScreener, and `num`
 // pre-rounds so the FORMATTING matches too (a user comparing an iPhone and an Android export of
 // the same night sees the same file). Pure + deterministic; no clock, no I/O.
-public enum RhythmExport {
+public enum RhythmExport: Sendable {
 
     /// The disclaimer stamped on every export, verbatim from the Rhythm screen's own copy, so a
     /// shared file can never be read as a medical assessment on its own.

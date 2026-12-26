@@ -18,11 +18,11 @@ import Foundation
 ///     MM-tens, MM-units); an extra-long gap separates the hour block from the minute block.
 ///   • a digit of 0 emits NO pulse — the group is signalled only by the surrounding group gaps, so
 ///     e.g. 10:05 is [long](ten-hour) · gap · (no hour-units) · BLOCK · (no min-tens) · gap · short×5.
-public enum HapticClock {
+public enum HapticClock: Sendable {
 
     /// One buzz instruction: buzz the wrist for `durationMs`, then stay silent for `gapMs`.
     /// `Equatable` so tests can assert the exact list; plain ints keep it portable to Kotlin.
-    public struct Pulse: Equatable {
+    public struct Pulse: Equatable, Sendable {
         public let durationMs: Int
         public let gapMs: Int
         public init(durationMs: Int, gapMs: Int) {

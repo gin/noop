@@ -46,7 +46,7 @@ public struct Correlation: Equatable, Sendable {
     }
 }
 
-public enum CorrelationEngine {
+public enum CorrelationEngine: Sendable {
 
     // MARK: - Pearson + regression
 

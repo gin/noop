@@ -12,7 +12,7 @@ import WhoopProtocol
 /// still an estimate, not cloud/clinical parity.
 ///
 /// Kept byte-for-byte in lockstep with the Kotlin twin `StepsCounter.stepsInWindow`.
-public enum StepsCounter {
+public enum StepsCounter: Sendable {
     private static let locomotionActivityClasses: Set<Int> = [1, 2]
 
     static func hasActivityClasses(_ samples: [StepSample]) -> Bool {

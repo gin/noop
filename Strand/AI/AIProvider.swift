@@ -259,7 +259,7 @@ protocol AIProviderClient {
         systemPrompt: String,
         messages: [(role: ChatMessage.Role, content: String)],
         session: URLSession,
-        onDelta: (String) -> Void
+        onDelta: @MainActor (String) -> Void
     ) async throws
 
     /// K11: Stream a chat turn with an optional inline image (base64 PNG). Only Gemini implements
@@ -272,7 +272,7 @@ protocol AIProviderClient {
         messages: [(role: ChatMessage.Role, content: String)],
         inlineImage: String?,
         session: URLSession,
-        onDelta: (String) -> Void
+        onDelta: @MainActor (String) -> Void
     ) async throws
 }
 
@@ -286,7 +286,7 @@ extension AIProviderClient {
         messages: [(role: ChatMessage.Role, content: String)],
         inlineImage: String?,
         session: URLSession,
-        onDelta: (String) -> Void
+        onDelta: @MainActor (String) -> Void
     ) async throws {
         try await stream(key: key, model: model, systemPrompt: systemPrompt,
                          messages: messages, session: session, onDelta: onDelta)
@@ -301,11 +301,11 @@ extension AIProviderClient {
         systemPrompt: String,
         messages: [(role: ChatMessage.Role, content: String)],
         session: URLSession,
-        onDelta: (String) -> Void
+        onDelta: @MainActor (String) -> Void
     ) async throws {
         let reply = try await send(key: key, model: model, systemPrompt: systemPrompt,
                                     messages: messages, session: session)
-        onDelta(reply)
+        await onDelta(reply)
     }
 }
 
@@ -373,7 +373,7 @@ func emptyReplyError(_ json: [String: Any]) -> AICoachError {
 func performStreamingRequest(
     _ req: URLRequest,
     session: URLSession,
-    onLine: (String) -> Void
+    onLine: (String) async -> Void
 ) async throws {
     let bytes: (URLSession.AsyncBytes, URLResponse)
     do {
@@ -391,7 +391,7 @@ func performStreamingRequest(
         // Read line-by-line from the SSE byte stream. `URLSession.AsyncBytes` splits on \n.
         for try await line in bytes.0.lines {
             if let payload = SseDeltas.dataPayload(fromLine: line) {
-                onLine(payload)
+                await onLine(payload)
             }
         }
     case let status where AICoachError.isKeyRejection(status):

@@ -37,7 +37,7 @@ import WhoopProtocol
 //
 // APPROXIMATE, non-clinical. Units are ms^2 (power of an R-R series in ms), the conventional HRV unit.
 
-public enum HRVFreqDomain {
+public enum HRVFreqDomain: Sendable {
 
     // MARK: - Band edges (Hz) and span gates (s), pinned by test, mirrored in the Kotlin twin.
 

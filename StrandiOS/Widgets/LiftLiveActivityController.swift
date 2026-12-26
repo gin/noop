@@ -1,6 +1,7 @@
 #if os(iOS)
 import Foundation
-import ActivityKit
+// ActivityKit does not declare `Activity` Sendable, though its update/end calls are safe from any context.
+@preconcurrency import ActivityKit
 import UIKit
 
 /// Starts, updates and ends the Lift Log session Live Activity.

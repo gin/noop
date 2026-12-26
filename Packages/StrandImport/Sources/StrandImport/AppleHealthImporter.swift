@@ -21,7 +21,7 @@ import ZIPFoundation
 ///   level → only top-level records are ingested, and a final dedupe pass on
 ///   `type+start+end+source+value` removes any residual duplicates.
 /// - Dates `yyyy-MM-dd HH:mm:ss Z` parsed with `Locale(en_US_POSIX)`.
-public struct AppleHealthImporter {
+public struct AppleHealthImporter: Sendable {
 
     /// When `true` (the default) the parsed `[HealthSample]` array is retained on
     /// the result — what every existing test and call site expects. The app's

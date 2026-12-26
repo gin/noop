@@ -30,7 +30,7 @@ import WhoopProtocol
 ///    not for an absolute. A re-learned anchor puts backfilled nights on a different offset from the
 ///    stored ones and the chart plots two scales as one line. **No anchor ⇒ decline, never the global
 ///    default.**
-public enum SkinTempBackfill {
+public enum SkinTempBackfill: Sendable {
 
     /// One night the backfill is considering: the day key, the night's read window (from/to in unix
     /// seconds), and the device owner whose raw streams should be read. The walker builds these from

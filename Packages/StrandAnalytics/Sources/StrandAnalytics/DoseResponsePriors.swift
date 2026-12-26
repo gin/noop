@@ -56,7 +56,7 @@ public struct DoseResponsePrior: Equatable, Sendable {
     }
 }
 
-public enum DoseResponsePriors {
+public enum DoseResponsePriors: Sendable {
 
     /// The default outcome each dosed behaviour's headline prior is expressed in.
     /// Alcohol's headline effect is on Charge; caffeine's is on HRV (timing proxy).

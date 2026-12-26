@@ -95,7 +95,7 @@ public struct AppleDailyAggregate: Equatable, Sendable {
 // MARK: - Aggregator
 
 /// Turns a parsed Apple Health export into per-day aggregates.
-public enum AppleHealthAggregator {
+public enum AppleHealthAggregator: Sendable {
 
     // MARK: Type identifiers
     //
@@ -321,7 +321,7 @@ public enum AppleHealthAggregator {
 /// `sorted { $0.day < $1.day }`. `daily(samples:)` is implemented as a thin loop
 /// over this type, so the existing `AppleHealthAggregatorTests` keep validating
 /// both the batch and incremental paths at once.
-public struct AppleDailySampleAccumulator {
+public struct AppleDailySampleAccumulator: Sendable {
 
     /// Per-day running state. Means are kept as (sum, count) — no per-sample
     /// arrays — and max as a running maximum, so memory is O(days).

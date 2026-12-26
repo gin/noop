@@ -22,7 +22,7 @@ import Foundation
 // guessed; if fewer than `minScoredPaces` score, we report "no lock" and fall back to the 5.5 br/min
 // coherence pace. We never claim the pace is permanent — the caller dates it; it drifts.
 
-public enum ResonanceEngine {
+public enum ResonanceEngine: Sendable {
 
     // MARK: - Candidate paces
 

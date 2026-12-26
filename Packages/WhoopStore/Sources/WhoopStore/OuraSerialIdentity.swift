@@ -10,7 +10,7 @@ import Foundation
 /// its own home (`ExperimentalBrand.oura`'s `idPrefix`, `SourceCoordinator.adoptOuraSerial`) and does not
 /// share WHOOP's `adoptedId`/`mayAdopt`/`isAlreadyAdopted` machinery — only the LOG-SAFETY shape is
 /// common, not the identity model. Kotlin twin: `OuraSerialIdentity`.
-public enum OuraSerialIdentity {
+public enum OuraSerialIdentity: Sendable {
     /// The one place the Oura id namespace is spelled, matching `ExperimentalBrand.oura.idPrefix` and
     /// `DeviceBrandCatalog`'s `"oura"` entry — kept here too so `LiveState.redactPii`'s Oura rule and this
     /// masking function agree on the prefix without importing the brand catalog into a pure package.

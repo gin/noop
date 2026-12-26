@@ -13,7 +13,7 @@ import Foundation
 
 /// Pure SSE delta extraction for the three provider wire shapes the coach speaks.
 /// Byte-twin of Android `com.noop.analytics.SseDeltas`.
-public enum SseDeltas {
+public enum SseDeltas: Sendable {
 
     /// The SSE stream terminator sent by OpenAI-compatible servers.
     public static let doneMarker = "[DONE]"
@@ -121,6 +121,6 @@ public enum SseDeltas {
 }
 
 /// The provider wire shape to use for delta extraction. `.custom` shares the OpenAI shape.
-public enum SseProvider {
+public enum SseProvider: Sendable {
     case openAi, custom, gemini, anthropic
 }

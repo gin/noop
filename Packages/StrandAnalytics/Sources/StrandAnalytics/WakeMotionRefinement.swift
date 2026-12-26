@@ -45,7 +45,7 @@ import WhoopProtocol
 // signal: land it as an opt-in refinement, never the default, until it has more than this one reference
 // night behind it. All thresholds below are NAMED CONSTANTS fixed a-priori from that reference night, not
 // fit to labels. Pure, deterministic, no I/O — the Kotlin twin is `WakeMotionRefinement.kt`.
-public enum WakeMotionRefinement {
+public enum WakeMotionRefinement: Sendable {
 
     // MARK: - Tunables (named, documented constants — see the header for where each one comes from)
 

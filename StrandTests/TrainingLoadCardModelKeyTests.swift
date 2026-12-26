@@ -10,6 +10,7 @@ import WhoopStore
 /// accumulating strain through the day — so unlike `CompareView.modelKey`'s count+endpoints idiom, this
 /// key must change when a value inside the trailing window changes, not just when the day range/count
 /// does. These pin that contract directly, without rendering the chart.
+@MainActor
 final class TrainingLoadCardModelKeyTests: XCTestCase {
     private func metric(day: String, strain: Double?) -> DailyMetric {
         DailyMetric(day: day, totalSleepMin: nil, efficiency: nil, deepMin: nil, remMin: nil,

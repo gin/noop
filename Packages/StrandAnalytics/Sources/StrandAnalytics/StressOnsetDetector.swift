@@ -28,7 +28,7 @@ import Foundation
 //
 // All `ts`/`nowSec` are wall-clock unix SECONDS. Outputs are APPROXIMATE, not medical advice.
 
-public enum StressOnsetDetector {
+public enum StressOnsetDetector: Sendable {
 
     // MARK: - Tunables (evaluateStress parity + the new fast/gate pieces)
 

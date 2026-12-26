@@ -27,7 +27,7 @@ import Foundation
 /// the day-cache duration are measured rather than reasoned about.
 ///
 /// Instrumentation only: nothing reads these counts but the log line.
-public enum StoreProbeTally {
+public enum StoreProbeTally: Sendable {
     /// Render ordered `(name, calls, seconds)` probes as one line.
     ///
     /// `calls` is printed beside the time because the two answer different questions: the time says whether

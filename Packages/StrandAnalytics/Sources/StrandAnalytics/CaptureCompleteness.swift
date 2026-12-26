@@ -37,7 +37,7 @@ public struct CaptureCheck: Sendable, Codable, Equatable {
     }
 }
 
-public enum CaptureCompleteness {
+public enum CaptureCompleteness: Sendable {
 
     /// The declarative map {domain -> expected killer-trace token(s)}. A domain is OK at export when the
     /// redacted report contains at least one line carrying ANY of its tokens. The tokens are the verbatim

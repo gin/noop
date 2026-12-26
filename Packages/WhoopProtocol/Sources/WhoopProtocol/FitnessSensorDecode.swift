@@ -115,7 +115,7 @@ public struct FitnessSensorReading: Equatable, Sendable {
 }
 
 /// Pure decoders for the three standard fitness-sensor measurement characteristics. Stateless.
-public enum FitnessSensorDecode {
+public enum FitnessSensorDecode: Sendable {
 
     // MARK: - Little-endian readers (bounds-checked over UNTRUSTED input) — same shape as FTMSDecode.Reader
 

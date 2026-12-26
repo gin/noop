@@ -30,12 +30,12 @@ final class LiftMetricsStoreAgreementTests: XCTestCase {
                        reps: [Int] = []) async throws -> WhoopStore {
         let store = try await WhoopStore.inMemory()
         let writer = store.registryWriter
-        try await writer.write { db in
+        try await writer.write { [day] db in
             try db.execute(sql: """
                 INSERT INTO liftSession (id, deviceId, startTs, endTs, sport, programId, programName,
                                          sessionRpe, note)
                 VALUES ('s1', 'dev', ?, ?, 'Strength Training', NULL, NULL, NULL, NULL)
-                """, arguments: [self.day, self.day + 3600])
+                """, arguments: [day, day + 3600])
             for (i, r) in rows.enumerated() {
                 try db.execute(sql: """
                     INSERT INTO liftSet (id, deviceId, sessionId, ord, exercise, primaryMuscle,

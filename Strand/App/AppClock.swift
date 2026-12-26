@@ -67,11 +67,12 @@ enum AppClock {
         return l
     }
 
-    private static var cached: (template: String, locale: String, formatter: DateFormatter)?
-    private static var cachedSystem24: Bool?
-    private static var cachedActiveLocale: Locale?
-    private static var cachedFormattingLocale: Locale?
-    private static var cachedFormattingLocaleID: String?
+    nonisolated(unsafe) private static var cached: (template: String, locale: String, formatter: DateFormatter)?
+    nonisolated(unsafe) private static var cachedSystem24: Bool?
+    nonisolated(unsafe) private static var cachedActiveLocale: Locale?
+    nonisolated(unsafe) private static var cachedFormattingLocale: Locale?
+    nonisolated(unsafe) private static var cachedFormattingLocaleID: String?
+    /// The caches above are `nonisolated(unsafe)` because this lock, not an actor, serialises them.
     /// One lock for every cache here. Each accessor takes it around its own read-modify-write and
     /// releases before returning, so none of them nest - NSLock is not recursive and a nested take would
     /// deadlock the main thread, which is a far worse failure than the cost this exists to avoid.
@@ -94,7 +95,8 @@ enum AppClock {
     /// touching it below is the whole registration. The system 24-hour switch and the device locale can
     /// both change with no write from us; without this the memo above would serve a stale answer for the
     /// rest of the process, which is worse than the per-access cost it replaced.
-    private static let localeObserver: NSObjectProtocol = NotificationCenter.default.addObserver(
+    // Never read after registration; it only keeps the token alive.
+    nonisolated(unsafe) private static let localeObserver: NSObjectProtocol = NotificationCenter.default.addObserver(
         forName: NSLocale.currentLocaleDidChangeNotification, object: nil, queue: nil
     ) { _ in AppClock.invalidate() }
 

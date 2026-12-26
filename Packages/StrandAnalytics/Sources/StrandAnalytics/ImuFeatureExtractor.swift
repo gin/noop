@@ -38,7 +38,7 @@ public struct ImuActivityFeatures: Equatable, Sendable, Codable {
     }
 }
 
-public enum ImuFeatureExtractor {
+public enum ImuFeatureExtractor: Sendable {
 
     /// Cadence search band, Hz — human gait/pedal foot rate (≈72–210 steps/min). Below the IMU Nyquist.
     public static let cadenceBand: ClosedRange<Double> = 1.2...3.5

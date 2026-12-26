@@ -22,7 +22,7 @@ import WhoopStore
 //
 // Pure and database-free; the engine feeds it this pass's fresh values, the dashboard the stored rows.
 // Byte-identical twin of the Kotlin `ChargeBaselines`.
-public enum ChargeBaselines {
+public enum ChargeBaselines: Sendable {
 
     /// Calendar days of nightly history a Charge baseline reads, counted back from the anchor day and
     /// including it. Deliberately the default scan window (`analyzeRecent(maxDays: 21)`), so the own nights

@@ -83,7 +83,7 @@ public struct ExerciseSession: Equatable, Sendable {
     }
 }
 
-public enum WorkoutDetector {
+public enum WorkoutDetector: Sendable {
 
     // MARK: - Constants (exercise.py)
 
@@ -584,7 +584,7 @@ public enum WorkoutDetector {
 
 /// HR-based calorie estimation (Keytel 2005 active + revised Harris–Benedict BMR).
 /// APPROXIMATE — not laboratory calorimetry, not medical advice.
-public enum Calories {
+public enum Calories: Sendable {
 
     /// Whole-day energy split. `restingKcal` is the BMR contribution over supported sample intervals;
     /// `activeKcal` is energy above that resting floor during supported high-HR intervals.

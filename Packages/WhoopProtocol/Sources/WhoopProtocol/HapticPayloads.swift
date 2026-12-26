@@ -19,7 +19,7 @@ import Foundation
 /// The canonical WHOOP waveform-effect pair, used by both the notification buzz and the wake alarm.
 private let waveformEffects: [UInt8] = [47, 152, 0, 0, 0, 0, 0, 0]
 
-public enum MaverickHaptics {
+public enum MaverickHaptics: Sendable {
     /// 12-byte payload for RUN_HAPTIC_PATTERN_MAVERICK (cmd 19/0x13) — a buzz on a 5/MG strap:
     /// `[REVISION_1][waveFormEffect1..8][loopControlForEffects u16 LE = 0][overallLoop]`.
     ///
@@ -45,7 +45,7 @@ public enum MaverickHaptics {
     }
 }
 
-public enum AlarmPayload {
+public enum AlarmPayload: Sendable {
     /// SET_ALARM_TIME (cmd 66) REVISION_4 body — 20 bytes; the strap arms its own RTC and fires the
     /// wake haptic itself (a strap-driven wake event) even with the Mac asleep. Wire layout,
     /// confirmed against captured frames:

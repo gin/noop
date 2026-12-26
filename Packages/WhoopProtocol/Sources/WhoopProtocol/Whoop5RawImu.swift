@@ -44,7 +44,7 @@ public struct Whoop5ImuFrame: Equatable, Sendable {
     public func ts(of i: Int) -> Double { Double(baseTs) + Double(i) / Double(max(1, sampleRateHz)) }
 }
 
-public enum Whoop5RawImu {
+public enum Whoop5RawImu: Sendable {
 
     public static let bufferLength = 1244
     public static let sampleCount = 100

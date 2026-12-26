@@ -73,7 +73,7 @@ public struct DataVolume: Sendable, Equatable {
     }
 }
 
-public enum DisplayTrace {
+public enum DisplayTrace: Sendable {
 
     /// The data-volume line (CAPTURE-D / #797): one upfront `.display` summary of the store's read-set, so a
     /// "feels laggy after import" report shows HOW MUCH data the screens are rendering over (db rows,
@@ -134,7 +134,7 @@ public enum DisplayTrace {
 /// the device-metrics emitter writes, so the panel reflects exactly the metrics line in the report
 /// without the platform layer having to expose new published properties. No state, no IO, no em-dashes.
 /// The Kotlin twin is the DisplayReadout object in DisplayTrace.kt.
-public enum DisplayReadout {
+public enum DisplayReadout: Sendable {
 
     /// The most recent device-metrics summary for the `deviceMetricsNow` id: everything after the
     /// "deviceMetrics " marker on the last device-metrics line in the tagged tail, so the panel reads the

@@ -372,7 +372,7 @@ extension WhoopStore {
     public static let maxExerciseNoteLength = 200
 
     /// Thrown when the vocabulary is full and the name is a new one.
-    public struct LiftExerciseVocabularyFull: Error, Equatable {
+    public struct LiftExerciseVocabularyFull: Error, Equatable, Sendable {
         public let limit: Int
         public init(limit: Int) { self.limit = limit }
     }

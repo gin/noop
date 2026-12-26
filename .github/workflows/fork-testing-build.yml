@@ -141,7 +141,7 @@ jobs:
 
   macos:
     needs: meta
-    runs-on: macos-15
+    runs-on: xcode-27
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v5
@@ -188,8 +188,8 @@ jobs:
 
   ios:
     needs: meta
-    # iOS 26 Liquid Glass (glassEffect) needs the iOS 26 SDK → Xcode 26 → macos-26.
-    runs-on: macos-26
+    # The sources are Swift 6 and use iOS 27 APIs → Xcode 27.
+    runs-on: xcode-27
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v5

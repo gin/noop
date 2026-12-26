@@ -83,7 +83,8 @@ final class OuraRawDump {
     /// Pruned oldest-first, so a pathological run of large sessions cannot fill the disk.
     static let maxRetainedBytes = 64 * 1024 * 1024
 
-    private static let iso: ISO8601DateFormatter = {
+    // Configured once and never mutated; ISO8601DateFormatter is thread-safe.
+    nonisolated(unsafe) private static let iso: ISO8601DateFormatter = {
         let f = ISO8601DateFormatter()
         f.timeZone = TimeZone(identifier: "UTC")
         return f

@@ -143,6 +143,7 @@ func bytes(fromHex hex: String) -> [UInt8]? {
     return out
 }
 
+@MainActor
 func resolveFamily(_ rec: CaptureRecord) -> DeviceFamily {
     switch familyMode {
     case .whoop4: return .whoop4

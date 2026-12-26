@@ -64,7 +64,7 @@ import Foundation
 ///
 /// Pure: no CoreBluetooth, no I/O, no preferences. The app layer supplies the two opt-in booleans. The
 /// Kotlin twin is `com.noop.protocol.DeviceConfigWriteGate` — keep them byte-identical.
-public enum DeviceConfigWriteGate {
+public enum DeviceConfigWriteGate: Sendable {
 
     // MARK: - Opcodes
 

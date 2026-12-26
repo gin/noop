@@ -7,7 +7,7 @@ import Foundation
 /// This layer is **parsing only** — it does not touch the database. Persistence
 /// is wired in a later integration step; keeping the coordinator pure makes the
 /// whole package unit-testable.
-public struct ImportCoordinator {
+public struct ImportCoordinator: Sendable {
 
     private let appleHealth: AppleHealthImporter
     private let whoop: WhoopExportImporter

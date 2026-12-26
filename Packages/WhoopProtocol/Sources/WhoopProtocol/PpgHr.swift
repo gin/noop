@@ -24,7 +24,7 @@ public struct PpgHrSample: Equatable, Codable, Sendable {
     }
 }
 
-public enum PpgHr {
+public enum PpgHr: Sendable {
     public static let sampleRateHz = 24          // v26 carries 24 samples per 1-second record
     public static let windowSeconds = 8          // autocorrelation window (stable at low HR)
     public static let hrLoBpm = 30.0

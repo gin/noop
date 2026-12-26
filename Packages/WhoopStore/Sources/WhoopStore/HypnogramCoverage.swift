@@ -28,7 +28,7 @@ import Foundation
 ///
 /// PARITY: pure + deterministic, byte-identical to the Kotlin twin
 /// (`com.noop.analytics.HypnogramCoverage`). Keep the two in lockstep.
-public enum HypnogramCoverage {
+public enum HypnogramCoverage: Sendable {
 
     /// Coverage at or above which a stage timeline is treated as describing its whole span.
     ///

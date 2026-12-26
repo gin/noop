@@ -22,7 +22,7 @@ import OuraProtocol
 /// PARITY: the `stagesJSON` string is built by hand in a FIXED key order (`start`,`end`,`stage`) so Swift
 /// and Kotlin emit the BYTE-IDENTICAL segment JSON for the same codes (the cross-platform stored-value
 /// contract). Must stay in lockstep with the Kotlin twin (`OuraSleepSessionMapping.kt`).
-public enum OuraSleepSessionMapping {
+public enum OuraSleepSessionMapping: Sendable {
 
     /// Stage token per code — the on-device stager / importer convention `SleepStageTotals` decodes:
     /// "deep"/"light"/"rem"/"wake" (awake is written "wake"). `OuraSleepStage`: 0=deep,1=light,2=rem,3=awake.

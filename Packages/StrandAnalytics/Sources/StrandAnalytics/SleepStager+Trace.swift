@@ -13,7 +13,7 @@ extension SleepStager {
     public enum GateVerdict: String, Sendable { case kept = "KEPT", dropped = "DROPPED" }
 
     /// The gate-trace line formatters. Compact, parseable, no em-dashes.
-    public enum GateTrace {
+    public enum GateTrace: Sendable {
 
         /// Why the HR-only spine did or did not run (#1801). Twin of the Kotlin `hrOnlyGateLine`.
         ///

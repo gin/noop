@@ -2,7 +2,7 @@ import Foundation
 import WhoopProtocol
 
 /// Sleep-context twin of Kotlin `SleepAwareStepCounter`. Counter decisions stay orientation-independent.
-public enum SleepAwareStepCounter {
+public enum SleepAwareStepCounter: Sendable {
     public static let maxSecondsBetweenGaitDeltas = 3
     public static let minGaitBoutDurationSeconds = 4
     public static let minGaitBoutActiveSamples = 5

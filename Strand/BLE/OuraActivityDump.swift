@@ -24,7 +24,8 @@ final class OuraActivityDump {
     /// research corpus is bounded to ~2× this on disk instead of growing forever. Matches Kotlin `MAX_BYTES`.
     private static let maxBytes = 25 * 1024 * 1024
 
-    private static let iso: ISO8601DateFormatter = {
+    // Configured once and never mutated; ISO8601DateFormatter is thread-safe.
+    nonisolated(unsafe) private static let iso: ISO8601DateFormatter = {
         let f = ISO8601DateFormatter()
         f.timeZone = TimeZone(identifier: "UTC")
         return f

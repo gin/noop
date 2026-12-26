@@ -145,7 +145,7 @@ public protocol WorkoutTypeClassifying: Sendable {
 /// Thin instance adapter over `WorkoutTypeClassifier`'s static heuristic, for callers that want the
 /// protocol seam (dependency injection, swapping in a future model) rather than calling the namespace
 /// directly. Stateless; `WorkoutTypeClassifier.classify(_:)` is equally fine to call directly.
-public struct HeuristicWorkoutClassifier: WorkoutTypeClassifying {
+public struct HeuristicWorkoutClassifier: WorkoutTypeClassifying, Sendable {
     public init() {}
     public func classify(_ features: WorkoutClassFeatures) -> WorkoutClassPrediction {
         WorkoutTypeClassifier.classify(features)
@@ -154,7 +154,7 @@ public struct HeuristicWorkoutClassifier: WorkoutTypeClassifying {
 
 // MARK: - The heuristic
 
-public enum WorkoutTypeClassifier {
+public enum WorkoutTypeClassifier: Sendable {
 
     // MARK: Constants (first-pass heuristic — see file header; tune against real labels later)
 
@@ -314,7 +314,7 @@ public enum WorkoutTypeClassifier {
 /// `WorkoutDetector`/`AutoWorkoutDetector` already read (`HRSample`, `GravitySample`, `StepSample`) —
 /// no new store, no new decode. Pure/deterministic; slices the caller's arrays to the window itself so
 /// callers can pass a whole day's streams or an already-sliced window interchangeably.
-public enum WorkoutTypeFeatureExtractor {
+public enum WorkoutTypeFeatureExtractor: Sendable {
 
     /// - Parameters:
     ///   - hr: HR samples covering (at least) the window; required — nil result if none fall inside.

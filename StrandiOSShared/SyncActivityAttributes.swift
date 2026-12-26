@@ -14,8 +14,8 @@ import ActivityKit
 /// shows a chunk COUNT and, when the strap reported one at connect, a "pages behind" figure. This carries
 /// the same and nothing more. Elapsed time is carried as a date and rendered with `Text(timerInterval:)`,
 /// which ticks on its own; every word is localized APP-SIDE because the widget extension ships no catalog.
-public struct SyncActivityAttributes: ActivityAttributes {
-    public enum Phase: String, Codable, Hashable {
+public struct SyncActivityAttributes: ActivityAttributes, Sendable {
+    public enum Phase: String, Codable, Hashable, Sendable {
         /// Asked for by the Sync Strap shortcut while the strap link was still coming up.
         case connecting
         case syncing
@@ -25,7 +25,7 @@ public struct SyncActivityAttributes: ActivityAttributes {
         case interrupted
     }
 
-    public struct ContentState: Codable, Hashable {
+    public struct ContentState: Codable, Hashable, Sendable {
         public var phase: Phase
         /// Chunks acked so far this session. A count, never a fraction.
         public var chunks: Int

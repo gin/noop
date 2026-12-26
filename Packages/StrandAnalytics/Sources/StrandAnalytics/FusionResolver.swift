@@ -11,7 +11,7 @@ import Foundation
 //      single / agree / minorDelta / conflict (the honest part — conflicts are shown, not merged).
 // No I/O — the Repository feeds it rows it already loads. Value-for-value Kotlin twin in
 // android/.../analytics/FusionResolver.kt.
-public enum FusionResolver {
+public enum FusionResolver: Sendable {
 
     /// Resolve one metric for one day from each source's value. `metricKey` is the resolver series key
     /// (e.g. "rhr", "steps", "sleep_total_min"); it picks the trust tiers and tolerance via

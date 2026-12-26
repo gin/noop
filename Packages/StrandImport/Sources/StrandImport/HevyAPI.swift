@@ -12,7 +12,7 @@ import Foundation
 /// offline-first app should hold an API key at all) is unanswered. These are pure so the shape can be
 /// pinned by tests now and the decision taken later. Tolerant throughout, because this runs over
 /// another server's data: a malformed element is skipped and counted, never fatal.
-public enum HevyAPI {
+public enum HevyAPI: Sendable {
 
     // MARK: - Muscle groups
 

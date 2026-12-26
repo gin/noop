@@ -84,7 +84,7 @@ public struct FTMSReading: Equatable, Sendable {
 }
 
 /// Pure FTMS decoders. Stateless; one static entry point per machine-data characteristic.
-public enum FTMSDecode {
+public enum FTMSDecode: Sendable {
 
     // MARK: - Little-endian readers (bounds-checked over UNTRUSTED input)
 
@@ -313,7 +313,7 @@ public enum FTMSDecode {
 /// Pure parser for the standard BLE Battery Level characteristic (0x2A19): a single u8 percent, 0–100.
 /// Values above 100 are clamped (a misbehaving device must never surface a >100% battery); an empty
 /// buffer yields nil. Pure → unit-testable away from CoreBluetooth, mirroring `StandardHeartRate`.
-public enum StandardBattery {
+public enum StandardBattery: Sendable {
     /// The battery percent (0...100), or nil if the packet was empty.
     public static func parse(_ data: [UInt8]) -> Int? {
         guard let first = data.first else { return nil }

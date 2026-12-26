@@ -21,13 +21,13 @@ import Foundation
 //   • groundTruth(…)  — align a decoded field to timestamped truth (what the WHOOP app displayed)
 //                       and score it (MAE, bias, Pearson r), turning "looks right" into a number.
 
-public enum ReTools {
+public enum ReTools: Sendable {
 
     // MARK: - Shared record model
 
     /// A decoded capture record: the parsed frame, the raw bytes it came from, and the provenance the
     /// capture tool attaches (`ts_ms`, `hr`) that the decoder ignores but alignment/diff use.
-    public struct Record: Equatable {
+    public struct Record: Equatable, Sendable {
         public let frame: ParsedFrame
         public let bytes: [UInt8]
         public let tsMs: Int?
@@ -65,7 +65,7 @@ public enum ReTools {
     // MARK: - A) Coverage map
 
     /// One uncovered byte offset's variance across a group — the signal for whether it's worth decoding.
-    public struct ByteStat: Equatable {
+    public struct ByteStat: Equatable, Sendable {
         public let offset: Int
         public let distinctValues: Int
         public let minValue: Int
@@ -75,7 +75,7 @@ public enum ReTools {
         public var constant: Bool { distinctValues <= 1 }
     }
 
-    public struct GroupCoverage: Equatable {
+    public struct GroupCoverage: Equatable, Sendable {
         public let key: String
         public let frameCount: Int
         public let frameLen: Int
@@ -161,7 +161,7 @@ public enum ReTools {
 
     // MARK: - B) Capture diff
 
-    public struct OffsetDiff: Equatable {
+    public struct OffsetDiff: Equatable, Sendable {
         public let offset: Int
         public let covered: Bool
         public let aValues: [Int]
@@ -170,7 +170,7 @@ public enum ReTools {
         public var disjoint: Bool { Set(aValues).isDisjoint(with: Set(bValues)) }
     }
 
-    public struct GroupDiff: Equatable {
+    public struct GroupDiff: Equatable, Sendable {
         public let key: String
         public let inA: Bool
         public let inB: Bool
@@ -223,7 +223,7 @@ public enum ReTools {
 
     // MARK: - C) Inventory
 
-    public struct GroupInventory: Equatable {
+    public struct GroupInventory: Equatable, Sendable {
         public let key: String
         public let count: Int
         /// How many frames of the group were INTACT — the verifier's full verdict (header checksum,
@@ -266,20 +266,20 @@ public enum ReTools {
 
     // MARK: - D) Ground-truth alignment
 
-    public struct TruthPoint: Equatable {
+    public struct TruthPoint: Equatable, Sendable {
         public let tsMs: Int
         public let value: Double
         public init(tsMs: Int, value: Double) { self.tsMs = tsMs; self.value = value }
     }
 
-    public struct Residual: Equatable {
+    public struct Residual: Equatable, Sendable {
         public let tsMs: Int
         public let truth: Double
         public let decoded: Double?
         public let dtMs: Int
     }
 
-    public struct Score: Equatable {
+    public struct Score: Equatable, Sendable {
         public let fieldName: String
         public let n: Int
         public let meanAbsError: Double?
@@ -332,7 +332,7 @@ public enum ReTools {
     /// triplet (`gravity2_x/y/z` @56/60/64) alongside the primary one (`gravity_x/y/z` @40/44/48), but
     /// nothing consumes it and its semantics are unknown (goose decodes it too and doesn't know either).
     /// These stats are the instrument for finding out what it is — never a metric.
-    public struct GravityAxisPair: Equatable {
+    public struct GravityAxisPair: Equatable, Sendable {
         public let axis: String          // "x" / "y" / "z"
         public let n: Int
         public let meanPrimary: Double
@@ -342,7 +342,7 @@ public enum ReTools {
         public let correlation: Double?   // corr(primary, second)
     }
 
-    public struct GravityPairReport: Equatable {
+    public struct GravityPairReport: Equatable, Sendable {
         public let key: String
         public let sampleCount: Int
         public let axes: [GravityAxisPair]

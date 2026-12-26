@@ -621,7 +621,7 @@ private struct ChargeSyncMorph: View, Animatable {
     let exitStartDegrees: Double
     let exitStartArc: Double
 
-    var animatableData: Double {
+    nonisolated var animatableData: Double {
         get { progress }
         set { progress = newValue }
     }

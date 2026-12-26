@@ -51,7 +51,7 @@ import Foundation
 /// here therefore fails closed: a frame whose CRCs don't pass, whose type isn't COMMAND_RESPONSE, or
 /// whose record is short is REJECTED rather than guessed at, and an implausible flag count is reported
 /// but never trusted as a loop bound.
-public enum FeatureFlagProbe {
+public enum FeatureFlagProbe: Sendable {
 
     // MARK: - Wire constants
 

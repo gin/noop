@@ -25,7 +25,7 @@ import Foundation
 // `minBaselineNights` nights. We NEVER fabricate a number to fill a sparse week. Confidence comes
 // straight from the existing `ScoreConfidence.charge(recovery:hrvBaseline:)`, so the watch
 // "calibrating → building → solid" arc is the same one the strap uses.
-public enum WatchRecovery {
+public enum WatchRecovery: Sendable {
 
     /// Result of a watch-recovery computation: the score (nil while calibrating) and its
     /// confidence tier. Same shape the strap path carries onto a DailyMetric.

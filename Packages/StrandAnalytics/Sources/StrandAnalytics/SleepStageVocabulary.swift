@@ -17,7 +17,7 @@
 ///
 /// A PREDICATE, deliberately, not a canonicaliser: it fixes the comparisons without rewriting any
 /// stored string, so no persisted hypnogram changes meaning and neither vocabulary above moves.
-public enum SleepStageVocabulary {
+public enum SleepStageVocabulary: Sendable {
 
     /// True for either spelling of the wake stage, ignoring case and surrounding whitespace.
     ///

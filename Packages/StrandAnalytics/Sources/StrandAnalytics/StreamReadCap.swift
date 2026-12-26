@@ -40,7 +40,7 @@ import Foundation
 ///
 /// Note the cap is a ceiling, not an allocation: a read still returns only the rows that exist. Raising
 /// it costs nothing on a normal night and buys correctness on a dense one.
-public enum StreamReadCap {
+public enum StreamReadCap: Sendable {
 
     /// How far BEFORE the day boundary the pass reads. EVERY lookback in the engine takes this value -
     /// the per-day `from`, the window start, the skin-anchor scan - so the window and the caps derived

@@ -6,7 +6,7 @@ import Foundation
 /// sync (`isFutureDatedNewest` → `BackfillPolicy`), so its value must stay byte-identical across platforms.
 /// Living here means both a WhoopProtocol `swift test` and the Kotlin JVM test pin the parity — the app-target
 /// copies were previously testable on the Kotlin side only.
-public enum DataRange {
+public enum DataRange: Sendable {
     /// The newest plausible unix time banked by the strap, from a GET_DATA_RANGE frame.
     ///
     /// Scans EVERY byte offset — the newest-record `u32` isn't on a fixed grid (it sits at byte offset 8 on

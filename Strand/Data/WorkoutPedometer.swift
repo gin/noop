@@ -13,7 +13,8 @@ import CoreMotion
 /// fabricated zero.
 enum WorkoutPedometer {
     #if os(iOS)
-    private static let pedometer = CMPedometer()
+    // Immutable reference, only used for one-shot queries, which Core Motion runs on its own queue.
+    private nonisolated(unsafe) static let pedometer = CMPedometer()
 
     /// The phone's step count between two unix-second bounds, or `nil` when steps can't be counted, Motion
     /// access is denied/restricted, the window is empty, or the query fails. The first call on a fresh

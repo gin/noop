@@ -181,7 +181,7 @@ public struct ActivityFileImportResult: Sendable, Equatable {
 
 // MARK: - Importer
 
-public enum ActivityFileImporter {
+public enum ActivityFileImporter: Sendable {
 
     /// Provenance/source id the app writes as the workout `source` column — classified as
     /// `.activityFile` so the Workouts list shows an honest "File import" badge distinct from

@@ -68,7 +68,7 @@ public struct BehaviorEffect: Equatable, Sendable {
     }
 }
 
-public enum BehaviorInsights {
+public enum BehaviorInsights: Sendable {
 
     /// Minimum group size (each side) for an effect to be flagged significant.
     public static let minGroupForSignificance: Int = 5

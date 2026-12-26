@@ -69,7 +69,7 @@ public struct SleepSession: Equatable, Sendable {
     }
 }
 
-public enum SleepStager {
+public enum SleepStager: Sendable {
 
     // MARK: - #1943: RHR bin-gate thresholds (shared by sessionRestingHR and rhrBinGateLogLine)
     // One constant per threshold, read by both the gate and its conformance check, so a drift

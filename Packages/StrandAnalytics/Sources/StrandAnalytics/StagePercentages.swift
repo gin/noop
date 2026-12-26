@@ -8,7 +8,7 @@
 ///
 /// Kotlin twin: `com.noop.analytics.StagePercentages.wholePercentages` — byte-identical, including the
 /// leftover tie-break (larger remainder first, then lower index), so both platforms return the same ints.
-public enum StagePercentages {
+public enum StagePercentages: Sendable {
 
     /// `parts` are raw non-negative magnitudes (e.g. stage minutes) in a FIXED order; the returned whole
     /// percentages line up with them and sum to exactly 100. Returns nil when the total is <= 0 — there is

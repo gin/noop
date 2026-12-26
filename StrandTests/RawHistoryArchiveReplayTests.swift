@@ -10,7 +10,8 @@ import WhoopStore
 final class RawHistoryArchiveReplayTests: XCTestCase {
 
     /// Minimal BackfillStoreWriting that only records how many gravity samples were handed to insert.
-    private final class CaptureStore: BackfillStoreWriting {
+    // Each test drives this double sequentially.
+    private final class CaptureStore: BackfillStoreWriting, @unchecked Sendable {
         private(set) var insertedGravity = 0
         @discardableResult
         func insert(_ streams: Streams, deviceId: String) async throws
@@ -25,7 +26,8 @@ final class RawHistoryArchiveReplayTests: XCTestCase {
     }
 
     /// A store whose insert always fails — stands in for a transient DB error during replay. (#152)
-    private final class ThrowingStore: BackfillStoreWriting {
+    // Each test drives this double sequentially.
+    private final class ThrowingStore: BackfillStoreWriting, @unchecked Sendable {
         struct Boom: Error {}
         func insert(_ streams: Streams, deviceId: String) async throws
             -> (hr: Int, rr: Int, events: Int, battery: Int,

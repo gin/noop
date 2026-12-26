@@ -30,10 +30,9 @@ final class LiftSessionStrapTapTests: XCTestCase {
 
     private func slot(_ e: Int, _ s: Int) -> LiftSlot { LiftSlot(exerciseIndex: e, setIndex: s) }
 
-    override func tearDown() {
+    override func tearDown() async throws {
         LiftSessionPersistence.clear()
         buzzes = []; logged = []; strapHandler = nil
-        super.tearDown()
     }
 
     /// The reported case: a tap starts the set, and a knock straight after must not finish it.

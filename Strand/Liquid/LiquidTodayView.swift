@@ -1565,8 +1565,7 @@ struct LiquidTodayView: View {
                         Text(workoutSub(w)).font(StrandFont.caption).foregroundStyle(StrandPalette.textTertiary)
                     }
                     Spacer()
-                    (Text(effortText(w.strain)).font(StrandFont.number(15))
-                        + Text(" EFFORT").font(StrandFont.overlineScaled(9)))
+                    Text("\(Text(effortText(w.strain)).font(StrandFont.number(15)))\(Text(" EFFORT").font(StrandFont.overlineScaled(9)))")
                         .foregroundStyle(StrandPalette.textPrimary)
                 }
                 LiquidTube(frac: (w.strain ?? 0) / 100, tint: StrandPalette.effortColor, height: 12, animated: false)
@@ -2151,13 +2150,13 @@ struct LiquidTodayView: View {
 
 /// Measures the heart-rate card in the same coordinate space as the day-swipe gesture.
 private struct LiquidHeartRateCardFrameKey: PreferenceKey {
-    static var defaultValue: CGRect = .null
+    static let defaultValue: CGRect = .null
     static func reduce(value: inout CGRect, nextValue: () -> CGRect) { value = nextValue() }
 }
 
 /// Carries the Today scroll's top overscroll offset up to the view for the custom liquid pull-to-refresh.
 private struct PullOffsetKey: PreferenceKey {
-    static var defaultValue: CGFloat = 0
+    static let defaultValue: CGFloat = 0
     static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value = nextValue() }
 }
 
@@ -2531,8 +2530,7 @@ private struct LiquidLiveHR: View {
                         .accessibilityHidden(true)
                 }
                 if let hr = bigBpm {
-                    (Text("\(hr)").font(StrandFont.rounded(22)).monospacedDigit()
-                        + Text(" bpm").font(StrandFont.caption))
+                    Text("\(Text("\(hr)").font(StrandFont.rounded(22)).monospacedDigit())\(Text(" bpm").font(StrandFont.caption))")
                         .foregroundStyle(tint)
                         .contentTransition(.numericText())
                         .animation(.easeOut(duration: 0.25), value: hr)
@@ -2622,8 +2620,7 @@ private struct LiquidLiveHR: View {
                 }
                 .stroke(tint, lineWidth: NoopMetrics.hairlineWidth)
                 Circle().fill(tint).frame(width: 8, height: 8).position(x: x, y: y)
-                (Text("\(Int(series[index].rounded()))").font(StrandFont.captionNumber)
-                    + Text(" bpm").font(StrandFont.caption))
+                Text("\(Text("\(Int(series[index].rounded()))").font(StrandFont.captionNumber))\(Text(" bpm").font(StrandFont.caption))")
                     .foregroundStyle(StrandPalette.textPrimary)
                     .padding(.horizontal, NoopMetrics.space2)
                     .padding(.vertical, NoopMetrics.space1)

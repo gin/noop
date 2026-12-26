@@ -1,12 +1,20 @@
 #if os(iOS)
 import Foundation
 import HealthKit
+import os
 import WhoopProtocol
 import CoreLocation
 import UIKit
 import WhoopStore
 import StrandAnalytics
 import StrandImport
+
+/// Reaches `HKWorkout.totalEnergyBurned`, deprecated in iOS 18 with no replacement for workouts that
+/// carry a total but no samples.
+private protocol StoredWorkoutEnergy {
+    var totalEnergyBurned: HKQuantity? { get }
+}
+extension HKWorkout: StoredWorkoutEnergy {}
 
 /// Two-way Apple Health bridge for the iOS app.
 ///
@@ -349,9 +357,12 @@ final class HealthKitBridge: ObservableObject {
                 // success: a transient store error shouldn't make HealthKit think we never handled the
                 // update and back off — the next foreground catch-up will reconcile.
                 guard let self else { completion(); return }
+                // HealthKit's completion handler may be called from any thread; its type just isn't
+                // declared Sendable.
+                nonisolated(unsafe) let done = completion
                 Task { @MainActor in
                     await self.syncFromObserver(type: type)
-                    completion()
+                    done()
                 }
             }
             store.execute(observer)
@@ -569,7 +580,7 @@ final class HealthKitBridge: ObservableObject {
         // Body composition — READ-ONLY import under the apple-health source (#20). Weight, lean mass
         // and BMI are point-in-time readings, so take the latest-of-day; body-fat reads fine as a
         // daily average. Body-fat HealthKit gives a 0…1 fraction, scaled to percent like spo2 above.
-        let bodyMassRead = await collect(.bodyMass, unit: .gramUnit(with: .kilo), start: start, end: end, op: .discreteMostRecent) { day, v in
+        let bodyMassRead = await collect(.bodyMass, unit: .gramUnit(with: .kilo), start: start, end: end, op: .mostRecent) { day, v in
             var a = agg(day); a.weightKg = v; byDay[day] = a
         }
         note(bodyMassRead, "bodyMass")
@@ -577,11 +588,11 @@ final class HealthKitBridge: ObservableObject {
             var a = agg(day); a.bodyFatPct = v * 100; byDay[day] = a   // 0…1 → percent
         }
         note(bodyFatPercentageRead, "bodyFatPercentage")
-        let leanBodyMassRead = await collect(.leanBodyMass, unit: .gramUnit(with: .kilo), start: start, end: end, op: .discreteMostRecent) { day, v in
+        let leanBodyMassRead = await collect(.leanBodyMass, unit: .gramUnit(with: .kilo), start: start, end: end, op: .mostRecent) { day, v in
             var a = agg(day); a.leanMassKg = v; byDay[day] = a
         }
         note(leanBodyMassRead, "leanBodyMass")
-        let bodyMassIndexRead = await collect(.bodyMassIndex, unit: .count(), start: start, end: end, op: .discreteMostRecent) { day, v in
+        let bodyMassIndexRead = await collect(.bodyMassIndex, unit: .count(), start: start, end: end, op: .mostRecent) { day, v in
             var a = agg(day); a.bmi = v; byDay[day] = a
         }
         note(bodyMassIndexRead, "bodyMassIndex")
@@ -1393,7 +1404,7 @@ final class HealthKitBridge: ObservableObject {
         case "volleyball":    return .volleyball
         case "squash":        return .squash
         case "martial arts":  return .martialArts
-        case "dancing":       return .dance
+        case "dancing":       return .cardioDance
         case "golf":          return .golf
         case "climbing":      return .climbing
         case "skiing":        return .downhillSkiing
@@ -1504,7 +1515,7 @@ final class HealthKitBridge: ObservableObject {
     }
 
     private func collect(_ id: HKQuantityTypeIdentifier, unit: HKUnit, start: Date, end: Date,
-                         op: HKStatisticsOptions, sink: @escaping (String, Double) -> Void) async -> HealthRead {
+                         op: HKStatisticsOptions, sink: (String, Double) -> Void) async -> HealthRead {
         guard let type = HKQuantityType.quantityType(forIdentifier: id) else { return .unavailable }
         let cal = Calendar.current
         let anchor = cal.startOfDay(for: start)
@@ -1512,7 +1523,9 @@ final class HealthKitBridge: ObservableObject {
             HKQuery.predicateForSamples(withStart: start, end: end, options: .strictStartDate),
             Self.notNoopAuthored,
         ])
-        return await withCheckedContinuation { (cont: CheckedContinuation<HealthRead, Never>) in
+        // HealthKit calls back on its own queue, so gather the rows there and hand them to `sink` here,
+        // back on the main actor.
+        let (outcome, rows) = await withCheckedContinuation { (cont: CheckedContinuation<(HealthRead, [(String, Double)]), Never>) in
             let q = HKStatisticsCollectionQuery(quantityType: type, quantitySamplePredicate: predicate,
                                                 options: op, anchorDate: anchor,
                                                 intervalComponents: DateComponents(day: 1))
@@ -1520,32 +1533,36 @@ final class HealthKitBridge: ObservableObject {
                 // A nil `results` with an error is a FAILED read, not an empty one: it says nothing
                 // about the metric, so a caller that writes must not write it. A query that RAN and
                 // found nothing resumes `.read`, because absence is then a real answer.
-                guard error == nil, let results else { cont.resume(returning: .failed); return }
+                guard error == nil, let results else { cont.resume(returning: (.failed, [])); return }
+                var rows: [(String, Double)] = []
                 results.enumerateStatistics(from: start, to: end) { stats, _ in
                     let q: HKQuantity?
                     switch op {
                     case .cumulativeSum:     q = stats.sumQuantity()
                     case .discreteAverage:   q = stats.averageQuantity()
                     case .discreteMax:       q = stats.maximumQuantity()
-                    case .discreteMostRecent: q = stats.mostRecentQuantity()
+                    case .mostRecent: q = stats.mostRecentQuantity()
                     default:                 q = stats.averageQuantity()
                     }
-                    if let q { sink(HealthKitBridge.dayString(stats.startDate), q.doubleValue(for: unit)) }
+                    if let q { rows.append((HealthKitBridge.dayString(stats.startDate), q.doubleValue(for: unit))) }
                 }
-                cont.resume(returning: .read)
+                cont.resume(returning: (.read, rows))
             }
             store.execute(q)
         }
+        for (day, value) in rows { sink(day, value) }
+        return outcome
     }
 
     private func collectSleep(start: Date, end: Date,
-                              sink: @escaping (String, Double?, Double?, Double?, Double?) -> Void) async {
+                              sink: (String, Double?, Double?, Double?, Double?) -> Void) async {
         guard let type = HKObjectType.categoryType(forIdentifier: .sleepAnalysis) else { return }
         let predicate = NSCompoundPredicate(andPredicateWithSubpredicates: [
             HKQuery.predicateForSamples(withStart: start, end: end, options: []),
             Self.notNoopAuthored,
         ])
-        await withCheckedContinuation { (cont: CheckedContinuation<Void, Never>) in
+        typealias Night = (String, Double?, Double?, Double?, Double?)
+        let nights = await withCheckedContinuation { (cont: CheckedContinuation<[Night], Never>) in
             let q = HKSampleQuery(sampleType: type, predicate: predicate, limit: HKObjectQueryNoLimit, sortDescriptors: nil) { _, samples, _ in
                 var asleep: [String: Double] = [:], deep: [String: Double] = [:]
                 var rem: [String: Double] = [:], core: [String: Double] = [:]
@@ -1563,13 +1580,11 @@ final class HealthKitBridge: ObservableObject {
                         break
                     }
                 }
-                for day in Set(asleep.keys) {
-                    sink(day, asleep[day], deep[day], rem[day], core[day])
-                }
-                cont.resume()
+                cont.resume(returning: Set(asleep.keys).map { ($0, asleep[$0], deep[$0], rem[$0], core[$0]) })
             }
             store.execute(q)
         }
+        for night in nights { sink(night.0, night.1, night.2, night.3, night.4) }
     }
 
     // MARK: - Workouts (#835)
@@ -1723,12 +1738,19 @@ final class HealthKitBridge: ObservableObject {
                 sport: Self.sportName(workout.workoutActivityType),
                 source: HealthKitBridge.appleWorkoutSource,
                 durationS: workout.duration > 0 ? workout.duration : Double(endTs - startTs),
-                energyKcal: workout.totalEnergyBurned?.doubleValue(for: .kilocalorie()),
+                energyKcal: Self.activeEnergy(of: workout)?.doubleValue(for: .kilocalorie()),
                 avgHr: heartRate?.avg, maxHr: heartRate?.peak, strain: effort,
                 distanceM: workout.totalDistance?.doubleValue(for: .meter()),
                 zonesJSON: nil, notes: nil, steps: steps))
         }
         return rows
+    }
+
+    /// The workout's active energy. Falls back to the stored total for a workout saved without energy
+    /// samples, which has no statistics to sum.
+    private static func activeEnergy(of workout: HKWorkout) -> HKQuantity? {
+        workout.statistics(for: HKQuantityType(.activeEnergyBurned))?.sumQuantity()
+            ?? (workout as any StoredWorkoutEnergy).totalEnergyBurned
     }
 
     /// Beats an imported workout must carry before its EFFORT is scored.
@@ -1826,18 +1848,21 @@ final class HealthKitBridge: ObservableObject {
         // handler repeatedly with batches of locations; `done: true` marks the end of one route.
         var points: [WorkoutRoutePoint] = []
         for route in routes {
+            let collected = OSAllocatedUnfairLock(initialState: [WorkoutRoutePoint]())
             await withCheckedContinuation { (cont: CheckedContinuation<Void, Never>) in
                 let query = HKWorkoutRouteQuery(route: route) { _, locations, done, _ in
-                    for loc in locations ?? [] {
-                        points.append(WorkoutRoutePoint(lat: loc.coordinate.latitude,
-                                                        lon: loc.coordinate.longitude,
-                                                        accuracyM: loc.horizontalAccuracy,
-                                                        tMs: Int64(loc.timestamp.timeIntervalSince1970 * 1000)))
+                    let batch = (locations ?? []).map { loc in
+                        WorkoutRoutePoint(lat: loc.coordinate.latitude,
+                                          lon: loc.coordinate.longitude,
+                                          accuracyM: loc.horizontalAccuracy,
+                                          tMs: Int64(loc.timestamp.timeIntervalSince1970 * 1000))
                     }
+                    collected.withLock { $0.append(contentsOf: batch) }
                     if done { cont.resume(returning: ()) }
                 }
                 store.execute(query)
             }
+            points += collected.withLock { $0 }
         }
         return points.isEmpty ? nil : points
     }

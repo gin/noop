@@ -12,7 +12,7 @@ import Foundation
 /// assignment / scoring (habitual-midsleep learning, band sleep-state consumption, and the
 /// post-upsert store heal in IntelligenceEngine). Pure + deterministic so it is unit-tested
 /// directly and the Kotlin twin (`com.noop.analytics.SleepSessionDedup`) mirrors it byte-for-byte.
-public enum SleepSessionDedup {
+public enum SleepSessionDedup: Sendable {
 
     /// Absolute overlap (seconds) at or above which two sessions are copies of the same night.
     /// On one honest timeline two REAL sleeps can never overlap at all; material overlap only

@@ -168,7 +168,7 @@ struct NavGroup: Identifiable {
     /// Data & App) plus Today + Sleep as their own top sections. Devices/pairing sits at the TOP of the
     /// Data & App group so the first thing a new user reaches for stays near the surface. Every one of the
     /// 27 `NavItem` cases appears exactly once across these groups (asserted by the M5 routability test).
-    static let all: [NavGroup] = [
+    @MainActor static let all: [NavGroup] = [
         NavGroup(title: "Today", id: "today", items: [.today]),
         NavGroup(title: "Sleep", id: "sleep", items: [.sleep]),
         NavGroup(title: "Body", id: "body", items: [
@@ -187,7 +187,7 @@ struct NavGroup: Identifiable {
     ]
 
     /// The group that owns a given destination (used to auto-expand the active group on launch / route).
-    static func group(containing item: NavItem) -> NavGroup? {
+    @MainActor static func group(containing item: NavItem) -> NavGroup? {
         all.first { $0.items.contains(item) }
     }
 }

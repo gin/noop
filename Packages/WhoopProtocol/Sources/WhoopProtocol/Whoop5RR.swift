@@ -8,7 +8,7 @@ import Foundation
 /// channels) means WHOOP 5 sends millisecond values there too, non-compliant with the BLE
 /// spec's 1/1024-second unit.
 /// Keep this separate from WHOOP 4 decoding, whose existing millisecond contract is unchanged.
-public enum Whoop5RR {
+public enum Whoop5RR: Sendable {
     public static func milliseconds(ticks: UInt16) -> Int {
         Int(ticks)
     }

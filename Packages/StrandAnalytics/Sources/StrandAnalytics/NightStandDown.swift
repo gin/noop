@@ -20,7 +20,7 @@ import Foundation
 /// learner exists for. A nap outside the band is not stood down for; that is a known limit of this first cut.
 ///
 /// Pure and clock-free so it is `swift test`-able like `BatteryEstimator.bedtimeAlert`.
-public enum NightStandDown {
+public enum NightStandDown: Sendable {
 
     /// A circular local-time band `[startSec, endSec)` in seconds-of-day; `endSec` may be numerically
     /// smaller than `startSec` when the band crosses midnight, which the usual night does.

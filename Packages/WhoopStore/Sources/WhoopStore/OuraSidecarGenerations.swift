@@ -32,7 +32,7 @@ import Foundation
 /// dedup high-water (a re-served record is itself evidence the ring re-sent it). Every line carries
 /// its own `utc`/`iso`, and the offline reframer collapses duplicates by `(tag, ring-time)`, so a
 /// concatenation reads exactly like the longer single capture it stands in for.
-public enum OuraSidecarGenerations {
+public enum OuraSidecarGenerations: Sendable {
 
     /// Bundle entry name for a sidecar kind — the ring id is dropped, because bundle redaction scrubs
     /// file CONTENT and never file NAMES.
@@ -62,7 +62,7 @@ public enum OuraSidecarGenerations {
     }
 
     /// One bundle entry and the files that make it up, already in concatenation order.
-    public struct Plan: Equatable {
+    public struct Plan: Equatable, Sendable {
         /// Normalized bundle entry name, e.g. `oura-raw.jsonl`.
         public let entryName: String
         /// Filenames to concatenate, **OLDEST → NEWEST**. Never empty.

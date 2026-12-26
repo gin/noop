@@ -520,13 +520,15 @@ enum WhoopTime {
         return f
     }()
 
-    private static let isoFormatter: ISO8601DateFormatter = {
+    // Configured once and never mutated; ISO8601DateFormatter is thread-safe for formatting and parsing.
+    nonisolated(unsafe) private static let isoFormatter: ISO8601DateFormatter = {
         let f = ISO8601DateFormatter()
         f.formatOptions = [.withInternetDateTime]
         return f
     }()
 
-    private static let isoFormatterFractional: ISO8601DateFormatter = {
+    // Configured once and never mutated; ISO8601DateFormatter is thread-safe for formatting and parsing.
+    nonisolated(unsafe) private static let isoFormatterFractional: ISO8601DateFormatter = {
         let f = ISO8601DateFormatter()
         f.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
         return f

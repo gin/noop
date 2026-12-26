@@ -93,7 +93,7 @@ public struct TimeInZone: Equatable, Sendable {
     }
 }
 
-public enum HRZones {
+public enum HRZones: Sendable {
 
     /// %HRmax band edges for zones 1...5: [0.50, 0.60, 0.70, 0.80, 0.90, 1.00].
     public static let zoneEdges: [Double] = [0.50, 0.60, 0.70, 0.80, 0.90, 1.00]

@@ -12,6 +12,7 @@ import CoreGraphics
 /// These pin the OUTPUT rather than the speed. A performance change that alters what is drawn is not a
 /// performance change, it is a regression, and the normalisation, the half-peak threshold and the
 /// degenerate cases are exactly where a careless hoist would show it.
+@MainActor
 final class MotionTracePeakTests: XCTestCase {
 
     private let size = CGSize(width: 100, height: 40)

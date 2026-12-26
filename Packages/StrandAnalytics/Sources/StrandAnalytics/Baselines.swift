@@ -86,7 +86,7 @@ public struct Deviation: Equatable, Sendable {
     }
 }
 
-public enum Baselines {
+public enum Baselines: Sendable {
 
     // MARK: - Constants (baselines.py)
 

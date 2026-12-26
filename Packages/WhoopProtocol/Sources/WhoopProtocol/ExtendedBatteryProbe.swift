@@ -7,7 +7,7 @@ import Foundation
 /// This is the Swift twin of the Android `WhoopBleClient.formatExtendedBatteryProbe`. It lives in the pure
 /// `WhoopProtocol` package (rather than app-side like the Kotlin version) so `swift test` covers it on
 /// every CI run; the behaviour — and the output text — is byte-identical to the Kotlin formatter.
-public enum ExtendedBatteryProbe {
+public enum ExtendedBatteryProbe: Sendable {
 
     /// Returns the display text and the payload hex to persist for the next capture's diff (nil when there
     /// is no decodable payload). `cmdOff` is the response-command byte offset (6 on WHOOP4, 10 on 5/MG);

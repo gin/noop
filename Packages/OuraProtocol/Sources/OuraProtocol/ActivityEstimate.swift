@@ -49,7 +49,7 @@ public struct OuraActivityEstimate: Equatable, Sendable {
 
 /// Pure MET-stream aggregation. No database, no CoreBluetooth, no clock — the caller decides which
 /// samples belong to the window/day (using the UTC anchor) and passes them in.
-public enum OuraActivityEstimator {
+public enum OuraActivityEstimator: Sendable {
     /// Aggregate raw MET samples into an estimate. `epochSeconds` is the assumed per-sample duration
     /// (the calibration knob); `bodyMassKg` enables the energy fields; a sample counts as "active" when
     /// its MET reaches `moderateThresholdMET`. An empty input yields an all-zero estimate (never nil —

@@ -14,7 +14,7 @@ import Foundation
 /// array because appends never rewrite the file, a torn write loses only the last line, and every line
 /// loads directly into pandas/`jq`/DuckDB. The line is hand-built in a FIXED key order so it is stable and
 /// testable byte-for-byte; `met` uses Swift's shortest round-trip `Double` description (lossless, compact).
-public enum OuraActivityDumpLine {
+public enum OuraActivityDumpLine: Sendable {
     /// Bump when the record shape changes so a downstream reader can branch on `schema`.
     public static let schema = 1
 

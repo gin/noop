@@ -601,7 +601,7 @@ public final class OuraDriver {
     }
 
     /// What handleSecureFrame resolved a 0x2F sub-frame to.
-    public enum SecureRouting: Equatable {
+    public enum SecureRouting: Equatable, Sendable {
         case nonce([UInt8])
         case authStatus(OuraAuthStatus)
         case liveHRPush([UInt8])

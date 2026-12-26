@@ -80,7 +80,7 @@ public struct RecoveryForecast: Equatable, Sendable {
 
 // MARK: - Engine
 
-public enum RecoveryForecaster {
+public enum RecoveryForecaster: Sendable {
 
     // MARK: Tunables (documented, deterministic — NOT learned)
 

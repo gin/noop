@@ -1,7 +1,7 @@
 import Foundation
 
 /// Merge imported and on-device-computed sleep sessions for display and export.
-public enum SleepMerge {
+public enum SleepMerge: Sendable {
     /// Merge imported + computed sleep, preserving EVERY session.
     ///
     /// A day with two sessions (e.g. a main night and an afternoon nap, or two nights ending the same

@@ -22,7 +22,7 @@ import Foundation
 // WELLNESS ONLY — APPROXIMATE, NOT A DIAGNOSIS. The engine never names a condition, illness, infection
 // or fever; the copy is always "a heads-up to rest" / "consider taking it easy" (see the shipped
 // IllnessNotifier copy: "On-device estimate (approximate) — not a diagnosis").
-public enum IllnessSignalEngine {
+public enum IllnessSignalEngine: Sendable {
 
     // MARK: - Tuning constants (pinned by test; mirror the Kotlin twin exactly)
 

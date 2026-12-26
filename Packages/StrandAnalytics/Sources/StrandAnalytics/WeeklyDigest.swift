@@ -206,7 +206,7 @@ public enum BalanceRead: String, Equatable, Sendable {
     }
 }
 
-public enum WeeklyDigestEngine {
+public enum WeeklyDigestEngine: Sendable {
 
     /// How many complete weeks before "this week" form the vs-baseline comparison.
     public static let baselineWeeks: Int = 4

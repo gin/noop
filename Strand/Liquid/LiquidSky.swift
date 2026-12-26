@@ -175,7 +175,7 @@ struct LiquidSky: View {
                         settle: Color, light: Bool) {
         let S = liquidSkyAt(hour, light: light)
         let w = size.width, h = size.height
-        var ctx = base
+        let ctx = base
         // the gradient IS the scene
         ctx.fill(Path(CGRect(x: 0, y: 0, width: w, height: h)),
                  with: .linearGradient(Gradient(stops: [
@@ -250,7 +250,7 @@ struct LiquidScaffoldSky: View {
     }
 }
 
-func liquidScaffoldSky(height: CGFloat = 240) -> AnyView {
+@MainActor func liquidScaffoldSky(height: CGFloat = 240) -> AnyView {
     AnyView(LiquidScaffoldSky(height: height))
 }
 

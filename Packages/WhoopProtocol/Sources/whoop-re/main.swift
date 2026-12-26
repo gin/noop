@@ -151,6 +151,7 @@ while i < args.count {
 
 // MARK: - Subcommands
 
+@MainActor
 func requireFile(_ n: Int = 1) {
     guard positional.count >= n else { die("\(sub) needs \(n) FILE argument\(n == 1 ? "" : "s")\n\n\(helpText)") }
 }

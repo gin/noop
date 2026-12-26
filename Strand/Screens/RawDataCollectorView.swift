@@ -184,8 +184,7 @@ struct RawDataCollectorView: View {
                     Button { editMarker(marker, in: session) } label: {
                         HStack {
                             VStack(alignment: .leading, spacing: NoopMetrics.space1) {
-                                (Text(Self.markerLabel(marker.markerType))
-                                    + Text(verbatim: " · \(Self.time(marker.atMs))"))
+                                Text("\(Text(Self.markerLabel(marker.markerType)))\(Text(verbatim: " · \(Self.time(marker.atMs))"))")
                                     .font(StrandFont.subhead).foregroundStyle(StrandPalette.textPrimary)
                                 if let text = marker.text, !text.isEmpty {
                                     Text(text).font(StrandFont.caption).foregroundStyle(StrandPalette.textSecondary)

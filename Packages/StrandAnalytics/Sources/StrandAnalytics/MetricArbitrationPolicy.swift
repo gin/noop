@@ -17,7 +17,7 @@ import Foundation
 //
 // "Best signal" is always backed by a NAMED, VISIBLE reason — never "accurate"/"correct"/"clinical".
 // This is wellness transparency, not a diagnosis.
-public enum MetricArbitrationPolicy {
+public enum MetricArbitrationPolicy: Sendable {
 
     /// The canonical fusion metric families. The string `key`s the resolver uses (e.g. "rhr",
     /// "sleep_total_min", "sleep_deep_min") map onto one of these for tiering; raw keys that don't map

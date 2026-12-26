@@ -16,7 +16,7 @@ import Foundation
 // emitted by `Backfiller` only in Connection mode. Android has no single `UniversalTrace` declaration that
 // combines them.
 
-public enum UniversalTrace {
+public enum UniversalTrace: Sendable {
 
     /// The R-R transport line: what a device has banked versus what its unit policy can actually score.
     ///

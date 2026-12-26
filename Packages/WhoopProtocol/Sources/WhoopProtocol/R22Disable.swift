@@ -42,7 +42,7 @@ import Foundation
 ///
 /// Pure: no CoreBluetooth, no I/O, no preferences. The app layer supplies the opt-in boolean. The Kotlin
 /// twin is `com.noop.protocol.FeatureFlagWriteGate` — keep them byte-identical.
-public enum FeatureFlagWriteGate {
+public enum FeatureFlagWriteGate: Sendable {
 
     // MARK: - Opcodes
 

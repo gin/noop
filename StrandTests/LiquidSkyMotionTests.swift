@@ -6,6 +6,7 @@ import XCTest
 /// The breath of light is the sky's one other moving layer, and it changes no pixel by more than a few of 255
 /// levels, so an hour with no drawable star gains nothing from redrawing and the loop stands down. Pure, so it
 /// needs no view, no clock and no simulator.
+@MainActor
 final class LiquidSkyMotionTests: XCTestCase {
 
     func testStarlessDaytimeHoursPauseTheLoop() {

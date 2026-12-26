@@ -27,7 +27,7 @@ import Foundation
 /// bounded by physics, not by resemblance.
 ///
 /// Pure and framework-free. Byte-parity twin of Kotlin `RrEmissionStats`.
-public enum RrEmissionStats {
+public enum RrEmissionStats: Sendable {
 
     public struct Result: Equatable, Sendable {
         /// Distinct timestamps carrying at least one interval (≈ records that reported R-R).

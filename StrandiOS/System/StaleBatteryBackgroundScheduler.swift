@@ -29,7 +29,7 @@ enum StaleBatteryBackgroundScheduler {
 
     /// Register at launch, before the first scene connects.
     static func register(perform operation: @escaping @MainActor () async -> Void) {
-        BGTaskScheduler.shared.register(forTaskWithIdentifier: taskIdentifier, using: nil) { task in
+        BGTaskScheduler.shared.register(forTaskWithIdentifier: taskIdentifier, using: .main) { task in
             let completion = TaskCompletionGuard(task: task)
             let worker = Task { @MainActor in
                 // Arm the successor FIRST. A refresh request is single-shot, so doing the work before
@@ -40,7 +40,7 @@ enum StaleBatteryBackgroundScheduler {
                 guard !Task.isCancelled else { return }
                 completion.finish(success: true)
             }
-            task.expirationHandler = {
+            task.expirationHandler = { @Sendable in
                 worker.cancel()
                 completion.finish(success: false)
             }
@@ -53,7 +53,7 @@ enum StaleBatteryBackgroundScheduler {
         BGTaskScheduler.shared.cancel(taskRequestWithIdentifier: taskIdentifier)
         let request = BGAppRefreshTaskRequest(identifier: taskIdentifier)
         request.earliestBeginDate = now.addingTimeInterval(interval)
-        try? BGTaskScheduler.shared.submit(request)
+        BGTaskScheduler.shared.submitReportingFailure(request)
     }
 
     /// Its own copy, as every other scheduler here keeps: UIKit treats a double `setTaskCompleted` as a

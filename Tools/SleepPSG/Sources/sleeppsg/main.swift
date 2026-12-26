@@ -41,7 +41,7 @@ while let k = it.next() {
 }
 
 let wantAll = a.section == "all"
-func want(_ s: String) -> Bool { wantAll || a.section == s }
+@MainActor func want(_ s: String) -> Bool { wantAll || a.section == s }
 
 // ─────────────────────────────────────────────────────────────────────────────────────────────────────
 // 1. PORT VALIDATION
@@ -99,9 +99,11 @@ if let n = a.subjects { ids = Array(ids.prefix(n)) }
 // whole run. Order is restored from `ids` afterwards so the report is identical however the threads finish.
 var loaded = [PSGSubject?](repeating: nil, count: ids.count)
 loaded.withUnsafeMutableBufferPointer { buf in
-    let out = buf
-    DispatchQueue.concurrentPerform(iterations: ids.count) { i in
-        out[i] = SleepAccel.load(root: root, id: ids[i])
+    // Each iteration writes only its own slot, and concurrentPerform returns before the buffer is read.
+    nonisolated(unsafe) let out = buf
+    let subjectIDs = ids
+    DispatchQueue.concurrentPerform(iterations: subjectIDs.count) { i in
+        out[i] = SleepAccel.load(root: root, id: subjectIDs[i])
     }
 }
 let subjects: [PSGSubject] = loaded.compactMap { $0 }

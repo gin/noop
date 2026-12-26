@@ -12,7 +12,7 @@ import Foundation
 /// Honest about the limits: battery drain is non-linear (faster near full and near empty) and the strap
 /// reports SoC sparsely, so this is an estimate, not a guarantee. Pure value type with no I/O. The Kotlin
 /// twin is BatteryEstimator.kt, kept behaviour-identical (same fixtures, same numbers).
-public enum BatteryEstimator {
+public enum BatteryEstimator: Sendable {
 
     // MARK: - Rated full-charge life (the cold-start fallback)
 

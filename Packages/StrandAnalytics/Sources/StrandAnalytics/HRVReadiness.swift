@@ -59,7 +59,7 @@ public struct HRVReadinessResult: Equatable, Sendable {
 }
 
 /// OPT-IN experimental HRV-readiness (Plews/Altini SWC) engine. Mirrors Kotlin `HRVReadiness`.
-public enum HRVReadiness {
+public enum HRVReadiness: Sendable {
 
     // MARK: - Constants (name them; mirror Kotlin exactly)
 

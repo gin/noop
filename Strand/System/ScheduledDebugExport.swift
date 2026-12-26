@@ -305,12 +305,13 @@ enum ScheduledDebugExport {
     /// the task. Both live in the iOS app target — call this from `StrandiOSApp.init()`. Safe to leave
     /// uncalled: `submitBackgroundRequest()` fails gracefully and the macOS path + "Run now" still work.
     static func register() {
-        BGTaskScheduler.shared.register(forTaskWithIdentifier: bgTaskIdentifier, using: nil) { task in
+        // The main queue, because the launch handler is MainActor-isolated; a background queue would trap.
+        BGTaskScheduler.shared.register(forTaskWithIdentifier: bgTaskIdentifier, using: .main) { task in
             let completion = TaskCompletionGuard(task: task)
             // iOS can kill the process before our work below returns if the background budget runs out;
             // report that honestly as a failure (so the run is retried) instead of leaving the task
             // marked incomplete, and instead of the old hardcoded `success: true`.
-            task.expirationHandler = { completion.finish(success: false) }
+            task.expirationHandler = { @Sendable in completion.finish(success: false) }
             // BGAppRefresh is single-shot. `setEnabled(false)` cancels the pending request, but iOS can
             // already be delivering one when it does — `cancel` loses that race. Gate the successor on a
             // fresh enabled read so a stale delivery can't resurrect a daily background wake the user
@@ -331,7 +332,7 @@ enum ScheduledDebugExport {
     /// path and once from `expirationHandler` — which BGTaskScheduler treats as a programmer error.
     /// Plain lock rather than actor isolation: the expiration handler can be invoked by the system on a
     /// queue other than the one running the registration closure.
-    private final class TaskCompletionGuard {
+    private final class TaskCompletionGuard: @unchecked Sendable {
         private let task: BGTask
         private let lock = NSLock()
         private var finished = false
@@ -358,7 +359,7 @@ enum ScheduledDebugExport {
     private static func submitBackgroundRequest() {
         let request = BGAppRefreshTaskRequest(identifier: bgTaskIdentifier)
         request.earliestBeginDate = Date(timeIntervalSinceNow: secondsToNextOccurrence(timeMinutes))
-        try? BGTaskScheduler.shared.submit(request)
+        BGTaskScheduler.shared.submitReportingFailure(request)
     }
     #endif
 }

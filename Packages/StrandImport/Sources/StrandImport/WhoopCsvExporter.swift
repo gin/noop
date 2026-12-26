@@ -16,7 +16,7 @@ import WhoopStore
 /// on-device computed rows as "noop (APPROXIMATE)" per the house rules. A noop_metric_series.json
 /// sidecar carries the full metricSeries for fidelity and is deliberately NOT re-imported — the
 /// .sqlite backup remains the lossless restore path; this zip is the portable, WHOOP-shaped one.
-public enum WhoopCsvExporter {
+public enum WhoopCsvExporter: Sendable {
 
     // MARK: - Primitives
 

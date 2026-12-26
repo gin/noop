@@ -13,6 +13,7 @@ import HealthKit
 //
 // We deliberately keep this lightweight: an anchored query that delivers the newest samples while the app
 // is foregrounded, no HKWorkoutSession. A full session (and the higher-fidelity in-workout stream) is M4.
+@MainActor
 final class WatchLiveHR: ObservableObject {
 
     /// The most recent heart rate in whole BPM, or nil if we have no reading yet.
@@ -79,7 +80,7 @@ final class WatchLiveHR: ObservableObject {
 
     /// Pull the newest sample out of a batch and publish its BPM. Reads can arrive on a background queue,
     /// so publish on the main actor.
-    private func handle(_ samples: [HKSample]?) {
+    private nonisolated func handle(_ samples: [HKSample]?) {
         guard let latest = (samples as? [HKQuantitySample])?
             .max(by: { $0.endDate < $1.endDate }) else { return }
         let value = latest.quantity.doubleValue(for: bpmUnit)

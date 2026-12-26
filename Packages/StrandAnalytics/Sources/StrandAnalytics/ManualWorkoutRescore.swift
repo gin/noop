@@ -14,9 +14,9 @@ import WhoopProtocol
 /// scoring pass) decides which workouts to feed it — under-scored `manual` ones — reads the window's
 /// HR, and only persists when the result is a genuine improvement. The scoring formulas mirror the
 /// app's `endWorkout` exactly (same `StrainScorer` + `Calories.estimateBoutCalories`).
-public enum ManualWorkoutRescore {
+public enum ManualWorkoutRescore: Sendable {
 
-    public struct Scored: Equatable {
+    public struct Scored: Equatable, Sendable {
         public let avgHr: Int
         public let maxHr: Int
         public let strain: Double?

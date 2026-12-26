@@ -33,13 +33,13 @@ public enum OuraAuthStatus: UInt8, Sendable, Equatable, Codable {
 
 /// Errors the pure auth state machine can surface (no throwing into BLE; the driver maps these to
 /// honest "needsPairing"/retry states).
-public enum OuraAuthError: Error, Equatable {
+public enum OuraAuthError: Error, Equatable, Sendable {
     case badKeyLength           // auth_key must be exactly 16 bytes
     case badNonceLength         // nonce must be exactly 15 bytes
     case encryptionFailed
 }
 
-public enum OuraAuth {
+public enum OuraAuth: Sendable {
     /// Expected sizes, per OURA_PROTOCOL.md s3.
     public static let keyLength = 16
     public static let nonceLength = 15

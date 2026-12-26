@@ -9,6 +9,7 @@ import XCTest
 /// later tweak is most likely to break silently — the failure mode is not a crash but "the wind-down
 /// feels wrong", which no compile and no screenshot catches, and which `swift-packages.yml` (the one
 /// workflow that runs by default) can only catch here.
+@MainActor
 final class ChargeSyncIndicatorMathTests: XCTestCase {
 
     private let epsilon = 1e-9

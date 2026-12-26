@@ -134,7 +134,7 @@ struct HostedTrendCard: View {
         // silently drops the one number on the card: VoiceOver announced "Heart rate variability" and
         // nothing else. Composed rather than interpolated into a localized string, so it needs no new
         // catalog entry for what is a title the app already has plus a formatted value.
-        .accessibilityLabel(trailing.map { Text(title) + Text(verbatim: ", \($0)") } ?? Text(title))
+        .accessibilityLabel(trailing.map { Text("\(Text(title))\(Text(verbatim: ", \($0)"))") } ?? Text(title))
     }
 
 }

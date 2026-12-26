@@ -13,7 +13,7 @@ import WhoopStore   // OuraRespScale: the one place a ring's milli-bpm respirati
 // This is a PURE function over its inputs — it does NOT touch the database
 // (persistence is wired elsewhere). All derived values are APPROXIMATE.
 
-public enum AnalyticsEngine {
+public enum AnalyticsEngine: Sendable {
 
     /// Pair the strap's WRIST_OFF/WRIST_ON events into off-wrist `[start, end)` intervals for the sleep
     /// detector's fractional wear filter (#500; design credited to j0b-dev's #504). Each WRIST_OFF opens
@@ -66,7 +66,7 @@ public enum AnalyticsEngine {
     /// WhoopStore, which are not `Sendable` (and that package is out of scope to
     /// modify here). The individual analyzer result types in this package ARE
     /// `Sendable`.
-    public struct DayResult {
+    public struct DayResult: Sendable {
         /// DailyMetric in the WhoopStore cache shape (recovery/strain/sleep rolled up).
         public let daily: DailyMetric
         /// Detected sleep sessions (rich, with stage segments).
@@ -1173,7 +1173,7 @@ public enum AnalyticsEngine {
     /// night loses up to half the 0.20 restorative term (~10 pts) — honest, not tanking, no fabricated
     /// stages. Deep unknown (`deepSeconds == nil`, e.g. an imported night with only a pooled total) →
     /// factor 1.0, identical to the prior pooled behaviour.
-    public enum Rest {
+    public enum Rest: Sendable {
         /// Default personal sleep need (hours) before the caller refines it.
         public static let defaultNeedHours: Double = 8.0
         /// "Full marks" restorative (deep+REM) share of asleep time.

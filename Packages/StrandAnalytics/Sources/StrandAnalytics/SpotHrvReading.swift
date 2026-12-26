@@ -26,7 +26,7 @@ import Foundation
 ///    strap's electrical R-R. Pure strings, US-neutral, no em-dashes.
 ///
 /// Pure arithmetic + small value types, no I/O — fully unit-testable against a known RR series.
-public enum SpotHrvReading {
+public enum SpotHrvReading: Sendable {
 
     /// Where the live R-R intervals came from — drives the honesty caveat (optical PPG is noisier).
     public enum Source: Sendable {

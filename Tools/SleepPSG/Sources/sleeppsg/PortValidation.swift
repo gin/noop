@@ -265,7 +265,8 @@ enum PortValidation {
         var perNight = [(epochs: Int, matching: Int, divergences: [Divergence])](
             repeating: (0, 0, []), count: nights.count)
         perNight.withUnsafeMutableBufferPointer { buf in
-            let out = buf
+            // Each iteration writes only its own slot.
+            nonisolated(unsafe) let out = buf
             DispatchQueue.concurrentPerform(iterations: nights.count) { idx in
                 let n = nights[idx]
                 let shipped = SleepStagerV2.stageSession(start: n.start, end: n.end, grav: n.grav,

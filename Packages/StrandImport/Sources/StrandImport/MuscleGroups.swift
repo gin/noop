@@ -37,7 +37,7 @@ public enum MuscleGroup: String, CaseIterable, Sendable, Equatable {
     case calves
 }
 
-public enum MuscleAttribution {
+public enum MuscleAttribution: Sendable {
 
     /// Normalise a logged exercise name for matching.
     ///

@@ -8,6 +8,7 @@ import XCTest
 /// `TodayView.provenanceDisplayLabel` (strap → "WHOOP", Health Connect → "Health Connect", Apple Health →
 /// "Apple Health", the "-noop" sibling → "On-device"), and each value reuses the model's own formatter +
 /// unit. Blood Oxygen (SpO2) is the acceptance case.
+@MainActor
 final class VitalReadingsTableTests: XCTestCase {
 
     private let strap = Repository.whoopSource                  // "my-whoop"

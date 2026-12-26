@@ -251,7 +251,7 @@ public struct RangeReport: Equatable, Sendable {
 
 // MARK: - Engine
 
-public enum RangeReportEngine {
+public enum RangeReportEngine: Sendable {
 
     // MARK: - Entry point
 

@@ -74,7 +74,7 @@ public struct StoreProbeCounts: Sendable, Equatable {
 /// would have measured two of the three and left the third invisible, which is the exact gap this round of
 /// instrumentation exists to close. It also makes the shape identical to the Kotlin twin's `object` of
 /// atomics rather than merely equivalent.
-public enum StoreProbeRecorder {
+public enum StoreProbeRecorder: Sendable {
     private static let lock = NSLock()
     nonisolated(unsafe) private static var counts = StoreProbeCounts()
 

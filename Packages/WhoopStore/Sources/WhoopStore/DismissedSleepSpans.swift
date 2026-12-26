@@ -14,7 +14,7 @@ import Foundation
 /// namespace-mismatch hazard on the read: the tombstone is found whatever namespace owned the row. The
 /// undo path still has to restore the row into its ORIGINAL owning namespace, but that namespace is
 /// resolved at the Repository layer against the DB, not here.
-public enum DismissedSleepSpans {
+public enum DismissedSleepSpans: Sendable {
 
     /// The canonical token for a dismissed window. `startTs` is the deleted session's immutable detected
     /// key; `endTs` is the night's span, so the engine's overlap test still matches when a re-detected

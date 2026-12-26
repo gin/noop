@@ -85,7 +85,7 @@ public struct LiftingImportResult: Sendable, Equatable {
     public var sessionCount: Int { sessions.count }
 }
 
-public enum LiftingImporter {
+public enum LiftingImporter: Sendable {
 
     /// Provenance/source id the app uses as the workout `source` column — classified as `.lifting`
     /// so the Workouts list shows an honest "Lifting" badge distinct from WHOOP/Apple/manual.

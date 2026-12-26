@@ -14,7 +14,7 @@ import Foundation
 /// both halves because Android localises through resource ids instead.
 ///
 /// Kotlin twin: `calendarNightsAgo`.
-public enum SleepNightLabel {
+public enum SleepNightLabel: Sendable {
 
     /// How many nights back the carousel entry at `offset` is FROM TODAY.
     ///

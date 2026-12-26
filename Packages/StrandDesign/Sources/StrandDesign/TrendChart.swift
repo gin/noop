@@ -542,7 +542,7 @@ public struct TrendChart: View {
         .accessibilityValue(Text(a11ySummary))
         .accessibilityHidden(!showsHover && accessibilityLabel == nil)
         }
-        .onChange(of: points.map(\.date)) { _ in
+        .onChangeCompat(of: points.map(\.date)) { _ in
             selectedPoint = nil
             holdingBar = false
             hoverX = nil

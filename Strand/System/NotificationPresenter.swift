@@ -11,6 +11,7 @@ import UserNotifications
 ///
 /// Cross-platform (iOS + macOS). Register once at launch:
 /// `UNUserNotificationCenter.current().delegate = NotificationPresenter.shared`.
+@MainActor
 final class NotificationPresenter: NSObject, UNUserNotificationCenterDelegate {
 
     static let shared = NotificationPresenter()
@@ -23,7 +24,7 @@ final class NotificationPresenter: NSObject, UNUserNotificationCenterDelegate {
     /// root has wired it.
     var onCoachBriefTapped: (() -> Void)?
 
-    func userNotificationCenter(
+    nonisolated func userNotificationCenter(
         _ center: UNUserNotificationCenter,
         willPresent notification: UNNotification,
         withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void
@@ -34,13 +35,14 @@ final class NotificationPresenter: NSObject, UNUserNotificationCenterDelegate {
     /// Handle a tap on a delivered notification. Only the scheduled morning-brief category (K5) routes
     /// anywhere; every other notification (wind-down, smart-alarm, battery/illness) just opens the app
     /// to wherever it was, matching the pre-K5 behaviour.
-    func userNotificationCenter(
+    nonisolated func userNotificationCenter(
         _ center: UNUserNotificationCenter,
         didReceive response: UNNotificationResponse,
         withCompletionHandler completionHandler: @escaping () -> Void
     ) {
+        // The system does not document which thread calls this, so hop to the main actor to route.
         if response.notification.request.content.categoryIdentifier == CoachBriefScheduler.notificationCategoryId {
-            onCoachBriefTapped?()
+            Task { @MainActor in self.onCoachBriefTapped?() }
         }
         completionHandler()
     }

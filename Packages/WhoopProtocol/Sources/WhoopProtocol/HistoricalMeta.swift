@@ -1,7 +1,7 @@
 import Foundation
 
 /// Classification of a METADATA frame (packet type 49) for the historical-offload state machine.
-public enum HistoricalMeta: Equatable {
+public enum HistoricalMeta: Equatable, Sendable {
     case start
     case end(unix: UInt32, trim: UInt32)
     case complete

@@ -7,7 +7,7 @@ import Foundation
 /// section 12, the #22 gating question). No app import, so both platforms render the same order. The
 /// status helper formats each row's status string identically across iOS and Android. The Kotlin twin
 /// is TestCentreLayout.kt, kept aligned by a parity test.
-public enum TestCentreLayout {
+public enum TestCentreLayout: Sendable {
 
     /// Rank a priority so high sorts before med before low; ties keep their input order (stable sort).
     static func rank(_ p: TestPriority) -> Int {

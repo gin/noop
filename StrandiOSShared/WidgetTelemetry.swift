@@ -28,17 +28,18 @@ public enum WidgetTelemetry {
     private static let warmup: TimeInterval = 60
 
     private static let lock = NSLock()
-    private static var startedAt: Date?
-    private static var steadyStartedAt: Date?
-    private static var offered = 0
-    private static var gated = 0
-    private static var admitted = 0
-    private static var reloaded = 0
-    private static var declined = 0
-    private static var steadyReloads = 0
-    private static var noWidget = 0
-    private static var steadyNoWidget = 0
-    private static var installedKnown: Bool?
+    // Every access to the counters below holds `lock`.
+    private nonisolated(unsafe) static var startedAt: Date?
+    private nonisolated(unsafe) static var steadyStartedAt: Date?
+    private nonisolated(unsafe) static var offered = 0
+    private nonisolated(unsafe) static var gated = 0
+    private nonisolated(unsafe) static var admitted = 0
+    private nonisolated(unsafe) static var reloaded = 0
+    private nonisolated(unsafe) static var declined = 0
+    private nonisolated(unsafe) static var steadyReloads = 0
+    private nonisolated(unsafe) static var noWidget = 0
+    private nonisolated(unsafe) static var steadyNoWidget = 0
+    private nonisolated(unsafe) static var installedKnown: Bool?
 
     /// A publish that `HRPublishThrottle` let through.
     public static func noteAdmitted(now: Date = Date()) {

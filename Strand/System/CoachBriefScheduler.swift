@@ -47,8 +47,8 @@ enum CoachBriefScheduler {
 
     /// Category id the posted notification carries, so `NotificationPresenter` can recognise a brief tap
     /// (as opposed to any other local notification) and route it to Coach.
-    static let notificationCategoryId = "coach-brief"
-    private static let requestIdPrefix = "coach-brief-"
+    nonisolated static let notificationCategoryId = "coach-brief"
+    nonisolated private static let requestIdPrefix = "coach-brief-"
 
     /// The Coach master switch, under the same `noop.` key Android writes and `RootTabView` binds.
     ///
@@ -84,12 +84,12 @@ enum CoachBriefScheduler {
         centre.getDeliveredNotifications { delivered in
             let ids = delivered.map(\.request.identifier).filter { $0.hasPrefix(requestIdPrefix) }
             guard !ids.isEmpty else { return }
-            centre.removeDeliveredNotifications(withIdentifiers: ids)
+            UNUserNotificationCenter.current().removeDeliveredNotifications(withIdentifiers: ids)
         }
         centre.getPendingNotificationRequests { pending in
             let ids = pending.map(\.identifier).filter { $0.hasPrefix(requestIdPrefix) }
             guard !ids.isEmpty else { return }
-            centre.removePendingNotificationRequests(withIdentifiers: ids)
+            UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: ids)
         }
         #if os(iOS)
         publishToWidget(nil)
@@ -160,7 +160,7 @@ enum CoachBriefScheduler {
     /// undetermined; reports `.denied` rather than silently scheduling something the OS will never
     /// deliver). `completion` always runs on the main actor.
     static func setEnabled(_ on: Bool,
-                            generateBrief: @escaping () async -> String?,
+                            generateBrief: @escaping @MainActor () async -> String?,
                             completion: (@MainActor (EnableOutcome) -> Void)? = nil) {
         guard on else {
             UserDefaults.standard.set(false, forKey: K.enabled)
@@ -171,36 +171,25 @@ enum CoachBriefScheduler {
             completion?(.off)
             return
         }
-        UNUserNotificationCenter.current().getNotificationSettings { settings in
-            Task { @MainActor in
-                switch settings.authorizationStatus {
-                case .authorized, .provisional, .ephemeral:
-                    UserDefaults.standard.set(true, forKey: K.enabled)
-                    scheduleNext(generateBrief: generateBrief)
-                    completion?(.scheduled)
-                case .notDetermined:
-                    UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { granted, _ in
-                        Task { @MainActor in
-                            if granted {
-                                UserDefaults.standard.set(true, forKey: K.enabled)
-                                scheduleNext(generateBrief: generateBrief)
-                                completion?(.scheduled)
-                            } else {
-                                UserDefaults.standard.set(false, forKey: K.enabled)
-                                completion?(.denied)
-                            }
-                        }
-                    }
-                default:
-                    UserDefaults.standard.set(false, forKey: K.enabled)
-                    completion?(.denied)
-                }
+        Task { @MainActor in
+            let center = UNUserNotificationCenter.current()
+            let granted: Bool
+            switch await center.notificationSettings().authorizationStatus {
+            case .authorized, .provisional, .ephemeral:
+                granted = true
+            case .notDetermined:
+                granted = (try? await center.requestAuthorization(options: [.alert, .sound])) ?? false
+            default:
+                granted = false
             }
+            UserDefaults.standard.set(granted, forKey: K.enabled)
+            if granted { scheduleNext(generateBrief: generateBrief) }
+            completion?(granted ? .scheduled : .denied)
         }
     }
 
     /// Update the time-of-day and reschedule so the new time takes effect immediately.
-    static func setTimeMinutes(_ minutes: Int, generateBrief: @escaping () async -> String?) {
+    static func setTimeMinutes(_ minutes: Int, generateBrief: @escaping @MainActor () async -> String?) {
         UserDefaults.standard.set(min(max(minutes, 0), minutesPerDay - 1), forKey: K.time)
         if isEnabled { scheduleNext(generateBrief: generateBrief) }
     }
@@ -208,7 +197,7 @@ enum CoachBriefScheduler {
     /// Call whenever Coach (or its settings) appears so the schedule self-heals (re-arms the macOS timer
     /// after a relaunch, re-submits the iOS request) and a slot missed while the app wasn't open still
     /// generates once. No-op when the feature is off.
-    static func activateIfEnabled(generateBrief: @escaping () async -> String?) {
+    static func activateIfEnabled(generateBrief: @escaping @MainActor () async -> String?) {
         guard isEnabled else { return }
         scheduleNext(generateBrief: generateBrief)
         Task { await catchUpIfDue(generateBrief: generateBrief) }
@@ -219,7 +208,7 @@ enum CoachBriefScheduler {
     /// looking at Coach) and does NOT touch `lastRun`, so today's scheduled slot still fires normally.
     /// Returns the brief text, or nil on failure (no key/consent/network) — the caller surfaces that.
     @discardableResult
-    static func generateNow(generateBrief: () async -> String?) async -> String? {
+    static func generateNow(generateBrief: @MainActor () async -> String?) async -> String? {
         await generateBrief()
     }
 
@@ -234,13 +223,12 @@ enum CoachBriefScheduler {
     /// the scene-phase entry), so a cold launch straight onto the Coach tab could run two generations at
     /// once, paying for two provider calls and posting two brief notifications for the same day.
     ///
-    /// Claiming is what makes the day guard hold across that await. MainActor-isolated because the two
-    /// callers arrive on different executors: `activateIfEnabled` starts an unstructured `Task` with no
-    /// isolation, while the BGTask handler runs its worker on the MainActor.
-    @MainActor private static var generationInFlight = false
+    /// Claiming is what makes the day guard hold across that await. The flag is MainActor-isolated with the
+    /// rest of this type, so the check and the set cannot be interleaved.
+    private static var generationInFlight = false
 
     /// Take the single generation slot, or report that another attempt already holds it.
-    @MainActor private static func claimGeneration() -> Bool {
+    private static func claimGeneration() -> Bool {
         guard !generationInFlight else { return false }
         generationInFlight = true
         return true
@@ -248,7 +236,7 @@ enum CoachBriefScheduler {
 
     /// Give the generation slot back. Always called immediately after the attempt, before either outcome
     /// is branched on, so a failed generation releases it exactly like a successful one.
-    @MainActor private static func releaseGeneration() { generationInFlight = false }
+    private static func releaseGeneration() { generationInFlight = false }
 
     /// If today's brief is due (we're at/after the chosen time and haven't generated today), generate it
     /// once: store the text, mark today done, and post the notification. Covers macOS launches where the
@@ -259,7 +247,7 @@ enum CoachBriefScheduler {
     /// generation was attempted and failed (so the iOS BGTask handler can report the real outcome and
     /// retry on the next wake instead of marking the day done on a failure).
     @discardableResult
-    static func catchUpIfDue(generateBrief: () async -> String?) async -> Bool {
+    static func catchUpIfDue(generateBrief: @MainActor () async -> String?) async -> Bool {
         guard isEnabled else { return true }
         let now = Date()
         let cal = Calendar.current
@@ -269,9 +257,9 @@ enum CoachBriefScheduler {
         guard UserDefaults.standard.string(forKey: K.lastRun) != dayKey(now) else { return true } // already ran today
 
         // One attempt at a time; see `generationInFlight` for why the day guard alone is not enough.
-        guard await claimGeneration() else { return true }
+        guard claimGeneration() else { return true }
         let generated = await generateBrief()
-        await releaseGeneration()
+        releaseGeneration()
 
         guard let text = generated else {
             // No key/consent/network, or the provider returned nothing. Never mark the day done, so the
@@ -348,7 +336,7 @@ enum CoachBriefScheduler {
 
     /// (Re)arm the next occurrence. macOS uses a foreground `DispatchSourceTimer`; iOS submits a
     /// background-refresh request. Both target the next wall-clock occurrence of `timeMinutes`.
-    private static func scheduleNext(generateBrief: @escaping () async -> String?) {
+    private static func scheduleNext(generateBrief: @escaping @MainActor () async -> String?) {
         #if os(macOS)
         macTimer?.cancel()
         let timer = DispatchSource.makeTimerSource(queue: .main)
@@ -388,12 +376,13 @@ enum CoachBriefScheduler {
 
     /// Register the BGTask handler. MUST be called from the app's launch (before launch finishes) — call
     /// this from `StrandiOSApp.init()` with the app-owned Coach and strap log.
-    static func register(generateBrief: @escaping () async -> String?, log: @escaping (String) -> Void) {
+    static func register(generateBrief: @escaping @MainActor () async -> String?, log: @escaping (String) -> Void) {
         logBackgroundFailure = log
-        BGTaskScheduler.shared.register(forTaskWithIdentifier: bgTaskIdentifier, using: nil) { task in
+        // The main queue, because the launch handler is MainActor-isolated; a background queue would trap.
+        BGTaskScheduler.shared.register(forTaskWithIdentifier: bgTaskIdentifier, using: .main) { task in
             let completion = TaskCompletionGuard(task: task)
             let worker = Task { @MainActor in
-                task.expirationHandler = { completion.finish(success: false) }
+                task.expirationHandler = { @Sendable in completion.finish(success: false) }
                 guard isEnabled else {
                     completion.finish(success: true)
                     return
@@ -404,7 +393,7 @@ enum CoachBriefScheduler {
                 submitBackgroundRequest()
                 completion.finish(success: succeeded)
             }
-            task.expirationHandler = { worker.cancel(); completion.finish(success: false) }
+            task.expirationHandler = { @Sendable in worker.cancel(); completion.finish(success: false) }
         }
     }
 
@@ -431,10 +420,10 @@ enum CoachBriefScheduler {
     private static func submitBackgroundRequest() {
         let request = BGAppRefreshTaskRequest(identifier: bgTaskIdentifier)
         request.earliestBeginDate = Date(timeIntervalSinceNow: secondsToNextOccurrence(timeMinutes))
-        do {
-            try BGTaskScheduler.shared.submit(request)
-        } catch {
-            logBackgroundFailure?("coach brief: background request refused (\(error.localizedDescription))")
+        BGTaskScheduler.shared.submitReportingFailure(request) { error in
+            Task { @MainActor in
+                logBackgroundFailure?("coach brief: background request refused (\(error.localizedDescription))")
+            }
         }
     }
     #endif

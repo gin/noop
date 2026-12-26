@@ -3,17 +3,17 @@ import Foundation
 /// Pure mapping from NOOP's persisted sleep-stage JSON to the interval list the iOS HealthKit
 /// write-back turns into `sleepAnalysis` category samples. Lives here (not in the app target) so
 /// the parsing/clamping logic is covered by `swift test` — HealthKit itself can't be unit-tested.
-public enum HealthWriteback {
+public enum HealthWriteback: Sendable {
 
     /// A HealthKit-agnostic sleep stage. The bridge maps these onto `HKCategoryValueSleepAnalysis`
     /// (`awake → .awake`, `light → .asleepCore`, `deep → .asleepDeep`, `rem → .asleepREM`,
     /// `unspecified → .asleepUnspecified` — the honest block for a fragment whose `stagesJSON`
     /// carries no timing).
-    public enum StageKind: String, Equatable {
+    public enum StageKind: String, Equatable, Sendable {
         case awake, light, deep, rem, unspecified
     }
 
-    public struct StageInterval: Equatable {
+    public struct StageInterval: Equatable, Sendable {
         public let start: Int   // unix seconds
         public let end: Int     // unix seconds, > start
         public let kind: StageKind
@@ -79,7 +79,7 @@ public enum HealthWriteback {
     /// One stored sleep fragment, as the write-back sees it: the immutable detected key (`startTs`),
     /// the edited onset when present (`effectiveStartTs` — drives the span, never the key, #318),
     /// the wake, and the persisted stage JSON.
-    public struct SleepFragment: Equatable {
+    public struct SleepFragment: Equatable, Sendable {
         public let startTs: Int
         public let effectiveStartTs: Int
         public let endTs: Int
@@ -92,7 +92,7 @@ public enum HealthWriteback {
 
     /// One bridged night, folded for the write-back: the `.inBed` span, the merged stage timeline,
     /// the representative dedup key, and the COMPLETE per-fragment key set for deletion.
-    public struct MergedSleepEntry: Equatable {
+    public struct MergedSleepEntry: Equatable, Sendable {
         /// The group's dedup key: the EARLIEST fragment's immutable detected `startTs` (a user edit
         /// moves the span via `effectiveStartTs`, never this key, so the entry keeps its identity).
         public let keyStartTs: Int

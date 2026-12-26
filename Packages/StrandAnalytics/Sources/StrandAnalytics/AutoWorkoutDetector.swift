@@ -58,7 +58,7 @@ public struct SavedWorkoutSpan: Equatable, Sendable {
     }
 }
 
-public enum AutoWorkoutDetector {
+public enum AutoWorkoutDetector: Sendable {
 
     // MARK: - Constants (keep byte-identical with the Kotlin twin)
 

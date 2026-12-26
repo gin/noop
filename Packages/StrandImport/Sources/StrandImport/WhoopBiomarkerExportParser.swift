@@ -28,7 +28,7 @@ import Foundation
 //
 // Pure and deterministic — no DB, no I/O.
 
-public enum WhoopBiomarkerExportParser {
+public enum WhoopBiomarkerExportParser: Sendable {
 
     /// Provenance/source id stored on every imported reading. Distinct from the generic "lab-csv".
     public static let sourceId = "whoop-biomarkers"

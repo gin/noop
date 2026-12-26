@@ -9,6 +9,7 @@ import StrandAnalytics
 /// the exported page went back to printing °C. This is the one that fails.
 ///
 /// Twin of Kotlin `TrendsReportValueTextTest`; same fixtures, same assertions.
+@MainActor
 final class TrendsReportValueTextTests: XCTestCase {
 
     private let celsius = ReportDisplayUnits.stored

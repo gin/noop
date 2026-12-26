@@ -15,7 +15,7 @@ enum HealthWritebackBackgroundScheduler {
     /// the HealthKit write completed; authorization absence is a successful no-op and cancels the next
     /// request in the app-owned closure.
     static func register(perform operation: @escaping @MainActor () async -> Bool) {
-        BGTaskScheduler.shared.register(forTaskWithIdentifier: taskIdentifier, using: nil) { task in
+        BGTaskScheduler.shared.register(forTaskWithIdentifier: taskIdentifier, using: .main) { task in
             let completion = TaskCompletionGuard(task: task)
             let worker = Task { @MainActor in
                 // Refresh requests are single-shot. Arm the successor before doing any HealthKit work so
@@ -25,7 +25,7 @@ enum HealthWritebackBackgroundScheduler {
                 guard !Task.isCancelled else { return }
                 completion.finish(success: succeeded)
             }
-            task.expirationHandler = {
+            task.expirationHandler = { @Sendable in
                 worker.cancel()
                 completion.finish(success: false)
             }
@@ -38,7 +38,7 @@ enum HealthWritebackBackgroundScheduler {
         BGTaskScheduler.shared.cancel(taskRequestWithIdentifier: taskIdentifier)
         let request = BGAppRefreshTaskRequest(identifier: taskIdentifier)
         request.earliestBeginDate = HealthWritebackSchedulePolicy.earliestBeginDate(after: now)
-        try? BGTaskScheduler.shared.submit(request)
+        BGTaskScheduler.shared.submitReportingFailure(request)
     }
 
     static func cancel() {

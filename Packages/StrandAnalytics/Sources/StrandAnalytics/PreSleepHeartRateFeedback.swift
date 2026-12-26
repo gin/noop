@@ -10,7 +10,7 @@ import WhoopStore
 /// compares that observation with a personal rolling baseline. It neither diagnoses nor recommends an
 /// action. Journal answers are returned only as facts from the same day; one night cannot establish an
 /// association, so they never alter the reading or become an insight.
-public enum PreSleepHeartRateFeedback {
+public enum PreSleepHeartRateFeedback: Sendable {
     /// Baseline configuration deliberately shares the existing HR plausibility range while keeping a
     /// small floor spread for transparent personal comparison. `rollingMeanSD` is the existing auditable
     /// baseline primitive; this is not a new scoring model.

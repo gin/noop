@@ -50,7 +50,7 @@ public struct BreathCue: Equatable, Sendable {
     }
 }
 
-public enum BreathPacer {
+public enum BreathPacer: Sendable {
 
     // MARK: - Tunables (Breathe parity)
 

@@ -10,7 +10,7 @@ import Foundation
 /// **movement-feature** record — the step-count question is CLOSED (ground truth: no field is a count,
 /// they are the inputs to Oura's step model), so nothing here may ever be turned into steps. It never
 /// feeds scoring and is safe to delete. Parallels `OuraActivityDumpLine` / `OuraCvaPpgDumpLine`.
-public enum OuraRealStepsDumpLine {
+public enum OuraRealStepsDumpLine: Sendable {
     /// Bump when the record shape changes so a downstream reader can branch on `schema`.
     public static let schema = 1
 

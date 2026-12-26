@@ -1,6 +1,6 @@
 import Foundation
 
-public struct DecodedField: Codable, Equatable {
+public struct DecodedField: Codable, Equatable, Sendable {
     public let off: Int
     public let len: Int
     public let name: String
@@ -10,7 +10,7 @@ public struct DecodedField: Codable, Equatable {
     public let note: String?
 }
 
-public struct ParsedFrame: Codable, Equatable {
+public struct ParsedFrame: Codable, Equatable, Sendable {
     /// The FULL integrity verdict of `verifyFrame` — header checksum, payload CRC32 and structural
     /// length together. It means "this frame is intact", NOT "this frame could be parsed": a frame
     /// with a broken header still carries its decoded `typeName` and `parsed` fields for inspection.
@@ -1044,5 +1044,7 @@ private func hexFrameSlice(_ f: [UInt8], _ start: Int, _ end: Int) -> String {
 
 // Post-hook registry (populated in PostHooks.swift by Task B7).
 // name -> (FieldBuilder, frame, length, schema) -> Void
-typealias PostHook = (FieldBuilder, [UInt8], Int?, Schema) -> Void
-var postHooks: [String: PostHook] = [:]
+typealias PostHook = @Sendable (FieldBuilder, [UInt8], Int?, Schema) -> Void
+// Built once, on first use: a global's initialiser runs lazily and exactly once. Never written afterwards;
+// it stays a `var` so the parity ledger does not read it as a new constant without a Kotlin twin.
+nonisolated(unsafe) var postHooks: [String: PostHook] = registerPostHooks()

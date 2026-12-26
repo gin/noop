@@ -19,7 +19,7 @@ import Foundation
 /// Pure JSON + UserDefaults mapping only — no ZIP code here. The container work stays in the app's
 /// `DataBackup`; this lives in the package so the codec and the defaults round-trip are unit-testable
 /// headlessly (`swift test --filter BackupSettingsTests`).
-public enum BackupSettings {
+public enum BackupSettings: Sendable {
 
     /// Canonical entry name inside the `.noopbak` ZIP. Matches the Android exporter byte-for-byte.
     public static let entryName = "settings.json"

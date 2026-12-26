@@ -42,7 +42,7 @@ interoperability work:
 | **StrandDesign** | SwiftUI design system (palette, components, charts) | SwiftUI only | SwiftUI | none |
 
 All five packages declare the same platforms — **iOS 16+ and macOS 13+** — and
-build with **swift-tools-version 5.9**. The first four are platform-pure: they
+build in **Swift 6 language mode** (swift-tools-version 6.0, or 6.2 for `StrandAnalytics`). The first four are platform-pure: they
 never import `CoreBluetooth`, `UIKit`, or `AppKit`, so they run unchanged in CLI
 tools, tests, and on any platform. `StrandDesign` is the only SwiftUI package;
 it builds on both iOS and macOS, bridging through `UIColor`/`NSColor` only where

@@ -15,8 +15,8 @@ import ActivityKit
 /// `Text(timerInterval:)`, which ticks on its own without the app pushing anything. Pushing a new
 /// content state every second to animate a clock would burn the Live Activity update budget and
 /// still look worse.
-public struct LiftActivityAttributes: ActivityAttributes {
-    public struct ContentState: Codable, Hashable {
+public struct LiftActivityAttributes: ActivityAttributes, Sendable {
+    public struct ContentState: Codable, Hashable, Sendable {
         /// Amber rest vs green working — the same colour language as the sheet and the bar.
         public var isResting: Bool
         /// The exercise being worked, or rested from.

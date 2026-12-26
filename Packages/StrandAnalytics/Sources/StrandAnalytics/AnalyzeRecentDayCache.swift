@@ -16,7 +16,7 @@ import Foundation
 /// The cache is in-memory and per-device — it never persists and never crosses the `.noopbak` boundary — so
 /// it only has to invalidate correctly on one platform; the Kotlin twin (`AnalyzeRecentDayCache`) mirrors
 /// the shape but the two key strings are NOT required to match byte-for-byte across platforms.
-public enum AnalyzeRecentDayCache {
+public enum AnalyzeRecentDayCache: Sendable {
 
     /// WHICH part of a day's cache key moved, for the miss reason on the reuse line (#2073).
     ///

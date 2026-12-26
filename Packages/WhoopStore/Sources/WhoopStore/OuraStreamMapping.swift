@@ -28,7 +28,7 @@ import OuraProtocol
 /// method question — but it is kept OUT of the sleep stager at the read (`OuraRespScale.forScoring`)
 /// rather than out of the database, because the stager reads this stream as a 1 Hz raw ADC waveform and
 /// a per-window rate is the wrong SHAPE for it, however good the rate is.
-public enum OuraStreamMapping {
+public enum OuraStreamMapping: Sendable {
     /// WhoopEvent.kind for the ring's own HRV 0x5D tag. The payload carries the honestly-labelled decoded
     /// fields `pair_index` / `hr_bpm` / `rmssd_ms` — the 0x5D body is a run of `(u8 avg HR bpm, u8 avg
     /// RMSSD ms)` pairs, one per 5-min bucket (layout pinned to open_oura, OURA_PROTOCOL.md s6.9). This is

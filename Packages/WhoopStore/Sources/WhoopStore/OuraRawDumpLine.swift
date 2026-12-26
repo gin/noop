@@ -17,7 +17,7 @@ import Foundation
 ///
 /// FORMAT: newline-delimited JSON, one received TLV notification per line, hand-built in FIXED key order so
 /// it is byte-stable + testable. `hex` is the notification's raw bytes as contiguous lowercase hex.
-public enum OuraRawDumpLine {
+public enum OuraRawDumpLine: Sendable {
     /// Bump when the record shape changes so a downstream reader can branch on `schema`.
     public static let schema = 1
 

@@ -6,7 +6,8 @@ import WhoopStore
 
 @MainActor
 final class StandardHRLifecyclePersistenceTests: XCTestCase {
-    private final class CountingStore: StoreWriting {
+    // Each test drives this double sequentially.
+    private final class CountingStore: StoreWriting, @unchecked Sendable {
         private(set) var offeredHRRows = 0
         private(set) var offeredRRRows = 0
 

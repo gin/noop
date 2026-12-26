@@ -185,7 +185,7 @@ final class BackupSyncRoundTripTests: XCTestCase {
         bytes.append(0)
         bytes.append(Data("junk".utf8))
         try bytes.write(to: fake)
-        let archive = try XCTUnwrap(Archive(url: wrong, accessMode: .create))
+        let archive = try Archive(url: wrong, accessMode: .create)
         try archive.addEntry(with: "evil.sqlite", fileURL: fake)
 
         let liveDB = tmp.appendingPathComponent("live.sqlite")

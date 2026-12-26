@@ -133,7 +133,7 @@ enum WindDownNudge {
     /// dialog never returns and the app silently scheduled reminders the OS would never deliver — with
     /// nothing in the UI to explain it. Now denial surfaces.
     ///
-    /// `completion` always runs on the main actor (the settings/authorization callbacks fire off-main).
+    /// `completion` always runs on the main actor.
     static func setEnabled(_ on: Bool, completion: (@MainActor (EnableOutcome) -> Void)? = nil) {
         guard on else {
             UserDefaults.standard.set(false, forKey: K.enabled)
@@ -144,35 +144,24 @@ enum WindDownNudge {
             return
         }
 
-        UNUserNotificationCenter.current().getNotificationSettings { settings in
-            Task { @MainActor in
-                switch settings.authorizationStatus {
-                case .authorized, .provisional, .ephemeral:
-                    UserDefaults.standard.set(true, forKey: K.enabled)
-                    schedule()
-                    completion?(.scheduled)
-                case .notDetermined:
-                    // First ask — the system dialog appears now (a predictable moment), then we schedule on
-                    // grant so the FIRST night is covered rather than only after some later re-arm.
-                    UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { granted, _ in
-                        Task { @MainActor in
-                            if granted {
-                                UserDefaults.standard.set(true, forKey: K.enabled)
-                                schedule()
-                                completion?(.scheduled)
-                            } else {
-                                UserDefaults.standard.set(false, forKey: K.enabled)
-                                completion?(.denied)
-                            }
-                        }
-                    }
-                default:
-                    // .denied (or any future non-authorized case) — don't fake an enabled toggle. The caller
-                    // surfaces a "notifications are off" prompt with a jump to Settings.
-                    UserDefaults.standard.set(false, forKey: K.enabled)
-                    completion?(.denied)
-                }
+        Task { @MainActor in
+            let center = UNUserNotificationCenter.current()
+            let granted: Bool
+            switch await center.notificationSettings().authorizationStatus {
+            case .authorized, .provisional, .ephemeral:
+                granted = true
+            case .notDetermined:
+                // First ask — the system dialog appears now (a predictable moment), then we schedule on
+                // grant so the FIRST night is covered rather than only after some later re-arm.
+                granted = (try? await center.requestAuthorization(options: [.alert, .sound])) ?? false
+            default:
+                // .denied (or any future non-authorized case) — don't fake an enabled toggle. The caller
+                // surfaces a "notifications are off" prompt with a jump to Settings.
+                granted = false
             }
+            UserDefaults.standard.set(granted, forKey: K.enabled)
+            if granted { schedule() }
+            completion?(granted ? .scheduled : .denied)
         }
     }
 

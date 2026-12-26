@@ -11,6 +11,7 @@ import WhoopStore
 ///
 /// These pin the boundary rather than the happy path: an off-by-one here silently drops a session the
 /// other platform shows, which is exactly the class of drift that produced the issue.
+@MainActor
 final class TodayWorkoutsWindowTests: XCTestCase {
 
     /// Fixed clock so "13 days back, start of day" is not evaluated against a moving now.

@@ -7,6 +7,7 @@ import SwiftUI
 /// band and workout glyphs annotate a visible day window. These mirror the classic Today's picks
 /// (longest overlapping sleep = the main night; edge-inclusive workout overlap), so the two whole-day
 /// charts can never disagree about what a day looked like.
+@MainActor
 final class OverviewHRChartAnnotationTests: XCTestCase {
 
     private func date(_ t: TimeInterval) -> Date { Date(timeIntervalSince1970: t) }

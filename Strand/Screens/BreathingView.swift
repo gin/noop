@@ -1,4 +1,5 @@
 import SwiftUI
+import Combine
 import Foundation
 import AVFoundation
 import StrandDesign
@@ -947,14 +948,26 @@ final class BreathTonePlayer: ObservableObject {
         if exhaleBuffer == nil { exhaleBuffer = makeTone(frequency: exhaleHz, format: format) }
 
         engine.attach(player)
-        engine.connect(player, to: engine.mainMixerNode, format: format)
         do {
-            try engine.start()
-            player.play()
+            try startPlayback(format: format)
             active = true
         } catch {
             // Audio is a nicety, never load-bearing — if it can't start we just stay silent.
             active = false
+        }
+    }
+
+    /// Wire the player into the mixer and start it. OS 27 replaced the connect and play calls with
+    /// throwing ones, which report a failure here instead of raising an Objective-C exception.
+    private func startPlayback(format: AVAudioFormat) throws {
+        if #available(iOS 27.0, macOS 27.0, *) {
+            try engine.connectNode(player, to: engine.mainMixerNode, format: format)
+            try engine.start()
+            try player.playAudio()
+        } else {
+            engine.connect(player, to: engine.mainMixerNode, format: format)
+            try engine.start()
+            player.play()
         }
     }
 

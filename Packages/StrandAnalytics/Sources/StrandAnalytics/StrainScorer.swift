@@ -29,7 +29,7 @@ import WhoopProtocol
 // References: Karvonen 1957 (%HRR); Edwards 1993 (5-zone TRIMP); Banister 1991
 // (exponential TRIMP, b = 1.92 men / 1.67 women); Tanaka 2001 (HRmax = 208 − 0.7×age).
 
-public enum StrainScorer {
+public enum StrainScorer: Sendable {
 
     // MARK: - Constants (strain.py)
 

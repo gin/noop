@@ -98,7 +98,7 @@ public struct ActivityCost: Equatable, Sendable {
 
 // MARK: - Engine
 
-public enum ActivityCostEngine {
+public enum ActivityCostEngine: Sendable {
 
     // MARK: Tunables (documented, deterministic — NOT learned)
 

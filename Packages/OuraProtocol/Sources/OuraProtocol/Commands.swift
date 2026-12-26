@@ -15,7 +15,7 @@ public struct OuraCommand: Equatable, Sendable {
     public init(label: String, bytes: [UInt8]) { self.label = label; self.bytes = bytes }
 }
 
-public enum OuraCommands {
+public enum OuraCommands: Sendable {
     // The live daytime-HR feature id. Per OURA_PROTOCOL.md s5.6 / s7.1.
     public static let featureDaytimeHR: UInt8 = 0x02
     // The SpO2 feature id. Per OURA_PROTOCOL.md s7.1.
@@ -209,7 +209,7 @@ public enum OuraCommands {
 /// Opcodes that reboot, wipe, reflash, or re-key the ring. These are isolated here and NEVER produced
 /// by the normal builders or the OuraDriver flow, so they can only be sent through an explicit, named
 /// call. Per the brief's FOOTGUN WATCH and OURA_PROTOCOL.md s4.1 (DANGEROUS markers).
-public enum OuraDangerousCommands {
+public enum OuraDangerousCommands: Sendable {
     /// 0x0E StartFirmwareUpdate / soft_reset (reboots 22-35 s): `0e 01 ff`. Per OURA_PROTOCOL.md s4.1.
     public static func softReset() -> OuraCommand {
         OuraCommand(label: "DANGEROUS_soft_reset", bytes: [0x0E, 0x01, 0xFF])

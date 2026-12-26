@@ -12,7 +12,7 @@ import Foundation
 // exact lines and the BLE layer simply gates the call behind TestCentre.active(.connection). No PII -
 // counts, durations and ISO dates only. No em-dashes. The Kotlin twin is ConnectionReadout.kt.
 
-public enum ConnectionTrace {
+public enum ConnectionTrace: Sendable {
     /// The ` after <n>s` suffix on a `connect down` trace line, or empty when the session start is
     /// unknown (#1020).
     ///
@@ -129,7 +129,7 @@ public enum ConnectionTrace {
 /// tail the Connection emitters write, so the panel reflects exactly the live link state without the
 /// BLE layer having to expose new published properties. No state, no side effects, no em-dashes. The
 /// Kotlin twin is the ConnectionReadout object in ConnectionReadout.kt.
-public enum ConnectionReadout {
+public enum ConnectionReadout: Sendable {
 
     /// Connection uptime for the readout's `connectionUptime` id. The connect emitter writes
     /// "[connection] connect ... uptimeStart=<unix>" at the instant the link comes up and clears it on

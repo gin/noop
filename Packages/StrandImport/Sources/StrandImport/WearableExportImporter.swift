@@ -29,7 +29,7 @@ import ZIPFoundation
 // LICENSE: the file shapes are DOCUMENTED format facts (Oura account export, Fitbit Takeout, Garmin
 // GDPR wellness). No GPL/AGPL code is copied — this is NOOP's own clean implementation.
 
-public struct WearableExportImporter {
+public struct WearableExportImporter: Sendable {
 
     /// Aggregate ceiling on the bytes held in RAM across ALL retained wellness files from one import. This
     /// is the real backstop here: a folder/zip can carry up to `maxFiles` (200k) entries, and the per-entry

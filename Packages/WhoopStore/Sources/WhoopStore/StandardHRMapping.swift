@@ -10,7 +10,7 @@ import WhoopProtocol
 /// A chest strap (Polar / Wahoo / Coospo / Garmin HRM / Amazfit Helio broadcast) only ever
 /// reports HR, (optionally) R-R intervals, and its standard contact flags over 0x2A37; every other
 /// stream (spo2, skin temp, resp, gravity, steps, ppgHr, battery) is left empty.
-public enum StandardHRMapping {
+public enum StandardHRMapping: Sendable {
     /// `event.kind` used for a standard BLE sensor-contact reading. The generic event table is the
     /// established durable stream for additive decoded signals, so this needs no schema migration.
     public static let contactEventKind = "STANDARD_HR_CONTACT"
@@ -57,7 +57,7 @@ public enum StandardHRMapping {
         return StandardHRContactSample(ts: ts, contact: contact)
     }
 
-    public enum ContactSampleError: Error, Equatable {
+    public enum ContactSampleError: Error, Equatable, Sendable {
         case missingContact
         case unknownContact(String)
     }

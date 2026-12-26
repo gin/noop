@@ -22,7 +22,7 @@ final class StressLensCacheTests: XCTestCase {
 
     func testAWarmKeyIsReusedWithoutFolding() async {
         var folds = 0
-        let fold: () async -> DaytimeStress.ScoringMode = { folds += 1; return .dayRelative }
+        let fold: @MainActor () async -> DaytimeStress.ScoringMode = { folds += 1; return .dayRelative }
 
         _ = await StressLensCache.shared.resolve("same", fold: fold)
         XCTAssertEqual(folds, 1, "the first resolve must fold")
@@ -38,7 +38,7 @@ final class StressLensCacheTests: XCTestCase {
     /// detail is opened). Sharing the task is what makes it await the first answer instead of starting a fold.
     func testConcurrentCallersFoldOnceAndTheWaiterReuses() async {
         var folds = 0
-        let fold: () async -> DaytimeStress.ScoringMode = {
+        let fold: @MainActor () async -> DaytimeStress.ScoringMode = {
             folds += 1
             try? await Task.sleep(nanoseconds: 50_000_000)
             return .dayRelative
@@ -51,7 +51,7 @@ final class StressLensCacheTests: XCTestCase {
 
     func testADifferentKeyStillFolds() async {
         var folds = 0
-        let fold: () async -> DaytimeStress.ScoringMode = { folds += 1; return .dayRelative }
+        let fold: @MainActor () async -> DaytimeStress.ScoringMode = { folds += 1; return .dayRelative }
         _ = await StressLensCache.shared.resolve("a", fold: fold)
         _ = await StressLensCache.shared.resolve("b", fold: fold)
         XCTAssertEqual(folds, 2, "a moved fingerprint or a new day must re-fold")
@@ -59,7 +59,7 @@ final class StressLensCacheTests: XCTestCase {
 
     func testClearForcesTheNextResolveToFoldAgain() async {
         var folds = 0
-        let fold: () async -> DaytimeStress.ScoringMode = { folds += 1; return .dayRelative }
+        let fold: @MainActor () async -> DaytimeStress.ScoringMode = { folds += 1; return .dayRelative }
         _ = await StressLensCache.shared.resolve("same", fold: fold)
         StressLensCache.shared.clear()
         _ = await StressLensCache.shared.resolve("same", fold: fold)

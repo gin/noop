@@ -345,7 +345,7 @@ private struct _AnimatableNumber: View, Animatable {
     let font: Font
     let color: Color
 
-    var animatableData: Double {
+    nonisolated var animatableData: Double {
         get { number }
         set { number = newValue }
     }

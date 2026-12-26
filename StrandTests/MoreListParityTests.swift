@@ -14,6 +14,7 @@ import XCTest
 /// (`NotificationSettingsView`) is macOS-only (NSWorkspace app picker, imports AppKit, excluded from the
 /// iOS target in project.yml), so the iPhone More list correctly omits it. The enum case still exists for
 /// the macOS sidebar; that's all this asserts about it.
+@MainActor
 final class MoreListParityTests: XCTestCase {
 
     /// Alarms is the destination the iPhone More list had been missing; it must exist in the shared

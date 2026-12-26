@@ -191,7 +191,7 @@ EDITED nights whose stored hypnogram is a byte-exact V2 replay (excluded as a V2
 """)
 
 /// True when this night's stored hypnogram survived as the wearer left it.
-func isGenuineEdit(_ nt: Night) -> Bool {
+@MainActor func isGenuineEdit(_ nt: Night) -> Bool {
     nt.row.userEdited && !indistinguishableFromV2.contains(nt.night + "@\(nt.row.startTs)")
 }
 
@@ -457,7 +457,7 @@ for (name, get) in variants {
     print("    \(name.padding(toLength: 9, withPad: " ", startingAt: 0)) 4-class acc \(f(c4.accuracy * 100, 5, 1))%  kappa \(f(c4.kappa, 6, 3))   |   sleep/wake acc \(f(c2.accuracy * 100, 5, 1))%  kappa \(f(c2.kappa, 6, 3))  (epochs \(c4.total))")
 }
 
-func calibrationTable(_ title: String, _ set: [Night]) {
+@MainActor func calibrationTable(_ title: String, _ set: [Night]) {
     print("\n  \(title)")
     guard !set.isEmpty else { print("    no reference nights in this stratum"); return }
     for (name, get) in variants {

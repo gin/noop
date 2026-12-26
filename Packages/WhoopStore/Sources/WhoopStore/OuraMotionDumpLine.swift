@@ -13,7 +13,7 @@ import Foundation
 ///
 /// FORMAT: newline-delimited JSON (JSONL), one record per line, append-only, FIXED key order so it is stable
 /// and testable byte-for-byte. Parallels `OuraActivityDumpLine`.
-public enum OuraMotionDumpLine {
+public enum OuraMotionDumpLine: Sendable {
     /// Bump when the record shape changes so a downstream reader can branch on `schema`. v2 corrects the
     /// layout to open_oura's `decode_motion` (orientation = b0>>5, adds motion_seconds + low_intensity,
     /// masks intensities to 0x3f) — a v1 file had a wrong `orientation` and no motion_seconds.

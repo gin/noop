@@ -4,6 +4,7 @@ import XCTest
 /// The Steps calibration affordance is a WHOOP 4.0 feature, except when a profile already owns a working
 /// coefficient from an earlier 4.0 calibration. WHOOP 5.0 motion rows can advance the shared fitter's
 /// sample-day counter, so that counter cannot stand in for an actual calibration (#1523).
+@MainActor
 final class TodayStepsPipelineTests: XCTestCase {
 
     private func active(model: WhoopModel?,

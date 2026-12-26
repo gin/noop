@@ -157,7 +157,7 @@ public struct SedentaryConfig: Equatable, Sendable {
 
 // MARK: - Engine
 
-public enum SedentaryDetector {
+public enum SedentaryDetector: Sendable {
 
     // MARK: Detector defaults (ActivityDetector parity)
 

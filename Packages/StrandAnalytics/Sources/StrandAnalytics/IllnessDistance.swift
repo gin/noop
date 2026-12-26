@@ -30,7 +30,7 @@ import Foundation
 //
 // Pure, deterministic, DB-free. APPROXIMATE, non-clinical, never names a condition.
 
-public enum IllnessDistance {
+public enum IllnessDistance: Sendable {
 
     /// Mahalanobis distance D above which the alternative path considers firing (before the deviating-feature
     /// gate and the caller's confounder suppression). Comparable to the existing per-signal z≈2 firing gate

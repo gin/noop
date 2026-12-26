@@ -23,7 +23,7 @@ import WhoopProtocol
 ///
 /// Pure value type — no I/O, fully unit-tested. The Kotlin twin is StepsEstimateEngine.kt (kept byte-for-byte
 /// equivalent: same motion sum, same median fit, same confidence curve, same clamps).
-public enum StepsEstimateEngine {
+public enum StepsEstimateEngine: Sendable {
 
     // MARK: - Tunables
 
@@ -41,14 +41,14 @@ public enum StepsEstimateEngine {
     // MARK: - Types
 
     /// One calibration day: the strap's motion volume and the phone's measured step count for the SAME day.
-    public struct CalibrationPoint: Equatable {
+    public struct CalibrationPoint: Equatable, Sendable {
         public let motion: Double
         public let steps: Double
         public init(motion: Double, steps: Double) { self.motion = motion; self.steps = steps }
     }
 
     /// The fitted (or manually-set) personal model.
-    public struct Calibration: Equatable {
+    public struct Calibration: Equatable, Sendable {
         /// Steps per unit of motion.
         public let coefficient: Double
         /// How many usable auto-fit days exist alongside this model (0 when none).
@@ -66,7 +66,7 @@ public enum StepsEstimateEngine {
     /// A coarse confidence tier for the auto-fit, for a one-word badge on the steps tile/Settings. Derived
     /// from the engine's 0–1 confidence by fixed thresholds so iOS + Android show the SAME word. A manual `k`
     /// is reported as `.high` (the user asserted it). (#760/#792)
-    public enum ConfidenceTier: String, Equatable {
+    public enum ConfidenceTier: String, Equatable, Sendable {
         case low, medium, high
 
         /// 0–1 confidence → tier. < 0.34 low, < 0.67 medium, else high. Thresholds are byte-identical to
@@ -89,7 +89,7 @@ public enum StepsEstimateEngine {
 
     /// A readable read-out of the calibration state, for the Today steps tile and the Settings section.
     /// Pure value type (no UI strings beyond a single short status line) so both surfaces stay in step.
-    public enum CalibrationStatus: Equatable {
+    public enum CalibrationStatus: Equatable, Sendable {
         /// A manual `k` is in force (the user set it by hand). `sampleDays` = the auto-fit days that exist
         /// alongside it (informational; the manual value still wins).
         case manual(coefficient: Double, sampleDays: Int)

@@ -75,9 +75,9 @@ public struct LiftProgramImportResult: Sendable, Equatable {
     }
 }
 
-public enum LiftProgramSheetImporter {
+public enum LiftProgramSheetImporter: Sendable {
 
-    public enum ImportError: Error, Equatable {
+    public enum ImportError: Error, Equatable, Sendable {
         /// Not a spreadsheet this can read at all.
         case unreadable
         /// Readable, but without the columns that make it a program sheet.

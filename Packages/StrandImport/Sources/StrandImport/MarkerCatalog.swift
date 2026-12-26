@@ -62,7 +62,7 @@ public struct MarkerDefinition: Sendable, Equatable, Codable {
 
 /// The built-in, non-diagnostic marker dictionary. Extensible at runtime via custom
 /// markers — see `custom(key:displayName:unit:)`.
-public enum MarkerCatalog {
+public enum MarkerCatalog: Sendable {
 
     /// A neutral hint shown in the range field — the user copies their own report's
     /// range here; NOOP ships none.

@@ -286,7 +286,7 @@ enum RescoreBackgroundScheduler {
     // MARK: - iOS background-processing plumbing
 
     #if os(iOS)
-    static let taskIdentifier = (Bundle.main.bundleIdentifier ?? "com.noopapp.noop") + ".rescore"
+    nonisolated static let taskIdentifier = (Bundle.main.bundleIdentifier ?? "com.noopapp.noop") + ".rescore"
 
     /// Register the handler. MUST be called from `StrandiOSApp.init()` before launch finishes, and the
     /// identifier MUST be listed in `BGTaskSchedulerPermittedIdentifiers`, or iOS never delivers the task.
@@ -295,7 +295,8 @@ enum RescoreBackgroundScheduler {
     /// record of it otherwise, so a strap log that simply stops mid-night cannot say why.
     static func register(perform operation: @escaping @MainActor () async -> Void,
                          onExpire: @escaping @MainActor () -> Void = {}) {
-        BGTaskScheduler.shared.register(forTaskWithIdentifier: taskIdentifier, using: nil) { task in
+        // The main queue, because the launch handler is MainActor-isolated; a background queue would trap.
+        BGTaskScheduler.shared.register(forTaskWithIdentifier: taskIdentifier, using: .main) { task in
             let completion = TaskCompletionGuard(task: task)
             let worker = Task { @MainActor in
                 await operation()
@@ -306,7 +307,7 @@ enum RescoreBackgroundScheduler {
                 if isRescoreOwed { schedule() }
                 completion.finish(success: !isRescoreOwed)
             }
-            task.expirationHandler = {
+            task.expirationHandler = { @Sendable in
                 worker.cancel()
                 Task { @MainActor in onExpire() }
                 // The pass did not finish inside the processing budget either. Ask for another rather
@@ -320,7 +321,7 @@ enum RescoreBackgroundScheduler {
 
     /// Keep exactly one pending request, so calling this from several places is idempotent and also
     /// repairs a request the system discarded.
-    static func schedule() {
+    nonisolated static func schedule() {
         BGTaskScheduler.shared.cancel(taskRequestWithIdentifier: taskIdentifier)
         let request = BGProcessingTaskRequest(identifier: taskIdentifier)
         // Neither is required. Network is irrelevant to an offline app, and demanding external power
@@ -328,7 +329,7 @@ enum RescoreBackgroundScheduler {
         // likely to be wearing the strap continuously.
         request.requiresNetworkConnectivity = false
         request.requiresExternalPower = false
-        try? BGTaskScheduler.shared.submit(request)
+        BGTaskScheduler.shared.submitReportingFailure(request)
     }
 
     /// Holds the background-task identifier so the normal path and the expiry handler can each try to end
@@ -376,6 +377,6 @@ enum RescoreBackgroundScheduler {
     }
     #else
     /// macOS has no background-task scheduler and no suspension deadline — nothing to schedule.
-    static func schedule() {}
+    nonisolated static func schedule() {}
     #endif
 }

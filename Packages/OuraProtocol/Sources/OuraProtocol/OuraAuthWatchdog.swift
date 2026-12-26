@@ -15,7 +15,7 @@ import Foundation
 /// and the writes, and asks this table what to do when the timer fires. Every step is one the transport
 /// already makes on every connection (a `get_nonce` write, a CCCD toggle, a disconnect) — nothing new
 /// is sent to the ring, and silence is never turned into a pairing verdict.
-public enum OuraAuthWatchdog {
+public enum OuraAuthWatchdog: Sendable {
     /// How long a `get_nonce` may go unanswered before the first escalation. The healthy figure is
     /// ≤ 1 s with a single 5 s outlier; 10 s leaves room for a slow first connection and is still
     /// hundreds of times shorter than what happened on #2303. Re-armed after each escalation.

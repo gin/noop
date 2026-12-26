@@ -118,7 +118,7 @@ public struct DoseCurvePoint: Equatable, Sendable {
 
 // MARK: - Engine
 
-public enum DoseResponseEngine {
+public enum DoseResponseEngine: Sendable {
 
     // MARK: Tunables (documented, deterministic — NOT learned). Mirror Kotlin exactly.
 

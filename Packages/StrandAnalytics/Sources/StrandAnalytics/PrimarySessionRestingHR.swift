@@ -30,7 +30,7 @@ import Foundation
 /// - The result is an APPROXIMATION, not a clinically validated measurement.
 ///
 /// Twin of Kotlin `PrimarySessionRestingHR`. Keep byte-identical.
-public enum PrimarySessionRestingHR {
+public enum PrimarySessionRestingHR: Sendable {
 
     /// One sleep session for a wake day: its duration and its raw (possibly-invalid) HR samples in bpm.
     /// Wake-day assignment and session building stay in the caller (`AnalyticsEngine`); this type is the

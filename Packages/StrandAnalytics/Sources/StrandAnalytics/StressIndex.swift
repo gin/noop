@@ -22,7 +22,7 @@ import WhoopProtocol
 //
 // APPROXIMATE, non-clinical. Returned as a plain optional number for the UI lane to band/label later.
 
-public enum StressIndex {
+public enum StressIndex: Sendable {
 
     /// Histogram bin width in SECONDS. Baevsky's method canonically bins R-R at 50 ms (0.05 s), the width
     /// used in cardiointervalography, so the mode and its amplitude are computed on the standard grid.

@@ -20,7 +20,7 @@ import Foundation
 /// telling a restart from a mis-anchored session is a judgement the caller makes with the registration
 /// date and the ring's own history in hand. Reporting the clusters is what makes that judgement
 /// possible; guessing it here would be the same confident wrongness the defect itself was.
-public enum OuraRingEpochScan {
+public enum OuraRingEpochScan: Sendable {
 
     /// One run of rows agreeing on where the ring's clock started.
     public struct Cluster: Equatable, Sendable {

@@ -4,7 +4,7 @@ import Compression
 import GRDB
 import WhoopProtocol
 
-public struct RawBatchMeta: Equatable {
+public struct RawBatchMeta: Equatable, Sendable {
     public let batchId: String
     public let deviceId: String
     public let clockRef: ClockRef

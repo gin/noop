@@ -15,7 +15,7 @@ import WhoopProtocol
 /// Everything that reads a respiration row therefore goes through one of the two entry points below —
 /// `displayValue` to show it, `forScoring` to (not) score it — so a future reader is one grep away from
 /// learning that the ring's rows are a rate, not a waveform.
-public enum OuraRespScale {
+public enum OuraRespScale: Sendable {
     /// The unit tag carried on a ring-sourced `RespSample`. `respSample` persists no unit column (only
     /// `deviceId, ts, raw`), so this rides the in-memory row and documents the stored scale; the durable
     /// discriminator is the deviceId, via `isRingRateStream`.

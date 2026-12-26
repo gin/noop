@@ -4,7 +4,7 @@ import Foundation
 // Phase E and WhoopStore depend on these EXACT shapes. ts is wall-clock unix seconds
 // EXCEPT inside extractStreams' inputs; the structs themselves always carry wall-clock ts.
 
-public struct HRSample: Equatable, Codable {
+public struct HRSample: Equatable, Codable, Sendable {
     public let ts: Int          // wall-clock unix seconds
     public let bpm: Int
     public init(ts: Int, bpm: Int) { self.ts = ts; self.bpm = bpm }
@@ -85,7 +85,7 @@ public enum RRSourceChannel: Int, Equatable, Codable, Sendable, CaseIterable {
     public var isOura: Bool { (1...4).contains(rawValue) }
 }
 
-public struct RRInterval: Equatable, Codable {
+public struct RRInterval: Equatable, Codable, Sendable {
     public let ts: Int          // wall-clock unix seconds
     public let rrMs: Int
     /// The sensor channel this beat came from, or nil when the source does not distinguish one (WHOOP 4
@@ -151,7 +151,7 @@ public extension Array where Element == RRInterval {
     }
 }
 
-public struct WhoopEvent: Equatable, Codable {
+public struct WhoopEvent: Equatable, Codable, Sendable {
     public let ts: Int          // real unix seconds (event RTC; never offset)
     public let kind: String
     public let payload: [String: ParsedValue]
@@ -160,7 +160,7 @@ public struct WhoopEvent: Equatable, Codable {
     }
 }
 
-public struct BatterySample: Equatable, Codable {
+public struct BatterySample: Equatable, Codable, Sendable {
     public let ts: Int          // unix seconds — event RTC for BATTERY_LEVEL events, else wallClockRef
     public let soc: Double?
     public let mv: Int?
@@ -173,7 +173,7 @@ public struct BatterySample: Equatable, Codable {
 // MARK: - type-47 HISTORICAL_DATA biometric rows. JSON keys MUST match
 // biometric_streams_golden.json exactly (see extract_historical_streams).
 
-public struct SpO2Sample: Equatable, Codable {
+public struct SpO2Sample: Equatable, Codable, Sendable {
     public let ts: Int
     public let red: Int
     public let ir: Int
@@ -193,7 +193,7 @@ public struct SpO2Sample: Equatable, Codable {
 /// third thermistor rather than a copy; nothing here asserts what they measure, and no analytic reads
 /// them. Both optional: nil on WHOOP 4.0, on any record whose byte failed the decoder's thermal gate,
 /// and on every row banked before the channels were persisted. Mirrors Android `SkinTempRow`.
-public struct SkinTempSample: Equatable, Codable {
+public struct SkinTempSample: Equatable, Codable, Sendable {
     public let ts: Int
     public let raw: Int
     public let unit: String     // "raw_adc"
@@ -258,7 +258,7 @@ public func skinTempCelsius(raw: Int, family: DeviceFamily,
 /// WHOOP 4.0 (v24) skin-temp mapping constants (#938). Named so the single provisional slope + anchor
 /// live in ONE place and the two-point-calibration TODO has an obvious home. Kept in lockstep with the
 /// Android `Whoop4SkinTemp`.
-public enum Whoop4SkinTemp {
+public enum Whoop4SkinTemp: Sendable {
     /// Worn resting raw register value the GLOBAL anchor pins (first reporter's steady worn baseline, ~826).
     /// Used as the fallback anchor when a device has too few in-band samples to learn its own (#938).
     public static let anchorRaw: Double = 826.0
@@ -303,7 +303,7 @@ public enum Whoop4SkinTemp {
     }
 }
 
-public struct RespSample: Equatable, Codable {
+public struct RespSample: Equatable, Codable, Sendable {
     public let ts: Int
     public let raw: Int
     public let unit: String     // "raw_adc"
@@ -327,7 +327,7 @@ public struct RespSample: Equatable, Codable {
 /// Optional: nil on WHOOP 4.0 (whose v24/v25 layouts have no such field), on any record whose f32 fell
 /// outside the decoder's `[0, 8] g` gate, and on every row banked before this column existed. Nothing
 /// scores it — see the #520 `DynAccelDiag` summary for the observability half. Mirrors Android `GravityRow`.
-public struct GravitySample: Equatable, Codable {
+public struct GravitySample: Equatable, Codable, Sendable {
     public let ts: Int
     public let x: Double
     public let y: Double
@@ -349,7 +349,7 @@ public struct GravitySample: Equatable, Codable {
 /// 0=still, 1=walk, 2=run; nil when the byte was 0xFF/invalid or absent. A lightweight, no-cloud
 /// activity readout that rides alongside the counter. Optional + defaulted so existing call sites and
 /// the persisted store (which carries only ts/counter today) are unchanged.
-public struct StepSample: Equatable, Codable {
+public struct StepSample: Equatable, Codable, Sendable {
     public let ts: Int
     public let counter: Int
     public let activityClass: Int?
@@ -373,7 +373,7 @@ public struct StepSample: Equatable, Codable {
 /// here). `state` stays exactly `(rawByte >> 4) & 3` and is untouched, so every existing consumer is
 /// bit-identical; `rawByte` is nil on WHOOP 4.0, on any record without the byte, and on every row banked
 /// before the column existed. Instrumentation only — nothing reads the extra bits yet.
-public struct SleepStateSample: Equatable, Codable {
+public struct SleepStateSample: Equatable, Codable, Sendable {
     public let ts: Int
     public let state: Int       // 0 wake / 1 still / 2 asleep / 3 up (band's own high-nibble code)
     /// The RAW @81 flag byte, all 8 bits, verbatim. nil when the record carried no @81 byte.
@@ -608,7 +608,7 @@ public struct V18AuxSample: Equatable, Codable, Sendable {
     public var isEmpty: Bool { slotValues.allSatisfy { $0 == nil } }
 }
 
-public struct Streams: Equatable, Codable {
+public struct Streams: Equatable, Codable, Sendable {
     public var hr: [HRSample]
     public var rr: [RRInterval]
     public var spo2: [SpO2Sample]

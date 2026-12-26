@@ -4,9 +4,9 @@ import Foundation
 /// the imported minute dict `{light,deep,rem,awake}`) into stage MINUTE totals, and aggregate a night's
 /// blocks into the sleep-derived daily fields. Pure + deterministic, so the daily-aggregate recompute
 /// that honors a user's wake-time edit can run off the stored (reshaped) stages — no raw streams needed.
-public enum SleepStageTotals {
+public enum SleepStageTotals: Sendable {
 
-    public struct Minutes: Equatable {
+    public struct Minutes: Equatable, Sendable {
         public var awake: Double, light: Double, deep: Double, rem: Double
         public var asleep: Double { light + deep + rem }
         public var inBed: Double { asleep + awake }
@@ -79,7 +79,7 @@ public enum SleepStageTotals {
     /// noop stores (which TILE the window, last segment clamped to the wake), Σ stage minutes equals the
     /// clock span, so this coincides with `AnalyticsEngine.analyzeDay`'s TST/(end−start); it is not the
     /// literal same expression, and would diverge only for malformed non-tiling stages.
-    public struct DailySleep: Equatable {
+    public struct DailySleep: Equatable, Sendable {
         public let totalSleepMin: Double, efficiency: Double
         public let deepMin: Double, remMin: Double, lightMin: Double
     }
@@ -181,7 +181,7 @@ public enum SleepStageTotals {
     /// One candidate block for main-night selection. The `start` is the EFFECTIVE onset (a user wake/
     /// bed edit moves `end`, never the detected onset key), and `tzOffsetSeconds` turns it local so the
     /// timing test reads the user's clock, not UTC.
-    public struct NightBlock {
+    public struct NightBlock: Sendable {
         public let start: Int, end: Int
         public init(start: Int, end: Int) { self.start = start; self.end = end }
         public var durationS: Int { end - start }
@@ -193,7 +193,7 @@ public enum SleepStageTotals {
     /// Why the selector chose the block it did, derived from the EXACT signals the score used, so the UI
     /// can explain the pick in plain English without re-deriving anything. Identical cases + identical
     /// ordering as the Kotlin `MainNightReason` (cross-platform parity is mandatory). (spec 2026-06-20)
-    public enum MainNightReason: String, Equatable {
+    public enum MainNightReason: String, Equatable, Sendable {
         /// The day has a single sleep block, so there is nothing to choose between.
         case onlyBlock
         /// The chosen block is the longest by asleep duration and there is no meaningful timing credit
@@ -220,7 +220,7 @@ public enum SleepStageTotals {
     /// fill {DUR} (Xh Ym) without re-decoding. `asleepSeconds`/`asleepMinutes` are the SAME duration the
     /// score used for that block (clock span for the `NightBlock` overload; decoded asleep minutes for the
     /// stages overload). Mirrors the Kotlin `MainNightSelection`. (spec 2026-06-20)
-    public struct MainNightSelection: Equatable {
+    public struct MainNightSelection: Equatable, Sendable {
         public let index: Int
         public let reason: MainNightReason
         /// The chosen block's asleep duration in SECONDS (the figure the score ranked on).
@@ -310,11 +310,11 @@ public enum SleepStageTotals {
     /// that must present a briefly-interrupted night as ONE night — the Health write-back and the
     /// sleep screens — so they group exactly as the day totals do and can fold each seam in as an
     /// explicit `wake` segment. (#364)
-    public struct BridgedNightGroup: Equatable {
+    public struct BridgedNightGroup: Equatable, Sendable {
         public let indices: [Int]
         public let gaps: [GapSpan]
         /// One inter-fragment seam: (previous bridged end, next fragment start), end > start always.
-        public struct GapSpan: Equatable {
+        public struct GapSpan: Equatable, Sendable {
             public let start: Int, end: Int
             public init(start: Int, end: Int) { self.start = start; self.end = end }
         }
@@ -764,7 +764,7 @@ public enum SleepStageTotals {
     /// One detected sleep block from the trailing history, for learning the user's habitual timing.
     /// `start`/`end` are unix seconds; `dayKey` groups blocks by local calendar day so the LONGEST block
     /// per day can be picked selection-independently (no chicken-and-egg with main-night selection).
-    public struct HistoryBlock {
+    public struct HistoryBlock: Sendable {
         public let start: Int, end: Int, dayKey: String
         public init(start: Int, end: Int, dayKey: String) {
             self.start = start; self.end = end; self.dayKey = dayKey

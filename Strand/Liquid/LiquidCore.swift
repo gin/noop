@@ -11,6 +11,7 @@
 //  that drifts and re-catches the light, a reflection that follows the tilt.
 
 import SwiftUI
+import os
 import StrandDesign   // NoopMotionState / QuietMotionPrefs — the shared quiet-motion gate
 #if canImport(UIKit)
 import UIKit
@@ -65,12 +66,15 @@ extension Color {
 /// property reads (NOT @Published) so the per-frame Canvas redraw — driven by
 /// TimelineView — is what advances the picture, never a publish storm. Device
 /// motion via CMMotionManager needs no permission prompt.
+@MainActor
 final class LiquidMotion {
     static let shared = LiquidMotion()
 
     /// Smoothed world tilt in radians, clamped. Mouse fallback is unused on device;
     /// on Mac Catalyst / simulator it simply stays flat, which reads fine.
-    private(set) var tilt: Double = 0
+    nonisolated var tilt: Double { tiltStorage.withLock { $0 } }
+    /// Written from the motion queue and read by the Canvas draw, so it sits behind a lock.
+    private nonisolated let tiltStorage = OSAllocatedUnfairLock(initialState: 0.0)
 
     #if os(iOS)   // CMMotionManager is iOS/Catalyst only; CoreMotion imports on macOS but the class is unavailable there
     private let manager = CMMotionManager()
@@ -97,17 +101,17 @@ final class LiquidMotion {
         // That is the always-on half of this cost; posing the Canvas still never touched it.
         let nc = NotificationCenter.default
         nc.addObserver(forName: UIApplication.didEnterBackgroundNotification,
-                       object: nil, queue: .main) { [weak self] _ in self?.stop() }
+                       object: nil, queue: .main) { [weak self] _ in MainActor.assumeIsolated { self?.stop() } }
         nc.addObserver(forName: UIApplication.willEnterForegroundNotification,
-                       object: nil, queue: .main) { [weak self] _ in self?.startIfWanted() }
+                       object: nil, queue: .main) { [weak self] _ in MainActor.assumeIsolated { self?.startIfWanted() } }
         // Live response to all three quiet signals, so flipping Low Power Mode / Reduce Motion /
         // the in-app toggle stops the sensor immediately rather than at the next screen change.
         nc.addObserver(forName: .NSProcessInfoPowerStateDidChange,
-                       object: nil, queue: .main) { [weak self] _ in self?.syncToPolicy() }
+                       object: nil, queue: .main) { [weak self] _ in MainActor.assumeIsolated { self?.syncToPolicy() } }
         nc.addObserver(forName: UIAccessibility.reduceMotionStatusDidChangeNotification,
-                       object: nil, queue: .main) { [weak self] _ in self?.syncToPolicy() }
+                       object: nil, queue: .main) { [weak self] _ in MainActor.assumeIsolated { self?.syncToPolicy() } }
         nc.addObserver(forName: UserDefaults.didChangeNotification,
-                       object: UserDefaults.standard, queue: .main) { [weak self] _ in self?.syncToPolicy() }
+                       object: UserDefaults.standard, queue: .main) { [weak self] _ in MainActor.assumeIsolated { self?.syncToPolicy() } }
         #endif
     }
 
@@ -139,7 +143,7 @@ final class LiquidMotion {
         #if os(iOS) && !targetEnvironment(macCatalyst)
         guard manager.isDeviceMotionAvailable else { started = false; return }
         manager.deviceMotionUpdateInterval = 1.0 / 60.0
-        manager.startDeviceMotionUpdates(to: motionQueue) { [weak self] motion, _ in
+        manager.startDeviceMotionUpdates(to: motionQueue) { @Sendable [weak self] motion, _ in
             guard let self, let m = motion else { return }
             // roll ≈ side-to-side tilt of the phone held upright
             // #1004: scale the response by uprightness. `m.gravity` is the unit gravity vector in DEVICE
@@ -148,7 +152,7 @@ final class LiquidMotion {
             // axis), which used to pin the liquid sideways in bed; attenuated, it settles LEVEL instead.
             let upright = LiquidMotion.uprightAttenuation(-m.gravity.y)
             let raw = max(-0.62, min(0.62, m.attitude.roll)) * upright
-            self.tilt += (raw - self.tilt) * 0.18   // light smoothing
+            self.tiltStorage.withLock { $0 += (raw - $0) * 0.18 }   // light smoothing
         }
         #endif
     }
@@ -160,7 +164,7 @@ final class LiquidMotion {
     /// posture (phone reclined toward the face) keeps the full slosh and the response fades smoothly to
     /// level as the device approaches flat — no hard snap at a threshold. (The explicit follow-tilt on/off
     /// toggle stays on the roadmap; this is the always-on physical fix for near-flat use.)
-    static func uprightAttenuation(_ uprightness: Double) -> Double {
+    nonisolated static func uprightAttenuation(_ uprightness: Double) -> Double {
         let t = max(0, min(1, (uprightness - 0.25) / 0.40))
         return t * t * (3 - 2 * t)
     }
@@ -179,7 +183,7 @@ final class LiquidMotion {
         #if os(iOS) && !targetEnvironment(macCatalyst)
         manager.stopDeviceMotionUpdates()
         #endif
-        tilt = 0
+        tiltStorage.withLock { $0 = 0 }
     }
 
     /// Re-evaluate after a Low Power Mode / Reduce Motion / in-app-toggle change.

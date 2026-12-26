@@ -67,7 +67,7 @@ import Foundation
 ///
 /// Everything fails closed: a frame whose CRCs don't verify, whose type isn't COMMAND_RESPONSE, or whose
 /// record is too short is REJECTED rather than guessed at.
-public enum DeviceConfigReadProbe {
+public enum DeviceConfigReadProbe: Sendable {
 
     // MARK: - Wire constants
 

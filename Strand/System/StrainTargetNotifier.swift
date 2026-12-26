@@ -75,7 +75,7 @@ enum StrainTargetNotifier {
             content.title = copy.title
             content.body = copy.body
             content.sound = .default
-            center.add(UNNotificationRequest(identifier: "strain-target", content: content, trigger: nil))
+            UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "strain-target", content: content, trigger: nil))
             UserDefaults.standard.set(day, forKey: lastDayKey)
         }
     }

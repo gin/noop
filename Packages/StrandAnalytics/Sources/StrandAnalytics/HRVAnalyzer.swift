@@ -23,7 +23,7 @@ import WhoopProtocol
 // beat-to-beat jumps before computing HRV — at the cost of not modelling the
 // missed/extra-beat insertion that Kubios does.
 
-public enum HRVAnalyzer {
+public enum HRVAnalyzer: Sendable {
 
     /// Minimum plausible RR interval (ms) — 300 ms ≈ 200 bpm.
     public static let rrMinMs: Double = 300

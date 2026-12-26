@@ -14,7 +14,7 @@ import Foundation
 /// implausible for any human (e.g. an HRV of 300 ms), which no personal spread should excuse.
 ///
 /// APPROXIMATE — informational, not a diagnosis.
-public enum VitalBands {
+public enum VitalBands: Sendable {
 
     public enum Band: String, Equatable, Sendable { case inRange, outOfRange, noData }
 

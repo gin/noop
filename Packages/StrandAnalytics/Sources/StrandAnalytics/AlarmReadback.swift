@@ -26,12 +26,12 @@ import Foundation
 /// simply were not consulted; comparing them is the whole guard.
 ///
 /// Twin of Kotlin `AlarmReadback`.
-public enum AlarmReadback {
+public enum AlarmReadback: Sendable {
 
     /// Seconds of slack allowed between what we armed and what the strap reports back.
     public static let toleranceS = 120
 
-    public enum Verdict: Equatable {
+    public enum Verdict: Equatable, Sendable {
         /// Same strap, and the readback agrees within `toleranceS`.
         case matches
         /// Same strap, and it does not. This is the only value that means the strap refused.

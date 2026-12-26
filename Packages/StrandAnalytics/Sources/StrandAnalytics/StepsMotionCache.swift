@@ -30,7 +30,7 @@ import Foundation
 /// neither — it describes gravity rows AS THEY WERE ON ONE DEVICE. Shipping it to another device would be
 /// the one way to serve a fold whose key no longer witnesses anything, which is the failure every other
 /// guard here exists to prevent. A restored device simply re-folds once.
-public enum StepsMotionCache {
+public enum StepsMotionCache: Sendable {
     /// The per-day reuse key. Reuse a cached motion volume iff this string is unchanged.
     ///
     /// - `owner`: the resolved owning device the fold was measured against. A day whose owner flips between

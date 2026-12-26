@@ -10,7 +10,7 @@ import Foundation
 /// as "the device these bytes came from". Those were the same thing only while every registered device was
 /// a WHOOP. Once a ring could be active, a WHOOP connection filed its samples — including `stepSample` and
 /// `gravitySample`, which only a strap can produce — under the ring's id.
-public enum SourceIdentity {
+public enum SourceIdentity: Sendable {
 
     /// The device id this connection's samples should be stored under, or nil to leave the current id alone.
     ///

@@ -13,7 +13,7 @@ import Foundation
 ///      acceptance.
 ///   3. `clampedEditWindow`: the repository belt-and-braces; no code path may persist a future or
 ///      inverted window even if a client UI misbehaves.
-public enum SleepEditGuard {
+public enum SleepEditGuard: Sendable {
 
     /// The longest night span (seconds) the at/after-wake auto-correct will manufacture. A genuine
     /// evening-bed correction (bed 23:00, wake 05:00 next day) yields a ~6h span; a user moving a

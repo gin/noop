@@ -164,7 +164,7 @@ public struct Whoop5OpticalFrame: Equatable, Codable, Sendable {
     }
 }
 
-public enum Whoop5RawOptical {
+public enum Whoop5RawOptical: Sendable {
     public static let bufferLength = 2140
     public static let blockCount = 5
     public static let blockStart = 26

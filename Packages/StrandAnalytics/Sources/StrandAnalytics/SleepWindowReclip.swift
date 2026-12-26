@@ -21,7 +21,7 @@ import Foundation
 ///
 /// Returns the re-encoded JSON in the SAME shape it received, or nil when there's nothing usable to
 /// reclip (the caller then keeps the existing JSON).
-public enum SleepWindowReclip {
+public enum SleepWindowReclip: Sendable {
 
     public static func reclip(stagesJSON: String?, sessionStart: Int, oldEnd: Int,
                               newStart: Int, newEnd: Int) -> String? {

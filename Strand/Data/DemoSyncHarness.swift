@@ -19,6 +19,7 @@ import Foundation
 // exactly as before, so the shipped control is untouched. Everything here is SYNTHETIC — this is not a
 // real battery reading and no strap is contacted.
 
+@MainActor
 enum DemoSyncHarness {
 
     /// True only when `--demo-sync` was passed (→ otherwise zero behaviour change).

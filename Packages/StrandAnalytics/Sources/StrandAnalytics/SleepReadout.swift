@@ -8,7 +8,7 @@ import WhoopProtocol
 // (the gate-trace lines E2/E3 emit), so the panel reflects exactly which gate fired tonight.
 // No state, no side effects, no em-dashes.
 
-public enum SleepReadout {
+public enum SleepReadout: Sendable {
 
     /// HR samples per minute over the stream's own span. 0 when fewer than 2 samples.
     public static func hrDensityPerMinute(hr: [HRSample]) -> Double {
@@ -48,7 +48,7 @@ public enum SleepReadout {
 /// Pure values for the Recovery (Charge) and HRV live-readout panels (Group G). Each parses the tagged
 /// log tail the Recovery / HRV test-mode emitters write, so the panel reflects exactly the last Charge
 /// breakdown or HRV computation. No state, no side effects, no em-dashes.
-public enum TestReadout {
+public enum TestReadout: Sendable {
 
     /// The Charge outcome for the MOST RECENT day from the `.recovery`-tagged tail, or nil. The emitter
     /// writes "[recovery] charge day=<yyyy-MM-dd> ... score=<n> band=<b> ..." (or a "nilScore reason=..."
@@ -105,7 +105,7 @@ public enum TestReadout {
 /// test-mode emitters write, so the panel reflects exactly the last step estimate and calibration state
 /// without the engine having to expose new published properties. No state, no side effects, no em-dashes.
 /// The Kotlin twin is the StepsReadout object in StepsEstimateEngineTrace.kt.
-public enum StepsReadout {
+public enum StepsReadout: Sendable {
 
     /// Today's steps for the `stepsToday` id: the most recent scaled-steps figure in the tagged tail. The
     /// 5/MG raw emitter writes "[steps] stepsRaw total ... scaledSteps=<n> ...", and the WHOOP-4 path's

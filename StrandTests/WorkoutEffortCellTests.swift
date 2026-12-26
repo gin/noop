@@ -5,6 +5,7 @@ import XCTest
 /// and the SAME `UnitFormatter.effortDisplay` every other Effort read-out routes through, so the row,
 /// the Effort ring and the detail card never disagree. These pin: a captured strain renders on the
 /// selected scale to one decimal, and a session with no strain shows the honest "-" rather than a 0.
+@MainActor
 final class WorkoutEffortCellTests: XCTestCase {
 
     func testEffortLabelOnHundredScale() {

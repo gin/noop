@@ -6,7 +6,7 @@ import Foundation
 // for a "compare my straps" card in the Devices window. It NEVER mixes the two into one score (scores stay
 // single-owner-per-day, invariant I2); it only describes how they line up, with both values kept visible.
 // Pure + deterministic, no clock, no I/O. Value-for-value Kotlin twin (`StrapComparison.kt`).
-public enum StrapComparison {
+public enum StrapComparison: Sendable {
 
     /// One metric's two-strap comparison. `a`/`b` are the two straps' values for that metric (nil = that
     /// strap has no value); `agreement` is `.single` when only one strap reported it.

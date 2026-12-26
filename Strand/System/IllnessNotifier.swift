@@ -34,7 +34,7 @@ enum IllnessNotifier {
             content.subtitle = String(localized: "On-device estimate (approximate), not a diagnosis.")
             content.body = message
             content.sound = .default
-            center.add(UNNotificationRequest(identifier: "illness-watch",
+            UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "illness-watch",
                                              content: content, trigger: nil))
         }
     }

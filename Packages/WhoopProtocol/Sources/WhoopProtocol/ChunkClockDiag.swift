@@ -20,7 +20,7 @@ import Foundation
 ///
 /// Log-only and allocation-light — it walks the chunk's timestamps once. Nothing here feeds a stored
 /// value or a gate. Twin of the Kotlin `ChunkClockDiag`.
-public enum ChunkClockDiag {
+public enum ChunkClockDiag: Sendable {
 
     /// Build the per-chunk line, or `nil` when the chunk decoded no R-R at all (a motion/temp-only or
     /// console-only chunk has no clock story to tell and would only add noise to a strap log).

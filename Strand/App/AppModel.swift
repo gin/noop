@@ -962,7 +962,7 @@ final class AppModel: ObservableObject {
     /// as a `WorkoutRow`. A session with no HR window AND no real GPS route is discarded quietly (parity
     /// with Android) , but a GPS-only walk with HR not streaming still saves. Double-buzz confirms.
     /// Shortest live session worth keeping. Below this a start/stop is an accident, not training (#2278).
-    static let minimumWorkoutSeconds: TimeInterval = 60
+    nonisolated static let minimumWorkoutSeconds: TimeInterval = 60
 
     /// Whether a finished live session is too short to save.
     ///
@@ -1518,14 +1518,13 @@ final class AppModel: ObservableObject {
     /// identifier per category means a new alert replaces the old one rather than stacking.
     private static func postWristAlert(identifier: String, title: String, body: String) {
         guard UserDefaults.standard.bool(forKey: wristAlertsMasterKey) else { return }
-        let center = UNUserNotificationCenter.current()
-        center.getNotificationSettings { settings in
+        UNUserNotificationCenter.current().getNotificationSettings { settings in
             guard settings.authorizationStatus == .authorized else { return }
             let content = UNMutableNotificationContent()
             content.title = title
             content.body = body
             content.sound = .default
-            center.add(UNNotificationRequest(identifier: identifier, content: content, trigger: nil))
+            UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: identifier, content: content, trigger: nil))
         }
     }
     #endif
@@ -1558,7 +1557,7 @@ final class AppModel: ObservableObject {
     /// trigger); a non-empty set fans out to one weekday-pinned trigger per selected day. No-op on macOS.
     /// `log` (optional): strap-log sink for the not-authorized bail (#401 close-out) — a silent no-op left a
     /// user whose backup never fired with nothing in the log. The caller wraps the sink in a main-actor hop
-    /// (the auth check completes off-main). Diagnostic only.
+    /// (it is called after the async auth check). Diagnostic only.
     ///
     /// #1864: `overrides` carries the per-weekday wake-time overrides (#554 / `WindDownNudge.perDayWakeOverrides`).
     /// A weekday with an override fires at ITS OWN time, not the shared `minutes` — so a user who sets
@@ -1630,18 +1629,17 @@ final class AppModel: ObservableObject {
             }
         }
 
-        center.getNotificationSettings { settings in
-            switch settings.authorizationStatus {
+        Task { @MainActor in
+            switch await center.notificationSettings().authorizationStatus {
             case .authorized:
                 addRequests()
             case .notDetermined:
                 // The user just enabled the alarm but was never asked for notification permission (nothing
                 // else prompted — wrist alerts, which used to, may be off). Ask now, then schedule on grant
                 // so the FIRST night is covered rather than only after some later re-arm.
-                center.requestAuthorization(options: [.alert, .sound]) { granted, _ in
-                    if granted { addRequests() }
-                    else { log?("Smart alarm: backup notification NOT scheduled (notification permission denied)") }
-                }
+                let granted = (try? await center.requestAuthorization(options: [.alert, .sound])) ?? false
+                if granted { addRequests() }
+                else { log?("Smart alarm: backup notification NOT scheduled (notification permission denied)") }
             default:
                 log?("Smart alarm: backup notification NOT scheduled (notifications not authorized)")
             }
@@ -1711,8 +1709,8 @@ final class AppModel: ObservableObject {
         }
         ble.armStrapAlarm(at: next)
         // Replace (remove + re-add by stable identifier) on every re-arm so the backup never stacks.
-        // The log sink hops to the main actor because the auth check completes off-main and LiveState is
-        // @MainActor - the same Task hop the importTraceSink uses.
+        // The log sink hops to the main actor because LiveState is @MainActor - the same Task hop the
+        // importTraceSink uses.
         Self.scheduleSmartAlarmBackupNotification(minutes: behavior.smartAlarmMinutes,
                                                   weekdays: behavior.smartAlarmWeekdays,
                                                   overrides: overrides,
@@ -1873,7 +1871,7 @@ final class AppModel: ObservableObject {
         let mark = SleepMark(type: .bedtime, at: date)
         Task { [weak self] in
             guard let self, let store = await self.repo.storeHandle() else { return }
-            try? await store.upsertMetricSeries([mark.metricPoint], deviceId: self.repo.deviceId)
+            _ = try? await store.upsertMetricSeries([mark.metricPoint], deviceId: self.repo.deviceId)
         }
     }
 

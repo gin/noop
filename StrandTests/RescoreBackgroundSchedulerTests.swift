@@ -17,8 +17,7 @@ final class RescoreBackgroundSchedulerTests: XCTestCase {
     private var savedAfterCompleted: Any?
     private var savedAttemptAt: Any?
 
-    override func setUp() {
-        super.setUp()
+    override func setUp() async throws {
         // These live in UserDefaults.standard, shared with every other test in the target. Save and
         // restore rather than assume this suite owns them.
         savedOwed = UserDefaults.standard.object(forKey: RescoreBackgroundScheduler.owedKey)
@@ -34,13 +33,12 @@ final class RescoreBackgroundSchedulerTests: XCTestCase {
         UserDefaults.standard.removeObject(forKey: RescoreBackgroundScheduler.owedAfterCompletedPassKey)
     }
 
-    override func tearDown() {
+    override func tearDown() async throws {
         restore(savedOwed, RescoreBackgroundScheduler.owedKey)
         restore(savedSeconds, RescoreBackgroundScheduler.lastPassSecondsKey)
         restore(savedToken, RescoreBackgroundScheduler.owedTokenKey)
         restore(savedAfterCompleted, RescoreBackgroundScheduler.owedAfterCompletedPassKey)
         restore(savedAttemptAt, RescoreBackgroundScheduler.lastAttemptStartedAtKey)
-        super.tearDown()
     }
 
     private func restore(_ value: Any?, _ key: String) {

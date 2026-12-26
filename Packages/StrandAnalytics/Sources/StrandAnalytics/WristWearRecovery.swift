@@ -6,7 +6,7 @@ import WhoopProtocol
 /// no gap over five seconds rejects isolated pulses and sparse streams. The returned boundary is
 /// the first observed sample of that confirmed run, never the OFF timestamp or a fabricated event.
 /// This is event reconciliation, not a sleep classifier; all sleep and HR-gap gates still run.
-public enum WristWearRecovery {
+public enum WristWearRecovery: Sendable {
     public static let confirmationSeconds = 5 * 60
     public static let maximumGapSeconds = 5
 

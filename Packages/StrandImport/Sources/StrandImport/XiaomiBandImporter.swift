@@ -16,7 +16,7 @@ import ZIPFoundation
 /// The table/field mapping and sleep-stage reconstruction are **re-derived** from the
 /// public `artyomxx/xiaomi-band-ios-export` tool and verified against a real Mi Band 10
 /// export — not copied from any GPL source.
-public struct XiaomiBandImporter {
+public struct XiaomiBandImporter: Sendable {
 
     public init() {}
 

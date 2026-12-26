@@ -91,13 +91,13 @@ public struct NutritionImportResult: Sendable, Equatable {
     }
 }
 
-public enum NutritionCsvImporter {
+public enum NutritionCsvImporter: Sendable {
 
     /// Provenance/source id the app uses as the metric-series `deviceId`.
     public static let sourceId = "nutrition-csv"
 
     /// Metric-series keys this importer emits.
-    public enum Keys {
+    public enum Keys: Sendable {
         public static let caloriesIn = "calories_in"
         public static let proteinG = "protein_g"
         public static let carbsG = "carbs_g"

@@ -76,7 +76,7 @@ struct StrandApp: App {
                 // a safe no-op on rapid re-focusing. Mirrors the iOS scenePhase == .active handler.
                 // Single-param form (not the two-param `{ _, phase in }`) — that overload needs macOS 14,
                 // this target is macOS 13.
-                .onChange(of: scenePhase) { phase in
+                .onChangeCompat(of: scenePhase) { phase in
                     if phase == .active { model.ble.requestSync(.foreground) }
                 }
         }

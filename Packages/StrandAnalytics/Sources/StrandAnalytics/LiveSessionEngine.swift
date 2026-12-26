@@ -18,7 +18,7 @@ import Foundation
 //      and hysteresis are core, not polish.
 //   2. Never fabricate. Impossible samples are rejected before they can trigger a cue, and a stale stream
 //      pauses coaching rather than guessing.
-public struct LiveSessionEngine {
+public struct LiveSessionEngine: Sendable {
 
     // MARK: - Tuning constants (pinned by test; mirror the Kotlin twin exactly)
 

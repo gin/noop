@@ -9,7 +9,7 @@ import Foundation
 /// two captured 5/MG frames — one strap with a pack attached, then physically removed — so this is an
 /// UNVALIDATED CANDIDATE pending broader hardware confirmation. Pure + deterministic, unit-tested against
 /// those frames without a strap; the Kotlin `BatteryPackInfo` is its byte-identical twin.
-public enum BatteryPackInfo {
+public enum BatteryPackInfo: Sendable {
 
     public struct Info: Equatable, Sendable {
         /// Whether a pack is attached. From `decode` (5/MG, cmd 151) this is a REAL flag: a removed pack

@@ -26,7 +26,7 @@ import Foundation
 // claim was made in a comment with nothing implementing it; the value byte that spells "off" is still
 // inferred rather than observed, which is why the disable path tests it on one key before touching the
 // rest. Read `featureFlagOffValue` before relying on any of this.
-public enum Whoop5Config {
+public enum Whoop5Config: Sendable {
 
     /// SET_CONFIG / SET_FF_VALUE command opcode.
     public static let setConfigCmd: UInt8 = 0x78

@@ -23,7 +23,7 @@ public enum OuraWearState: String, Sendable, Codable, CaseIterable {
     case unknown     // no evidence yet this session
 }
 
-public enum OuraWear {
+public enum OuraWear: Sendable {
 
     // MARK: - STATE-string semantics (clean-room: the ring's own words)
 

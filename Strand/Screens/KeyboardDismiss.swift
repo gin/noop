@@ -96,7 +96,8 @@ private struct TapOutsideFields: UIViewRepresentable {
         /// (`UIGestureRecognizer` holds its target weakly, so nothing fires) but it accumulates one per
         /// appearance, and with the Probe gone its delegate is nil too, so the "ignore text inputs"
         /// filter that makes it safe is no longer being applied.
-        deinit { detach() }
+        // UIKit always deallocates views on the main thread.
+        deinit { MainActor.assumeIsolated { detach() } }
 
         @objc private func tapped() { onTap() }
 

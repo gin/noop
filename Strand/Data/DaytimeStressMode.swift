@@ -34,7 +34,7 @@ final class StressLensCache {
     /// The lens for `candidate`, folding through `fold` only if neither a stored answer nor an in-flight one
     /// already matches.
     func resolve(_ candidate: String,
-                 fold: @escaping () async -> DaytimeStress.ScoringMode) async -> DaytimeStress.ScoringMode {
+                 fold: @escaping @MainActor () async -> DaytimeStress.ScoringMode) async -> DaytimeStress.ScoringMode {
         if let mode, key == candidate { return mode }
         if let inFlight, inFlight.key == candidate { return await inFlight.task.value }
         let task = Task { @MainActor in await fold() }

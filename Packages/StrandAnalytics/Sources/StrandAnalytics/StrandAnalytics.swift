@@ -12,6 +12,6 @@ import Foundation
 ///   - `SleepStager`    — sleep/wake detection + APPROXIMATE 4-class staging.
 ///   - `WorkoutDetector`— elevated-HR workout detection + calories.
 ///   - `AnalyticsEngine`— orchestrator → `DailyMetric` + sleep-session results.
-public enum StrandAnalytics {
+public enum StrandAnalytics: Sendable {
     public static let version = "0.1.0"
 }

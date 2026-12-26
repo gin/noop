@@ -10,7 +10,7 @@ import Foundation
 /// Pure + fixture-tested. Called ONLY from the banked/history path (`OuraLiveSource.ingestHistory`); the
 /// live-HR push already emits its own `.hr`, so live HR is never double-counted here. Twin of the Kotlin
 /// `OuraIbiHr`.
-public enum OuraIbiHr {
+public enum OuraIbiHr: Sendable {
 
     /// One median HR per IBI-RECORD. Every IBI decoded from a single record carries that record's ring-time,
     /// so grouping by `ringTimestamp` == grouping by record; `HR = round(60000 / median(IBI))` over the

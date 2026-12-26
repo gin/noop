@@ -33,7 +33,7 @@ public struct OuraSecureFrame: Equatable, Sendable {
     public init(subop: UInt8, subBody: [UInt8]) { self.subop = subop; self.subBody = subBody }
 }
 
-public enum OuraFraming {
+public enum OuraFraming: Sendable {
     /// The secure-session / extended opcode. Per OURA_PROTOCOL.md s2.2 / s4.1.
     public static let secureSessionOp: UInt8 = 0x2F
 

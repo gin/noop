@@ -11,7 +11,7 @@ import Foundation
 /// Preference order: wake onset, then cycle end (the next cycle's onset, which lands on the same
 /// wake day), then the start as a last resort for a sleepless cycle. This matches the live engine /
 /// `mergeSleep` convention, which already keys nights by the local wake day.
-public enum WhoopDayKeying {
+public enum WhoopDayKeying: Sendable {
     /// The `yyyy-MM-dd` wake-day key for a cycle, in the cycle's own UTC offset. `nil` when no usable
     /// timestamp is present.
     public static func wakeDayKey(wake: Date?, end: Date?, start: Date?, tzOffsetMin: Int) -> String? {

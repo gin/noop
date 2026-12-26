@@ -7,6 +7,7 @@ import XCTest
 /// ordinary night (the first stage code lands a few seconds after onset), but for a holed/partial
 /// timeline — the surviving stages start hours into the night — it mislabeled the LAST part of a night
 /// as its FIRST, which is exactly what a real corrupted `sleepSession` row rendered as.
+@MainActor
 final class HypnogramTimeLabelTests: XCTestCase {
 
     /// A holed timeline: the only two surviving stage segments start 8h10m11s (29,411s) into the night,

@@ -126,7 +126,8 @@ private let utcRangeFormatter: DateFormatter = {
     return f
 }()
 
-func registerPostHooks() {
+func registerPostHooks() -> [String: PostHook] {
+    var postHooks: [String: PostHook] = [:]
     postHooks["realtime_data"] = { fb, frame, length, _ in
         let limit = payloadLimit(frame, trailerStart: length)
         // D7: the R-R count is a named inner field, so it comes from payload bytes only. On a frame
@@ -476,4 +477,6 @@ func registerPostHooks() {
         // arbitrary bytes per frame as a String on the parse path. A log line is never this long.
         fb.parsed["log"] = .string(String(txt.prefix(2048)))
     }
+
+    return postHooks
 }

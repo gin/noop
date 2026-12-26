@@ -381,7 +381,7 @@ extension AutoWorkoutDetector {
 /// these own the line SHAPE so both platforms read identically and a fixture pins them. WorkoutsReadout
 /// parses the `.workouts`-tagged log tail back into the `lastSessionSummary` id the panel binds. No state,
 /// no side effects, no PII (counts / seconds / sport keys only). No em-dashes. The Kotlin twin is WorkoutsTrace.
-public enum WorkoutsTrace {
+public enum WorkoutsTrace: Sendable {
 
     /// A session-lifecycle line. `event` is "start" / "end" / "discarded"; the counts are the captured HR
     /// window size and (for an end) the duration + whether a GPS route landed, so the lifecycle of a missing
@@ -440,7 +440,7 @@ public enum WorkoutsTrace {
 /// Pure values for the Workouts & GPS live-readout panel. Parses the `.workouts`-tagged log tail the
 /// emitters write, so the panel reflects exactly the last session without the app layer exposing new
 /// published properties. No state, no side effects, no em-dashes. The Kotlin twin is the WorkoutsReadout object.
-public enum WorkoutsReadout {
+public enum WorkoutsReadout: Sendable {
 
     /// The last session summary for the `lastSessionSummary` id: the most recent session-lifecycle line's
     /// fragment (event + sport + counts), or nil when none is present. So the panel reads the same outcome

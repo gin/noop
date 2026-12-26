@@ -35,7 +35,7 @@ import WhoopProtocol
 // NON-CLINICAL: every label is descriptive and benign. There are no disease names,
 // no diagnostic claims, and no call-to-action anywhere in this file.
 
-public enum RhythmScreener {
+public enum RhythmScreener: Sendable {
 
     // MARK: - Thresholds (named, tunable in one place; tuned only on synthetic fixtures)
 

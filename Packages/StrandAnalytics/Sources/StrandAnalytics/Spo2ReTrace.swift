@@ -17,7 +17,7 @@ import Foundation
 //
 // Pure formatter: no I/O, no state, no em-dashes, no PII (a record is sensor payload; the serial never
 // rides in it). The Kotlin twin is Spo2ReTrace.kt; the emitted line is byte-identical on both platforms.
-public enum Spo2ReTrace {
+public enum Spo2ReTrace: Sendable {
 
     /// Max records dumped per offload session, across all layout versions. A handful is enough for an
     /// offline correlation pass and keeps the strap log bounded; the Backfiller counter spans chunks and

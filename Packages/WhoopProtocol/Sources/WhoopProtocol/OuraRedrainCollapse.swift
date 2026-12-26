@@ -22,7 +22,7 @@ import Foundation
 /// nothing if the ring never re-serves, and it repairs nights that were already double-stored, which a
 /// write-side key can never do. It does not reclaim the disk those rows occupy. The structural fix is
 /// still to dedup on a clock the ring owns; this makes the nights readable in the meantime.
-public enum OuraRedrainCollapse {
+public enum OuraRedrainCollapse: Sendable {
 
     /// Beats within `withinSeconds` that repeat an earlier run of at least `minimumRun` beats, dropped.
     ///

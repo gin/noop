@@ -23,7 +23,7 @@ import WhoopProtocol
 ///
 /// Byte-identical to the Kotlin `V18AuxCodec` (`android/.../data/V18AuxCodec.kt`). Both sides derive the
 /// slot order and widths from `V18AuxSlot`, so neither can drift without the other failing its own test.
-public enum V18AuxCodec {
+public enum V18AuxCodec: Sendable {
     /// Bumped only for an INCOMPATIBLE layout change. A reader that meets a version it does not know
     /// returns an empty sample rather than mis-parsing bytes as a slot they are not.
     ///

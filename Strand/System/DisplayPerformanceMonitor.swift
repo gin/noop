@@ -6,6 +6,7 @@ import UIKit
 #if os(macOS)
 import AppKit
 import CoreVideo
+import QuartzCore
 #endif
 
 // DisplayPerformanceMonitor.swift - the app-layer frame-time / hitch / memory monitor for the Display &
@@ -64,7 +65,9 @@ final class DisplayPerformanceMonitor {
     private var displayLink: CADisplayLink?
     #endif
     #if os(macOS)
-    private var cvLink: CVDisplayLink?
+    /// Teardown for whichever display link `start()` created: a screen-bound `CADisplayLink` on macOS 14+,
+    /// `CVDisplayLink` on macOS 13, which has nothing newer.
+    private var stopMacLink: (() -> Void)?
     #endif
 
     /// True only while a display link is live. The test asserts this is false when the mode is off.
@@ -91,18 +94,13 @@ final class DisplayPerformanceMonitor {
         displayLink = link
         #endif
         #if os(macOS)
-        var link: CVDisplayLink?
-        CVDisplayLinkCreateWithActiveCGDisplays(&link)
-        if let link {
-            // The CVDisplayLink callback fires on a private CV thread; hop to the main actor to fold the
-            // sample in, so all monitor state stays main-isolated like the iOS path.
-            CVDisplayLinkSetOutputHandler(link) { [weak self] _, inNow, _, _, _ in
-                let nowSeconds = Double(inNow.pointee.hostTime) / Double(machTimebaseHz())
-                Task { @MainActor in self?.foldFrame(timestamp: nowSeconds) }
-                return kCVReturnSuccess
+        if #available(macOS 14.0, *) {
+            if let link = NSScreen.main?.displayLink(target: self, selector: #selector(onFrame(_:))) {
+                link.add(to: .main, forMode: .common)
+                stopMacLink = { link.invalidate() }
             }
-            CVDisplayLinkStart(link)
-            cvLink = link
+        } else {
+            startCVDisplayLink()
         }
         #endif
     }
@@ -119,10 +117,8 @@ final class DisplayPerformanceMonitor {
         displayLink = nil
         #endif
         #if os(macOS)
-        if let link = cvLink {
-            CVDisplayLinkStop(link)
-        }
-        cvLink = nil
+        stopMacLink?()
+        stopMacLink = nil
         #endif
 
         // Flush whatever the last partial window holds, then the high-water mark.
@@ -132,9 +128,27 @@ final class DisplayPerformanceMonitor {
 
     // MARK: - Frame sampling
 
-    #if os(iOS)
+    @available(macOS 14.0, *)
     @objc private func onFrame(_ link: CADisplayLink) {
         foldFrame(timestamp: link.timestamp)
+    }
+
+    #if os(macOS)
+    /// The macOS 13 path, isolated so its deprecated calls are acknowledged in one place.
+    @available(macOS, introduced: 13.0, deprecated: 14.0)
+    private func startCVDisplayLink() {
+        var link: CVDisplayLink?
+        CVDisplayLinkCreateWithActiveCGDisplays(&link)
+        guard let link else { return }
+        // The callback fires on a private CV thread, so it must not inherit main-actor isolation; hop to
+        // the main actor to fold the sample in, keeping all monitor state main-isolated.
+        CVDisplayLinkSetOutputHandler(link) { @Sendable [weak self] _, inNow, _, _, _ in
+            let nowSeconds = Double(inNow.pointee.hostTime) / Double(machTimebaseHz())
+            Task { @MainActor in self?.foldFrame(timestamp: nowSeconds) }
+            return kCVReturnSuccess
+        }
+        CVDisplayLinkStart(link)
+        stopMacLink = { CVDisplayLinkStop(link) }
     }
     #endif
 
@@ -251,8 +265,8 @@ final class DisplayPerformanceMonitor {
         let traits = window?.traitCollection ?? UITraitCollection.current
         let insets = window?.safeAreaInsets ?? .zero
         let bounds = window?.bounds.size ?? scene?.screen.bounds.size ?? .zero
-        let scale = scene?.screen.scale ?? UIScreen.main.scale
-        let portrait = (scene?.interfaceOrientation.isPortrait) ?? (bounds.height >= bounds.width)
+        let scale = scene?.screen.scale ?? traits.displayScale
+        let portrait = (scene?.effectiveGeometry.interfaceOrientation.isPortrait) ?? (bounds.height >= bounds.width)
         return DisplayMetrics(
             horizontalSizeClass: sizeClassName(traits.horizontalSizeClass),
             verticalSizeClass: sizeClassName(traits.verticalSizeClass),

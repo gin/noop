@@ -7,7 +7,7 @@ import Foundation
 // and the API share field names (bedtime_start, total_sleep_duration, …) — and adds the hypnogram +
 // time-series the file export never carried. Crafted-input safe via WearableJSON.
 
-public enum OuraApiParser {
+public enum OuraApiParser: Sendable {
 
     /// Parse `sleep` documents (detailed periods; multiple per day are possible). Returns one
     /// `OuraSleepPeriod` per usable period plus a per-day sleep rollup folded onto `WearableDailyRow`.

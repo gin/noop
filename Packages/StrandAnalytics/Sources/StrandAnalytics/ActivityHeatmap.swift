@@ -6,7 +6,7 @@ import Foundation
 /// days in it are empty. Byte-for-byte twin of the Kotlin `ActivityHeatmap` — the calendar arithmetic is
 /// pure integer `days_from_civil`/`civil_from_days` on the `"yyyy-MM-dd"` day keys the app stores, so the
 /// two platforms bucket identically.
-public enum ActivityHeatmap {
+public enum ActivityHeatmap: Sendable {
 
     public static let defaultWeeks = 13
 

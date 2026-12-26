@@ -23,7 +23,7 @@ import Foundation
 // health values), and the export re-scrubs every line again. No clock, no I/O, no raw PII. A fixture
 // pins the exact lines. No em-dashes. The Kotlin twin is ImportTrace (ImportTrace.kt), byte-aligned.
 
-public enum ImportTrace {
+public enum ImportTrace: Sendable {
 
     /// Bump when a line shape changes so a shared report's parser version is unambiguous. Stamped into
     /// the parserVersion line alongside the per-importer source label, so a maintainer reading a bundle
@@ -204,7 +204,7 @@ public enum ImportTrace {
 /// the import emitters write, so the panel reflects exactly the last import run without the app layer
 /// exposing new published properties (mirrors the Connection / Workouts / Steps readouts). No state, no
 /// side effects, no em-dashes. The Kotlin twin is the ImportReadout object in ImportTrace.kt.
-public enum ImportReadout {
+public enum ImportReadout: Sendable {
 
     /// The last import summary for the `lastImportSummary` id: the most recent parser-identity fragment
     /// in the tagged tail ("parser=<kind> v=<n> traceV=<n>"), enriched with the latest per-stage and

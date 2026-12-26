@@ -16,7 +16,7 @@ import Foundation
 // Per-factor hazard ratios are taken from large cohorts / meta-analyses (UK Biobank, FRIEND, pooled
 // step- and activity-mortality meta-analyses, sleep-regularity and HRV cohorts). They are deliberately
 // CONSERVATIVE and the model is clamped, because this is a wellness estimate, not a diagnosis.
-public enum VitalityEngine {
+public enum VitalityEngine: Sendable {
 
     // Gompertz: mortality-rate doubling time ≈ 8 years → ln(hazard) per year of age = ln(2)/8.
     static let lnHazardPerYear = 0.6931471805599453 / 8.0   // ≈ 0.0866

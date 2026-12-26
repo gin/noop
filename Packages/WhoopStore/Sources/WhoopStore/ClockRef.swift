@@ -11,7 +11,7 @@ import Foundation
 /// so the zlib-backed outbox compiles only on Apple platforms. That guard took this type with it, so on
 /// a platform without Compression the entire clock-correlation vocabulary vanished from the module's
 /// public API — a file-level guard reaching well past the surface it was meant to gate.
-public struct ClockRef: Equatable, Codable {
+public struct ClockRef: Equatable, Codable, Sendable {
     public let device: Int
     public let wall: Int
     public init(device: Int, wall: Int) { self.device = device; self.wall = wall }

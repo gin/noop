@@ -307,6 +307,7 @@ struct WatchWorkoutView: View {
 // to HealthKit. Every published value comes from the builder's own statistics (HR / active energy) or the
 // session's accumulated duration, so the numbers the wrist shows are the ones HealthKit will save. Nothing
 // is invented: a metric stays nil until its first real sample lands and the UI renders a dash for nil.
+@MainActor
 final class WatchWorkoutSession: NSObject, ObservableObject {
 
     /// Where we are in the lifecycle. The view switches its whole layout on this.
@@ -505,7 +506,7 @@ final class WatchWorkoutSession: NSObject, ObservableObject {
 
 #if canImport(HealthKit) && os(watchOS)
 extension WatchWorkoutSession: HKWorkoutSessionDelegate {
-    func workoutSession(_ workoutSession: HKWorkoutSession,
+    nonisolated func workoutSession(_ workoutSession: HKWorkoutSession,
                         didChangeTo toState: HKWorkoutSessionState,
                         from fromState: HKWorkoutSessionState,
                         date: Date) {
@@ -524,7 +525,7 @@ extension WatchWorkoutSession: HKWorkoutSessionDelegate {
         }
     }
 
-    func workoutSession(_ workoutSession: HKWorkoutSession, didFailWithError error: Error) {
+    nonisolated func workoutSession(_ workoutSession: HKWorkoutSession, didFailWithError error: Error) {
         // The session died on us. Surface idle so the user can retry rather than sitting on a frozen screen.
         DispatchQueue.main.async { [weak self] in
             self?.phase = .idle
@@ -535,14 +536,15 @@ extension WatchWorkoutSession: HKWorkoutSessionDelegate {
 }
 
 extension WatchWorkoutSession: HKLiveWorkoutBuilderDelegate {
-    func workoutBuilderDidCollectEvent(_ workoutBuilder: HKLiveWorkoutBuilder) {
+    nonisolated func workoutBuilderDidCollectEvent(_ workoutBuilder: HKLiveWorkoutBuilder) {
         // Pause / resume events update the accumulated duration the elapsed readout shows.
+        let elapsedNow = workoutBuilder.elapsedTime
         DispatchQueue.main.async { [weak self] in
-            self?.elapsed = workoutBuilder.elapsedTime
+            self?.elapsed = elapsedNow
         }
     }
 
-    func workoutBuilder(_ workoutBuilder: HKLiveWorkoutBuilder,
+    nonisolated func workoutBuilder(_ workoutBuilder: HKLiveWorkoutBuilder,
                         didCollectDataOf collectedTypes: Set<HKSampleType>) {
         // A new batch of samples landed. Pull the latest HR, the running average HR, and total active
         // energy straight from the builder's own statistics so the wrist shows exactly what HealthKit holds.

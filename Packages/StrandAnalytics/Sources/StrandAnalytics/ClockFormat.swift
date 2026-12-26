@@ -26,7 +26,7 @@ public enum ClockFormatPreference: String, CaseIterable, Sendable {
     }
 }
 
-public enum ClockFormat {
+public enum ClockFormat: Sendable {
     /// Resolve the preference against what the device reports. `systemUses24Hour` is injected rather than
     /// read here so this stays pure and identically testable on both platforms - Apple derives it from
     /// `Locale.autoupdatingCurrent` (which DOES carry the 24-Hour Time switch), Android from

@@ -201,7 +201,8 @@ final class BackfillerSessionTallyTests: XCTestCase {
 
     /// A store that forwards the real decoded counts so the session tally reflects rows that genuinely
     /// landed (the v25 record frames below each decode to one gravity sample).
-    private final class TallyStore: BackfillStoreWriting {
+    // Each test drives this double sequentially.
+    private final class TallyStore: BackfillStoreWriting, @unchecked Sendable {
         @discardableResult
         func insert(_ streams: Streams, deviceId: String) async throws
             -> (hr: Int, rr: Int, events: Int, battery: Int,

@@ -114,7 +114,7 @@ public enum FrameRejectReason: String, Codable, Equatable, Sendable, CaseIterabl
 /// requires the inner type byte. Real fixtures include 20-byte command responses plus 24- and
 /// 32-byte frames, but no captured 12-byte zero-payload frame; those observations do not prove the
 /// boundary. Keep this assumption explicit until hardware evidence changes it.
-public enum FrameLimits {
+public enum FrameLimits: Sendable {
     public static let whoop4MinimumFrameBytes = 11
     public static let whoop5MinimumFrameBytes = 13
 
@@ -127,7 +127,7 @@ public enum FrameLimits {
     }
 }
 
-public struct FrameCheck: Equatable {
+public struct FrameCheck: Equatable, Sendable {
     /// The FULL verdict: start-of-frame, minimum length, exact length, header checksum and payload
     /// CRC32 together. True only when `reason == .none`.
     public let ok: Bool

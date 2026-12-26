@@ -9,7 +9,7 @@ import Foundation
 ///
 /// Twin of `com.noop.analytics.SkinTempDisplay`. Pure — unit-tested. Localization of full titles
 /// stays in the app layer; this package only supplies kind, unit symbol, and number formatting.
-public enum SkinTempDisplay {
+public enum SkinTempDisplay: Sendable {
 
     public enum Kind: String, Sendable, Equatable {
         /// Absolute wrist temperature (°C scale, typically ~30–35 worn).

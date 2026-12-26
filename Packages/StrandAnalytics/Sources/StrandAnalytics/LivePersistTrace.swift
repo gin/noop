@@ -2,15 +2,15 @@ import Foundation
 
 /// Maps the app's persistence-relevant lifecycle edges onto the reason carried through Collector logs.
 /// The app and tests call this same seam, so lifecycle routing is exercised without UIKit on Linux.
-public enum StandardHRLifecycleFlush {
-    public enum Event {
+public enum StandardHRLifecycleFlush: Sendable {
+    public enum Event: Sendable {
         case background
         case termination
     }
 
-    public static func run(
+    public nonisolated(nonsending) static func run(
         event: Event,
-        flush: (LivePersistTrace.StandardHRFlushReason) async -> Void
+        flush: nonisolated(nonsending) (LivePersistTrace.StandardHRFlushReason) async -> Void
     ) async {
         switch event {
         case .background:
@@ -34,9 +34,9 @@ public enum StandardHRLifecycleFlush {
 /// the load-bearing case. The Kotlin side lives beside its caller in the BLE package; this one lives here
 /// because `Collector` is app-target Swift with no default CI, and the package is where the other
 /// emitted-line builders (`Spo2ReTrace`, `SleepStager+Trace`, `ConnectionReadout`) already sit and get tested.
-public enum LivePersistTrace {
+public enum LivePersistTrace: Sendable {
 
-    public enum StandardHRFlushReason: String {
+    public enum StandardHRFlushReason: String, Sendable {
         case cadence
         case disconnect
         case background

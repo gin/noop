@@ -3,8 +3,8 @@ import Foundation
 /// Decides which single device owns a given day's displayed/scored metrics, so scores are never
 /// computed from a mix of sources (invariant I2). Pure — the caller supplies candidates (each device
 /// that has any data near the day, with a priority) and any locked override from the dayOwnership table.
-public enum DayOwnerResolver {
-    public struct Candidate: Equatable {
+public enum DayOwnerResolver: Sendable {
+    public struct Candidate: Equatable, Sendable {
         public let deviceId: String
         public let priority: Int     // 0 = active strap, 1 = other live straps, 2 = imports (lower wins)
         public let hasData: Bool

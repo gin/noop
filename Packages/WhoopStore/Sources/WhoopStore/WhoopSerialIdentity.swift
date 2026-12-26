@@ -12,7 +12,7 @@ import Foundation
 /// would be worse than not adopting at all, because the migration moves every row onto it.
 ///
 /// Kotlin twin: `WhoopSerialIdentity`.
-public enum WhoopSerialIdentity {
+public enum WhoopSerialIdentity: Sendable {
 
     /// The one place the WHOOP id namespace is spelled. `AddDeviceWizard` mints `whoop-<CB-UUID>` and
     /// `DeviceRegistryStore` classifies on the same prefix; a serial id joins the same namespace so every

@@ -10,7 +10,7 @@ final class IntelligenceRRSourceTests: XCTestCase {
     private let canonical = "my-whoop"
     private let active = "new-five"
 
-    private func withPreferences(_ body: () async throws -> Void) async throws {
+    private func withPreferences(_ body: @MainActor () async throws -> Void) async throws {
         let defaults = UserDefaults.standard
         let keys = [
             "profile.dateOfBirth", "profile.age", "profile.sex", "profile.weightKg",
@@ -81,9 +81,10 @@ final class IntelligenceRRSourceTests: XCTestCase {
             let repo = Repository(deviceId: active)
             repo.setStoreForTesting(store)
             let engine = IntelligenceEngine(repo: repo, profile: ProfileStore(), deviceId: canonical)
+            let computedId = canonical + "-noop"
             func score() async throws -> DailyMetric {
                 await engine.analyzeRecent(maxDays: 2, force: true)
-                let rows = try await store.dailyMetrics(deviceId: canonical + "-noop", from: input.day, to: input.day)
+                let rows = try await store.dailyMetrics(deviceId: computedId, from: input.day, to: input.day)
                 return try XCTUnwrap(rows.first)
             }
 

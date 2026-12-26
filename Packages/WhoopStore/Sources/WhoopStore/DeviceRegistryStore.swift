@@ -246,7 +246,7 @@ public struct DeviceRegistryStore: Sendable {
     }
 
     // MARK: day ownership
-    public struct DayOwner: Equatable { public let deviceId: String; public let locked: Bool }
+    public struct DayOwner: Equatable, Sendable { public let deviceId: String; public let locked: Bool }
 
     public func setDayOwner(day: String, deviceId: String, locked: Bool) throws {
         try dbQueue.write { db in

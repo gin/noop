@@ -8,7 +8,7 @@ import Foundation
 // (e.g. https://www.ultrahuman.com/blog/harness-the-power-of-breath-protocols-for-your-autonomic-nervous-system/)
 // and measured Presence Process guide tempos. Copy is original NOOP wording (non-clinical).
 
-public enum BreathProtocolCatalog {
+public enum BreathProtocolCatalog: Sendable {
 
     public static let presenceIntroTitle = "The Presence Process"
     public static let presenceIntroBody = """

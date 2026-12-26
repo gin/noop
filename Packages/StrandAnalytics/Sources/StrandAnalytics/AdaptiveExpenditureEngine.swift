@@ -58,7 +58,7 @@ public struct AdaptiveExpenditureEstimate: Equatable, Sendable {
 /// label. This answers a question the user asks explicitly, and returns nil rather than guess.
 ///
 /// Kotlin twin: `AdaptiveExpenditureEngine`.
-public enum AdaptiveExpenditureEngine {
+public enum AdaptiveExpenditureEngine: Sendable {
     /// Energy density of body-mass change. The textbook 7,700 kcal/kg (≈3,500 kcal/lb) figure, which
     /// assumes the change is adipose; it over-states early loss, when a real share of it is glycogen and
     /// its bound water. That bias is one reason the output is an interval.

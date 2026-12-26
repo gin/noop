@@ -62,7 +62,7 @@ public struct OuraUserInfoAck: Equatable, Sendable {
 /// those bytes. That is a hypothesis this type exists to TEST, and `writeThenVerify` documents the
 /// procedure. Do not present a write as having "set the profile" until a subsequent `0x5c` read shows
 /// the value moved.
-public enum OuraUserInfoWrite {
+public enum OuraUserInfoWrite: Sendable {
     /// Build a raw `0x20` write: `20 <len> <type> <value…>`, `len` = 1 + the field's value width.
     ///
     /// Throws if `value` is not exactly `field.valueByteCount` bytes - the ring acked those specific

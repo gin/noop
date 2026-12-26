@@ -64,7 +64,8 @@ final class LiveSessionRunner: ObservableObject {
     // MARK: Session wiring (held only while running)
 
     private var engine: LiveSessionEngine?
-    private var timer: Timer?
+    /// `nonisolated(unsafe)` only so `deinit` can invalidate it; every other access is on the main actor.
+    private nonisolated(unsafe) var timer: Timer?
     /// Sample-arrival tick (background survival) — see the comment where it's armed in `start`.
     private var hrSink: AnyCancellable?
     private var model: AppModel?

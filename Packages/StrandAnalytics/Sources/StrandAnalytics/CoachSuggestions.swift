@@ -9,7 +9,7 @@ import WhoopStore
 // Reads only DailyMetric fields that already live on-device; no new egress, no telemetry.
 
 /// Contextual suggestion chips for the Coach composer, derived from today's bands.
-public enum CoachSuggestions {
+public enum CoachSuggestions: Sendable {
 
     /// The stable generic set used when there is no usable data for today. Byte-identical to the
     /// Android `FALLBACK` list.

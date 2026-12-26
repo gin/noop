@@ -110,7 +110,7 @@ public struct PolarPpiSample: Equatable, Sendable {
     }
 }
 
-public enum PolarPmdDecoder {
+public enum PolarPmdDecoder: Sendable {
 
     /// The fixed PMD data-frame header length (type + 8-byte timestamp + frame-type byte).
     public static let headerLength = 10

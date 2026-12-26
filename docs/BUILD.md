@@ -73,8 +73,8 @@ as a binary.
 
 | Tool      | Version used in this repo | Notes |
 |-----------|---------------------------|-------|
-| macOS     | 13 (Ventura) or newer     | Deployment target is macOS 13.0 |
-| Xcode     | 26.x (Swift 6.3 toolchain) | Provides `xcodebuild` and the macOS SDK |
+| macOS     | Whatever Xcode 27 requires | The built app still runs on macOS 13.0 and newer |
+| Xcode     | 27.x (Swift 6 language mode) | Provides `xcodebuild` and the macOS SDK |
 | XcodeGen  | 2.45+                     | Generates `Strand.xcodeproj` from `project.yml` |
 
 Install XcodeGen via Homebrew:
@@ -88,7 +88,7 @@ The packages themselves only need a Swift toolchain — they build and test with
 
 ### Swift package tests on Linux
 
-Install Swift 6 or newer plus a C compiler, `curl`, and `unzip`. GRDB uses SQLite's snapshot API,
+Install Swift 6.2 or newer plus a C compiler, `curl`, and `unzip`. GRDB uses SQLite's snapshot API,
 which distribution builds commonly omit, so build a private snapshot-enabled library:
 
 ```bash

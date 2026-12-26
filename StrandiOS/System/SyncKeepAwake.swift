@@ -21,13 +21,14 @@ final class SyncKeepAwake {
         let key = ScreenIdle.strapSyncKeepAwakeKey
         let enabled = NotificationCenter.default
             .publisher(for: UserDefaults.didChangeNotification)
+            // Posted on whichever thread wrote the value; the closures below are MainActor-isolated.
+            .receive(on: DispatchQueue.main)
             .map { _ in UserDefaults.standard.bool(forKey: key) }
             .prepend(UserDefaults.standard.bool(forKey: key))
         cancellable = live.$backfilling
             .combineLatest(enabled)
             .map { backfilling, on in backfilling && on }
             .removeDuplicates()
-            .receive(on: DispatchQueue.main)
             .sink { hold in
                 MainActor.assumeIsolated { ScreenIdle.hold(.strapSync, hold) }
             }

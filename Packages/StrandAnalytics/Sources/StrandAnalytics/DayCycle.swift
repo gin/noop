@@ -25,7 +25,7 @@ public struct DayCycleWindow: Equatable, Sendable {
     }
 }
 
-public enum DayCycleResolver {
+public enum DayCycleResolver: Sendable {
     public static let minSyntheticMidnightAgeSeconds = 18 * 3_600
     public static let absoluteMaxOpenSeconds = 40 * 3_600
 

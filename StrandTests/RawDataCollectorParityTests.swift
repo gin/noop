@@ -32,7 +32,7 @@ final class RawDataCollectorParityTests: XCTestCase {
             "Packages/WhoopStore/Sources/WhoopStore/StreamStore.swift",
             "Packages/WhoopStore/Sources/WhoopStore/RawOutbox.swift",
         ]
-        let source = try paths.map { try String(contentsOf: repoRoot.appendingPathComponent($0)) }
+        let source = try paths.map { try String(contentsOf: repoRoot.appendingPathComponent($0), encoding: .utf8) }
             .joined(separator: "\n")
         for (name, capability) in oracle.capabilities {
             for marker in capability.swift {
@@ -48,7 +48,7 @@ final class RawDataCollectorParityTests: XCTestCase {
     }
 
     func testAppleKeepsTheOffSessionRealtimeImuFailSafe() throws {
-        let source = try String(contentsOf: repoRoot.appendingPathComponent("Strand/BLE/BLEManager.swift"))
+        let source = try String(contentsOf: repoRoot.appendingPathComponent("Strand/BLE/BLEManager.swift"), encoding: .utf8)
         XCTAssertTrue(source.contains("stopUnexpectedRealtimeImu(frame, isOffload: isOffload)"))
         XCTAssertTrue(source.contains("frame[8] == 43 || frame[8] == 51"))
         XCTAssertTrue(source.contains("send(.stopRawData, payload: [0x01]"))

@@ -19,7 +19,7 @@ import GRDB
 /// (`swift test --filter DatabaseIntegrityTests`) against real damaged files. The Android
 /// `DataBackup.quickCheckVerdict` mirrors `verdict(fromRows:)` byte-for-byte on the same golden
 /// vectors, so both platforms agree on what "healthy" means.
-public enum DatabaseIntegrity {
+public enum DatabaseIntegrity: Sendable {
 
     /// Run `PRAGMA quick_check(1)` over a READ-ONLY connection on the database at `path`.
     ///

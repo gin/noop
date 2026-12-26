@@ -3,6 +3,7 @@ import SwiftUI
 #if canImport(UIKit)
 import UIKit
 import Speech
+import AVFAudio
 #endif
 
 /// K4: On-device speech-to-text wrapper for the Coach composer (iOS only).
@@ -30,7 +31,6 @@ final class CoachVoiceInput: ObservableObject {
     static var isSupported: Bool {
         #if canImport(UIKit)
         return SFSpeechRecognizer.authorizationStatus() != .restricted
-            && SFSpeechRecognizer.self != nil
             && SFSpeechRecognizer(locale: Locale.current) != nil
         #else
         return false
@@ -83,10 +83,11 @@ final class CoachVoiceInput: ObservableObject {
 
     /// Request Speech + Microphone authorization. Safe to call repeatedly; the system no-ops if
     /// already decided. `completion` fires on the main actor.
-    func requestAuthorization(completion: @escaping (AuthorizationState) -> Void) {
+    func requestAuthorization(completion: @escaping @MainActor (AuthorizationState) -> Void) {
         #if canImport(UIKit)
         // Speech auth first; mic auth piggybacks on the same prompt flow but is a separate grant.
-        SFSpeechRecognizer.requestAuthorization { speechStatus in
+        // `@Sendable` because Speech calls back off the main thread.
+        SFSpeechRecognizer.requestAuthorization { @Sendable speechStatus in
             Task { @MainActor in
                 if speechStatus != .authorized {
                     completion(self.mapSpeech(speechStatus))
@@ -154,9 +155,8 @@ final class CoachVoiceInput: ObservableObject {
         }
     }
 
-    private func requestMicPermission(completion: @escaping (Bool) -> Void) {
-        let session = AVAudioSession.sharedInstance()
-        session.requestRecordPermission { granted in
+    private func requestMicPermission(completion: @escaping @MainActor (Bool) -> Void) {
+        AVAudioApplication.requestRecordPermission { @Sendable granted in
             Task { @MainActor in completion(granted) }
         }
     }
@@ -199,9 +199,7 @@ final class CoachVoiceInput: ObservableObject {
 
             let inputNode = audioEngine.inputNode
             let recordingFormat = inputNode.outputFormat(forBus: 0)
-            inputNode.installTap(onBus: 0, bufferSize: 1024, format: recordingFormat) { buffer, _ in
-                request.append(buffer)
-            }
+            try Self.installTap(on: inputNode, format: recordingFormat, feeding: request)
 
             audioEngine.prepare()
             try audioEngine.start()
@@ -209,6 +207,31 @@ final class CoachVoiceInput: ObservableObject {
         } catch {
             statusMessage = String(localized: "Couldn't start the microphone: \(error.localizedDescription)")
             finishSession(completion: { _ in })
+        }
+    }
+
+    /// Feed microphone buffers to the recognizer. The tap runs on the audio thread, so this is
+    /// `nonisolated` and the block is `@Sendable`.
+    private nonisolated static func installTap(on node: AVAudioNode, format: AVAudioFormat,
+                                               feeding request: SFSpeechAudioBufferRecognitionRequest) throws {
+        // Appending from the tap block is the Speech framework's documented use; the type just isn't
+        // declared Sendable.
+        nonisolated(unsafe) let request = request
+        if #available(iOS 27.0, *) {
+            try node.installAudioTap(onBus: 0, bufferSize: 1024, format: format) { buffer, _ in
+                request.append(AVAudioPCMBuffer(copying: buffer))
+            }
+        } else {
+            installLegacyTap(on: node, format: format, feeding: request)
+        }
+    }
+
+    @available(iOS, introduced: 17.0, deprecated: 27.0)
+    private nonisolated static func installLegacyTap(on node: AVAudioNode, format: AVAudioFormat,
+                                                     feeding request: SFSpeechAudioBufferRecognitionRequest) {
+        nonisolated(unsafe) let request = request
+        node.installTap(onBus: 0, bufferSize: 1024, format: format) { @Sendable buffer, _ in
+            request.append(buffer)
         }
     }
 

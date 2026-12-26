@@ -13,7 +13,7 @@ import Foundation
 /// transfer from blood-pressure/physiology contexts to wearable HR merely because a percent difference
 /// can be computed. Window selection (primary-session detection, local-time semantics, shift schedules)
 /// is the caller's responsibility, where that context is available.
-public enum SleepHeartRateContrast {
+public enum SleepHeartRateContrast: Sendable {
     public static let validMinBpm: Double = 30
     public static let validMaxBpm: Double = 220
     public static let defaultMinimumValidSamples: Int = 30

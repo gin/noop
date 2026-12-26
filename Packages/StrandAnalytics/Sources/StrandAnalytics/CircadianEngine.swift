@@ -18,7 +18,7 @@ import Foundation
 // WELLNESS / BEHAVIOURAL AWARENESS ONLY — APPROXIMATE. Light + sleep TIMING only. The engine NEVER
 // prescribes melatonin or any supplement/drug, and never guarantees an outcome ("consider"/"aim for",
 // never "you must"). Irregular schedules get an honest "your rhythm is hard to read right now."
-public enum CircadianEngine {
+public enum CircadianEngine: Sendable {
 
     // MARK: - Tuning constants (pinned by test; mirror the Kotlin twin exactly)
 

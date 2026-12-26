@@ -10,7 +10,7 @@ import Foundation
 /// The `manifest.json` entry inside a `.noopbak` — "which build produced this file" (#1410 tier 1).
 /// Sibling to `BackupSettings`; not restored, read only to classify a file (helps #746 route by what a
 /// file SAYS it is rather than probing tables).
-public enum BackupManifest {
+public enum BackupManifest: Sendable {
     /// Canonical entry name inside the `.noopbak` ZIP. Matches the Android exporter byte-for-byte.
     public static let entryName = "manifest.json"
 
@@ -33,7 +33,7 @@ public enum BackupManifest {
 
 /// The `APP_VERSION_CHANGED` event appended on an in-app version transition (#1410 tier 2). The one piece
 /// no other means can reconstruct: a single export then answers "what ran when" retroactively.
-public enum AppVersionEvent {
+public enum AppVersionEvent: Sendable {
     /// The `event.kind` for a version transition. Rides the existing `event` table (`payloadJSON` string).
     public static let kind = "APP_VERSION_CHANGED"
 

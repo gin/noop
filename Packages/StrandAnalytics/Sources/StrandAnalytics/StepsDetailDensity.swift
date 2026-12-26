@@ -75,7 +75,7 @@ private enum StepsDetailGranularity {
 /// Pure calendar projection for step-detail charts. Swift and Kotlin deliberately expose the same
 /// inputs and outputs, and both are pinned by the one Android-hosted JSON oracle.
 /// Kotlin twin: `StepsDetailDensity`.
-public enum StepsDetailDensity {
+public enum StepsDetailDensity: Sendable {
     /// Window, deduplicate and aggregate readings. The explicit anchor is optional so callers that
     /// already know the latest valid measurement can reuse it without changing the contract.
     /// Kotlin twin: `StepsDetailDensity.project`.

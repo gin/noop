@@ -2,6 +2,7 @@ import XCTest
 import SwiftUI
 @testable import StrandDesign
 
+@MainActor
 final class StrandDesignTests: XCTestCase {
 
     func testVersion() {

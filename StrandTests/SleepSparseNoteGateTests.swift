@@ -6,6 +6,7 @@ import XCTest
 ///
 /// The numbers here are the shape of the false positive this closes: nights of 10.5h, 12h and 12.75h that
 /// carried the sparse flag and were captioned as possibly reading short.
+@MainActor
 final class SleepSparseNoteGateTests: XCTestCase {
 
     private let need = 8.0

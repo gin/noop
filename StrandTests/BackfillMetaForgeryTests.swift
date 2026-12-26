@@ -18,7 +18,9 @@ import WhoopStore
 /// unreadable.
 final class BackfillMetaForgeryTests: XCTestCase {
 
-    private final class NoopStore: BackfillStoreWriting {
+    // Each test drives this double sequentially.
+
+    private final class NoopStore: BackfillStoreWriting, @unchecked Sendable {
         @discardableResult
         func insert(_ streams: Streams, deviceId: String) async throws
             -> (hr: Int, rr: Int, events: Int, battery: Int,

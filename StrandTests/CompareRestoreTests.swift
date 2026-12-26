@@ -8,6 +8,7 @@ import XCTest
 /// NOTE: `StrandTests` runs only under `xcodebuild test` on macOS (no CI leg — `app-build` is compile-only
 /// of the app targets). The identical algorithm is exercised in CI on the Android side; this is the local
 /// regression twin. Ids are the real `MetricDescriptor.id` form ("source:key").
+@MainActor
 final class CompareRestoreTests: XCTestCase {
     private let recovery = "my-whoop:recovery"
     private let hrv = "my-whoop:hrv"

@@ -279,7 +279,7 @@ public extension DeviceFamily {
 /// Whoop 5.0 introduces "puffin" packet types that mirror existing 4.0 types but on the new
 /// transport. These map onto the canonical base type names so they decode like their 4.0
 /// counterparts instead of falling through to an "unknown"/"typeN" label.
-public enum PuffinPacketType {
+public enum PuffinPacketType: Sendable {
     /// Puffin command response — behaves like COMMAND_RESPONSE (type 36).
     public static let puffinCommandResponse: Int = 38
     /// Puffin metadata — behaves like METADATA (type 49).

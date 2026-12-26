@@ -74,7 +74,7 @@ public struct PeriodComparison: Equatable, Sendable {
     }
 }
 
-public enum ComparisonEngine {
+public enum ComparisonEngine: Sendable {
 
     // MARK: - Single-slice statistics
 

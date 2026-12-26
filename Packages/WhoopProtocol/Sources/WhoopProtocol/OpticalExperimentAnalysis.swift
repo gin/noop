@@ -79,7 +79,7 @@ public struct OpticalExperimentReport: Codable, Equatable, Sendable {
 
 /// Compares v20 optical blocks between user-labelled physical phases without assigning wavelengths or
 /// physiological meaning. It reports only directly observed activation, headers, and ADC statistics.
-public enum Whoop5OpticalExperimentAnalyzer {
+public enum Whoop5OpticalExperimentAnalyzer: Sendable {
     private struct LogLine: Decodable {
         let kind: String?
         let label: String?

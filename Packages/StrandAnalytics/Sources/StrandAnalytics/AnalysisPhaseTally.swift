@@ -11,7 +11,7 @@ import Foundation
 /// This is the same idea at the other end of the pass: stamp each phase as it completes and print them in
 /// order, so the dominant phase names itself instead of being inferred from what the day-loop line does not
 /// account for.
-public enum AnalysisPhaseTally {
+public enum AnalysisPhaseTally: Sendable {
     /// Render ordered `(name, seconds)` phases as one line, each in milliseconds.
     ///
     /// Phases print in the order given, which is execution order — reading the line top to bottom is reading

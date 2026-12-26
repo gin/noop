@@ -39,7 +39,7 @@ public struct DeviceBrandSpec: Sendable, Equatable {
     }
 }
 
-public enum DeviceBrandCatalog {
+public enum DeviceBrandCatalog: Sendable {
     /// The brand table, checked most-specific-first. Order matters ONLY where one name could match two rows:
     /// Mi Band (a Huami sub-brand) precedes Amazfit so a "Mi Smart Band" is not mis-labelled Amazfit. Tokens
     /// are otherwise disjoint across rows, so the remaining order is cosmetic.

@@ -60,7 +60,7 @@ public struct SleepDebtLedger: Equatable, Sendable {
     public var magnitudeMin: Double { abs(balanceMin) }
 }
 
-public enum SleepDebt {
+public enum SleepDebt: Sendable {
 
     /// Cap the ledger at the trailing two weeks — recent enough to be actionable,
     /// short enough that one rough patch doesn't read as months of compounding debt.

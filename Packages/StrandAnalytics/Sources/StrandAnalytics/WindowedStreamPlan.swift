@@ -15,7 +15,7 @@ import Foundation
 /// The planner REFUSES rather than guesses. Every case it cannot prove safe returns `.fullRead`, which is
 /// byte-for-byte the behaviour that shipped before this existed — the same stance `daySliceFromNight` takes
 /// when it declines. An optimisation on the scoring path may only ever skip work, never change a number.
-public enum WindowedStreamPlan {
+public enum WindowedStreamPlan: Sendable {
 
     /// What the sliding windows saved, for the line emitted beside `analyzeRecent`'s `prep`/`score`
     /// split — the measurement the decision to build them was made from.
@@ -57,7 +57,7 @@ public enum WindowedStreamPlan {
     }
 
     /// What the caller should do to obtain rows for the requested window.
-    public enum Plan: Equatable {
+    public enum Plan: Equatable, Sendable {
         /// Read the whole window from the store; nothing usable is buffered.
         case fullRead
         /// The buffer already covers the window; slice it, read nothing.

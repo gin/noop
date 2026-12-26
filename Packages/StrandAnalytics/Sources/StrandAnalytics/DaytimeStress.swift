@@ -26,7 +26,7 @@ import WhoopProtocol
 // APPROXIMATE and non-clinical: an hour with too little data (few HR samples / too few
 // clean beats) is reported as `.noData` and never invented.
 
-public enum DaytimeStress {
+public enum DaytimeStress: Sendable {
 
     // MARK: - Tunables
 
